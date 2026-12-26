@@ -6,7 +6,7 @@ from pathlib import Path
 from fastapi import APIRouter, HTTPException, Request
 
 from ..core.config import settings
-from ..rag.engine import get_rag_service
+from ..rag.engine import get_rag_service, scope_block_reason
 from ..schemas.requests import KnowledgeQuery
 from .deps import enforce_rate
 
@@ -23,13 +23,23 @@ def search(payload: KnowledgeQuery, request: Request) -> dict:
     enforce_rate(request, "knowledge", limit=60)
     rag = get_rag_service()
     results = rag.search(payload.question, top_k=payload.top_k, category=payload.category)
-    return {"question": payload.question, "results": results, "citations": rag.citations(results)}
+    return {
+        "question": payload.question,
+        "results": results,
+        "citations": rag.citations(results),
+        "scope_gate": "passed" if results else scope_block_reason(payload.question),
+    }
 
 
 @router.post("/query")
 def query(payload: KnowledgeQuery, request: Request) -> dict:
     enforce_rate(request, "knowledge", limit=30)
-    return get_rag_service().answer(payload.question, top_k=payload.top_k, category=payload.category)
+    result = get_rag_service().answer(payload.question, top_k=payload.top_k, category=payload.category)
+    reason = scope_block_reason(payload.question) if not result["results"] else None
+    result["retrieval"]["scope_gate"] = reason or "passed"
+    if reason and not result["results"]:
+        result["answer"] = reason + " 可以把问题限定在已公开的历史资料、模型口径或操作规则上。"
+    return result
 
 
 @router.get("/documents/{doc_id}")

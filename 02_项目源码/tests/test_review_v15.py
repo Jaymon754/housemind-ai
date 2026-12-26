@@ -42,6 +42,17 @@ def test_scope_gate_rejects_live_or_off_domain_queries_without_hiding_answerable
     assert rag.search(answerable, top_k=4, strategy="hybrid")
 
 
+def test_knowledge_api_explains_a_scope_gate_instead_of_saying_no_result(client):
+    question = "北京朝阳区望京街道本周的成交中位数精确到元是多少？"
+    search = client.post("/api/knowledge/search", json={"question": question}).json()
+    assert search["results"] == []
+    assert "固定历史资料" in search["scope_gate"]
+    answer = client.post("/api/knowledge/query", json={"question": question}).json()
+    assert answer["results"] == [] and answer["mode"] == "local-no-evidence"
+    assert "固定历史资料" in answer["answer"]
+    assert "固定历史资料" in answer["retrieval"]["scope_gate"]
+
+
 def test_evidence_ledger_reports_full_partial_and_blocked_obligations():
     case = beijing.BeijingValuationRequest(**CASE)
     overview = beijing.resolve_turn("核对北京朝阳 90㎡2室在 2025-08 的成交、租金和来源", case, None)

@@ -195,7 +195,7 @@ make start
 # 另开终端，验证真实估值、归因和 Agent 证据
 make review-smoke</pre>
   <table><thead><tr><th>检查</th><th>观察点</th></tr></thead><tbody>
-    <tr><td>自动回归</td><td>本地通过 105 项后端及跨端测试、14 项前端测试、TypeScript 检查、ESLint 和生产构建。</td></tr>
+    <tr><td>自动回归</td><td>本地通过 106 项后端及跨端测试、14 项前端测试、TypeScript 检查、ESLint 和生产构建。</td></tr>
     <tr><td>端侧验证</td><td>连续调整 10 次面积，无新增北京接口请求。模拟异常模型响应后推演被禁用，重试成功。测试宽度为 320、390、768 像素。</td></tr>
     <tr><td>就绪接口</td><td><code>GET /api/ready</code> 实际运行北京样例推理，并验证北京知识可检索。</td></tr>
     <tr><td>浏览器流程</td><td>将望京 90 ㎡改为 120 ㎡，换到海淀区，刷新后按月租 8,500 元测算。自填挂牌价 500 万元时，毛收益率为 2.04%。</td></tr>
@@ -307,7 +307,7 @@ make review-smoke</pre>
   <h3>核验清单：用户提出，服务端逐项标记</h3>
   <p>报告生成后，服务端把用户明确要求映射为“历史估值、区间与可比样本”“同期租金参照”“可回到原文的引用”等条目，只引用实际工具结果和引用。状态为 <code>covered / missing / blocked / needs_input</code>；它不调用模型，也不改写金额。</p>
   <div class="note"><p><b>完整核验：</b>成交、租金、来源三项均有工具结果与引用，清单显示 3 / 3。<b>缺一项：</b>仅返回成交时，租金项明确标记 missing。<b>问现价：</b>清单停在数据边界，而不是拿历史价冒充当前报价。</p></div>
-  <p class="small minor">清单随 <code>done</code> 事件与历史 meta 持久化，前端在回答下显示。测试覆盖完整、缺口、超范围和无依据题检索拒答；当前自动回归 105 项后端及跨端、14 项前端测试。</p>
+  <p class="small minor">清单随 <code>done</code> 事件与历史 meta 持久化，前端在回答下显示。测试覆盖完整、缺口、超范围和无依据题检索拒答；当前自动回归 106 项后端及跨端、14 项前端测试。</p>
   <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>13 / 13</span></div>
 </section>
 </body>
