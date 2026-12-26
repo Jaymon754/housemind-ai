@@ -20,7 +20,7 @@ def _bool(name: str, default: bool = False) -> bool:
 @dataclass(frozen=True)
 class Settings:
     app_name: str = "HouseMind AI"
-    app_version: str = "1.6.0"
+    app_version: str = "1.7.0"
     env: str = field(default_factory=lambda: os.getenv("APP_ENV", "development"))
     host: str = field(default_factory=lambda: os.getenv("HOST", "127.0.0.1"))
     port: int = field(default_factory=lambda: int(os.getenv("PORT", "8000")))
@@ -48,6 +48,7 @@ class Settings:
         default_factory=lambda: os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com").rstrip("/")
     )
     deepseek_model: str = field(default_factory=lambda: os.getenv("DEEPSEEK_MODEL", "deepseek-flash").strip())
+    deepseek_audit_model: str = field(default_factory=lambda: os.getenv("DEEPSEEK_AUDIT_MODEL", "deepseek-v4-pro").strip())
     deepseek_vision: bool = field(default_factory=lambda: _bool("DEEPSEEK_VISION"))
     vision_api_key: str = field(default_factory=lambda: os.getenv("VISION_API_KEY", "").strip())
     vision_base_url: str = field(

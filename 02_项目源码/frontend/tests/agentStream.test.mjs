@@ -105,3 +105,21 @@ test('evidence ledger survives done and inconsistent counts are rejected', async
     await assert.rejects(readAgentEvents(bytesByChunk(frame('done', { ...finish, ledger: bad })), {}), AgentStreamInterruptedError)
   }
 })
+
+test('cross-model audit survives done and inconsistent verdicts are rejected', async () => {
+  const finding = { span: '全市挂牌均值折算月租 7,632.90 元', kind: 'assumption', note: '未标明这是城市挂牌样本假设。' }
+  const audit = { model: 'deepseek-v4-pro', verdict: 'flag', findings: [finding], elapsed_ms: 22 }
+  let actual
+  await readAgentEvents(bytesByChunk(frame('done', { ...finish, audit })), {
+    onDone: data => { actual = data.audit },
+  })
+  assert.deepEqual(actual, audit)
+  for (const bad of [
+    { ...audit, verdict: 'pass' },
+    { ...audit, findings: [] },
+    { ...audit, findings: [{ ...finding, kind: 'style' }] },
+    { ...audit, elapsed_ms: -1 },
+  ]) {
+    await assert.rejects(readAgentEvents(bytesByChunk(frame('done', { ...finish, audit: bad })), {}), AgentStreamInterruptedError)
+  }
+})

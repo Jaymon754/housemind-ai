@@ -60,7 +60,7 @@ figcaption { margin-top: 1mm; text-align: center; color: #4a5b70; font-size: 8pt
   <div class="cover-source">
     <p>广州商学院 · 苏俊鑫队 · B 组</p>
     <p class="small">彭俊文、黄培鑫、苏朗盛　　指导教师 叶丽珠、黄世奇</p>
-    <p class="small">国赛技术文档 · 评审版 1.6</p>
+    <p class="small">国赛技术文档 · 评审版 1.7</p>
   </div>
 </section>
 
@@ -77,8 +77,8 @@ figcaption { margin-top: 1mm; text-align: center; color: #4a5b70; font-size: 8pt
   <div class="note"><p>北京入口提供 2025 年 7-8 月历史情景。两个租赁月份共享同一历史成交估值基准。照片用于补充现场核对线索。金县案例保留在独立的市场页面。</p></div>
   <figure><img src="截图/estimate.png" alt="望京示例的历史估值、区间与挂牌位置"><figcaption>图 1　望京案例的估值结果与挂牌价位置，截自评审版页面。</figcaption></figure>
   <h3>目录</h3>
-  <p>02 数据与系统　03 模型与能力边界　04 Agent、RAG 与图片　05 技术与应用创新　06 前端与安全　07 验证与部署　08 社会价值与后续验证　09 本地回归　10 在线联测　11 冻结题集与迭代核验　12 检索门槛与核验清单</p>
-  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>02 / 13</span></div>
+  <p>02 数据与系统　03 模型与能力边界　04 Agent、RAG 与图片　05 技术与应用创新　06 前端与安全　07 验证与部署　08 社会价值与后续验证　09 本地回归　10 在线联测　11 冻结题集与迭代核验　12 检索门槛与核验清单　13 跨模型独立复核</p>
+  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>02 / 14</span></div>
 </section>
 
 <section class="page">
@@ -102,7 +102,7 @@ figcaption { margin-top: 1mm; text-align: center; color: #4a5b70; font-size: 8pt
     <tr><td>交给顾问</td><td>用户确认发送，SSE 依次展示工具选择、结果和引用。断流后可重试。</td><td>Agent 受限调用业务工具与北京知识库。SQLite 按会话保存对话及工具记录。</td></tr>
   </tbody></table>
   <p class="small"><a href="https://github.com/muziyongshixin/beijing-housing-dashboard/tree/c0336894aced30e36ae23fb5473d004ab270ec3c">成交快照</a> · <a href="https://www.cih-index.com/report/detail/105396.html">7 月租赁监测</a> · <a href="https://www.cih-index.com/report/detail/107471.html">8 月租赁监测</a> · <a href="https://zjw.beijing.gov.cn/bjjs/zwgk46/ywtz/qt72/743957363/index.shtml">北京整租公开资料</a></p>
-  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>03 / 13</span></div>
+  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>03 / 14</span></div>
 </section>
 
 <section class="page">
@@ -128,7 +128,7 @@ figcaption { margin-top: 1mm; text-align: center; color: #4a5b70; font-size: 8pt
   </tbody></table>
   <p>校准和测试时同步遮蔽更细的位置字段。可比基准按同样的位置条件、卧室数和面积段，取 2025 年 1–6 月成交单价中位数乘面积。仅填行政区时，可比基准误差更小。</p>
   <div class="note warn"><p>分层校准以扩大区间换取覆盖。保留原始位置字段时，成交价在 550 万元及以上的子组覆盖仅 54.48%。页面提示补充证据。覆盖率描述测试样本上的表现。</p></div>
-  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>04 / 13</span></div>
+  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>04 / 14</span></div>
 </section>
 
 <section class="page">
@@ -144,7 +144,7 @@ figcaption { margin-top: 1mm; text-align: center; color: #4a5b70; font-size: 8pt
   <h3>工程取舍</h3>
   <p>大模型可选择工具和组织证据段落，金额交给计算服务。北京专题仅四个章节，BM25 便于跟踪关键词。过滤通用词误匹配后，新增 12 道改写题首条章节均命中，4 道无关题中未返回无关引用的从 2 道增至 4 道。</p>
   <figure><img src="截图/tools.png" alt="望京顾问的工具执行轨迹"><figcaption>图 2　望京案例本地运行时的工具轨迹，截自评审版页面。</figcaption></figure>
-  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>05 / 13</span></div>
+  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>05 / 14</span></div>
 </section>
 
 <section class="page">
@@ -157,7 +157,7 @@ figcaption { margin-top: 1mm; text-align: center; color: #4a5b70; font-size: 8pt
   <h3>应用创新 · 同一批可比成交只计一次</h3>
   <p>选择“让 AI 比较两档”并发送后，顾问复算两档的 TreeSHAP 与可比组。两档共用 108 笔成交，系统提示样本重叠。面积项变化 63.37 万元，其他项合计变化 8.03 万元。差额描述模型变化，不能据此推断加建收益。</p>
   <div class="note"><p>跨端验证覆盖行政区、商圈、小区三种输入，每种含 281 个整数点和 6 个小数点。861 组点估计和区间上下限全部一致。该项验证计算一致性，预测误差另见第 4 页。</p></div>
-  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>06 / 13</span></div>
+  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>06 / 14</span></div>
 </section>
 
 <section class="page">
@@ -182,7 +182,7 @@ figcaption { margin-top: 1mm; text-align: center; color: #4a5b70; font-size: 8pt
   </div>
   <p class="small">完整模型导出 JSON 为 3,288,278 字节。示例分支按紧凑 JSON 序列化计量，大小随输入变化。网络请求数由浏览器自动化记录，覆盖十次连续调节。点击“采用”后，完整核验仍需连接服务。</p>
   <p class="small">测试中故意改变模型基准值，前端检测到起始点不一致后隐藏滑块，保留服务器原结果及重试按钮。重试获取正确分支后，用户可继续操作。</p>
-  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>07 / 13</span></div>
+  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>07 / 14</span></div>
 </section>
 
 <section class="page">
@@ -195,7 +195,7 @@ make start
 # 另开终端，验证真实估值、归因和 Agent 证据
 make review-smoke</pre>
   <table><thead><tr><th>检查</th><th>观察点</th></tr></thead><tbody>
-    <tr><td>自动回归</td><td>本地通过 106 项后端及跨端测试、14 项前端测试、TypeScript 检查、ESLint 和生产构建。</td></tr>
+    <tr><td>自动回归</td><td>本地通过 109 项后端及跨端测试、15 项前端测试、TypeScript 检查、ESLint 和生产构建。</td></tr>
     <tr><td>端侧验证</td><td>连续调整 10 次面积，无新增北京接口请求。模拟异常模型响应后推演被禁用，重试成功。测试宽度为 320、390、768 像素。</td></tr>
     <tr><td>就绪接口</td><td><code>GET /api/ready</code> 实际运行北京样例推理，并验证北京知识可检索。</td></tr>
     <tr><td>浏览器流程</td><td>将望京 90 ㎡改为 120 ㎡，换到海淀区，刷新后按月租 8,500 元测算。自填挂牌价 500 万元时，毛收益率为 2.04%。</td></tr>
@@ -203,7 +203,7 @@ make review-smoke</pre>
     <tr><td>评审部署</td><td>Docker 使用持久化卷。应用启动后在容器中准备北京模型，直到就绪检查通过。线上另校验 HTTPS 和 SSE。</td></tr>
   </tbody></table>
   <div class="note"><p>PyCharm 选择项目 .venv 并运行根目录 run.py。服务就绪后打开控制台显示的地址。已准备数据和前端时可离线演示。远程工具选择可用 <code>scripts/check_review_release.py --require-online</code> 单独验证。</p></div>
-  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>08 / 13</span></div>
+  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>08 / 14</span></div>
 </section>
 
 <section class="page">
@@ -221,7 +221,7 @@ make review-smoke</pre>
     <li>毛租金收益率仅按月租与报价计算。在实现新的完整财务口径前，不把它用于贷款、估税或出价决定。</li>
     <li>已记录真实提供方的用量和耗时。公网访问与目标用户实测仍需单独验证。</li>
   </ul>
-  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>09 / 13</span></div>
+  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>09 / 14</span></div>
 </section>
 <section class="page">
   <div class="eyebrow">09 / 本地问答回归</div>
@@ -240,7 +240,7 @@ make review-smoke</pre>
     <div class="panel"><h3>浏览器验收</h3><p>在 320、390、768 和 1366 像素宽度检查普通与投屏字号。本机浏览器模拟下行 3 Mbps、100 ms 延迟，一次测得案例按钮约 1.3 秒可见，首页未加载图表包。</p></div>
   </div>
   <p class="small minor">复核入口见《实测与试点指南》。真实用户和付费转化尚无本轮实测记录。测试答卷仅用于验证软件行为。</p>
-  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>10 / 13</span></div>
+  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>10 / 14</span></div>
 </section>
 <section class="page">
   <div class="eyebrow">10 / 在线联测 · 2026-12-26</div>
@@ -262,7 +262,7 @@ make review-smoke</pre>
     <img src="截图/living-room.png" alt="取得授权后识别客厅" style="width:100%">
   </div>
   <p class="small minor">图 4　另一次 Chrome 网页复测。规划与编排共 958 tokens，授权样图显示远程多模态结果。截图与上表来自不同请求，延迟和缓存可能变化。</p>
-  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>11 / 13</span></div>
+  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>11 / 14</span></div>
 </section>
 <section class="page">
   <div class="eyebrow">11 / 冻结题集与迭代核验 · 1.5 基线</div>
@@ -283,7 +283,7 @@ make review-smoke</pre>
   <p>每轮数据仍由服务端生成：候选动作限定为查成交、查租赁、查口径、核对租金依据、结束或要求补充信息。金额、区间和引用来自工具；模型只决定下一步与段落顺序。这样既能减少无用的工具遍历，也能在失败时停在已验证证据上。</p>
   <div class="note warn"><p>分数提升来自更透明的证据与更完整的评测，不是把开发题命中率当作开放场景准确率。真实用户效果、外部独立出题和跨模型稳定性仍需验证。</p></div>
   <p class="small minor">记录：<code>ml/questions_v15.json</code>、<code>ml/challenge_v15.json</code>、<code>ml/predictions_v15.json</code>、<code>ml/report_v15.json</code>、<code>ml/agent_v15.json</code>。1.6 修复后的检索结果见第 13 页。</p>
-  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>12 / 13</span></div>
+  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>12 / 14</span></div>
 </section>
 <section class="page">
   <div class="eyebrow">12 / 检索门槛与核验清单 · 1.6</div>
@@ -307,8 +307,29 @@ make review-smoke</pre>
   <h3>核验清单：用户提出，服务端逐项标记</h3>
   <p>报告生成后，服务端把用户明确要求映射为“历史估值、区间与可比样本”“同期租金参照”“可回到原文的引用”等条目，只引用实际工具结果和引用。状态为 <code>covered / missing / blocked / needs_input</code>；它不调用模型，也不改写金额。</p>
   <div class="note"><p><b>完整核验：</b>成交、租金、来源三项均有工具结果与引用，清单显示 3 / 3。<b>缺一项：</b>仅返回成交时，租金项明确标记 missing。<b>问现价：</b>清单停在数据边界，而不是拿历史价冒充当前报价。</p></div>
-  <p class="small minor">清单随 <code>done</code> 事件与历史 meta 持久化，前端在回答下显示。测试覆盖完整、缺口、超范围和无依据题检索拒答；当前自动回归 106 项后端及跨端、14 项前端测试。</p>
-  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>13 / 13</span></div>
+  <p class="small minor">清单随 <code>done</code> 事件与历史 meta 持久化，前端在回答下显示。测试覆盖完整、缺口、超范围和无依据题检索拒答；当前自动回归 109 项后端及跨端、15 项前端测试。</p>
+  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>13 / 14</span></div>
+</section>
+<section class="page">
+  <div class="eyebrow">13 / 跨模型独立复核 · 1.7</div>
+  <h2>另一个模型只挑错，不改稿</h2>
+  <p class="lead">Flash 完成工具执行和正文编排后，DeepSeek V4 Pro 只读检查数字、期间、来源与关键限定语。它不是另一个可调用工具的 Agent。</p>
+  <div class="metrics">
+    <div class="metric"><b>V4 Pro</b>只读复核模型</div>
+    <div class="metric"><b>2 → 0</b>首轮 2 条限定语缺口，修复后 0 条</div>
+    <div class="metric"><b>0 次</b>复核可调用的工具 / 可改写的数字</div>
+  </div>
+  <table><thead><tr><th>角色</th><th>职责</th><th>服务端约束</th></tr></thead><tbody>
+    <tr><td>Flash 规划与写作</td><td>选允许的工具、读工具结果、组织已核验段落。</td><td>金额、区间、引用来自服务端工具；编排只能重排已通过校验的段落。</td></tr>
+    <tr><td>V4 Pro 独立复核</td><td>指出数字、期间、来源或关键限定语的问题。</td><td>不能调用工具或改写正文；每条 finding 的 span 必须在报告中逐字存在，服务端回查后才会显示。</td></tr>
+    <tr><td>服务端</td><td>执行工具、校验串接、保存记录。</td><td>复核失败、字段异常或无法定位的意见直接丢弃；主报告不受影响。</td></tr>
+  </tbody></table>
+  <h3>一次真实的修正闭环</h3>
+  <p>真实 DeepSeek 联测首轮，复核指出两处需要补强的限定语：可比成交没有写出 90–110 ㎡面积段，TreeSHAP 句没有明确“不解释因果”。报告模板补齐后同例重跑，V4 Pro 返回 <code>pass</code>、0 条 finding。逐例记录见 <code>ml/audit_review_v17.json</code>。</p>
+  <div class="note"><p><b>结果示例：</b>望京 90 ㎡两室、2025-08 历史情景，Flash 选择成交/租赁/知识工具并完成报告，V4 Pro 复核通过；报告仍保留“看房线索不等于结构检查”和“历史情景不是当前报价”的声明。</p></div>
+  <div class="note warn"><p>模型复核不是人工验收：复核员可能漏报，pass 也不是真实性证明。它只在官方 DeepSeek 路径启用；本地无密钥模式不调用外部模型。独立验收和真实用户效果仍需另行开展。</p></div>
+  <p class="small minor">复核输出新增前端“独立模型复核”标记；服务端测试覆盖逐字片段校验、不可定位意见拒绝、done/history 传输和失败回退。当前 109 项后端及跨端、15 项前端测试。</p>
+  <div class="folio"><span>HouseMind AI · 国赛技术文档</span><span>14 / 14</span></div>
 </section>
 </body>
 </html>

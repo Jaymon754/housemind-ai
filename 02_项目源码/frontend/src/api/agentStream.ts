@@ -1,4 +1,4 @@
-import type { Citation, Composition, EvidenceLedger, ProviderCall } from '@/types'
+import type { Citation, ClaimAudit, Composition, EvidenceLedger, ProviderCall } from '@/types'
 import type { BeijingInputs } from './beijing'
 
 export interface AgentStreamHandlers {
@@ -14,7 +14,7 @@ export interface AgentStreamHandlers {
   onToolError?: (data: { name: string; message: string }) => void
   onToken?: (text: string) => void
   onCitations?: (citations: Citation[]) => void
-  onDone?: (data: { message_id: string; conversation_id: string; mode: string; suggestions: string[]; composition?: Composition | null; provider_calls?: ProviderCall[]; ledger?: EvidenceLedger | null }) => void
+  onDone?: (data: { message_id: string; conversation_id: string; mode: string; suggestions: string[]; composition?: Composition | null; provider_calls?: ProviderCall[]; ledger?: EvidenceLedger | null; audit?: ClaimAudit | null }) => void
 }
 
 type HandlerPayload<K extends keyof AgentStreamHandlers> = Parameters<NonNullable<AgentStreamHandlers[K]>>[0]
@@ -82,12 +82,26 @@ function isLedger(value: unknown): value is EvidenceLedger {
     && Array.isArray(item.evidence) && item.evidence.every(text => typeof text === 'string'))
 }
 
+function isAudit(value: unknown): value is ClaimAudit {
+  if (!isRecord(value) || typeof value.model !== 'string'
+    || !['pass', 'flag'].includes(String(value.verdict))
+    || !Array.isArray(value.findings) || value.findings.length > 5
+    || (value.elapsed_ms != null && !nonNegative(value.elapsed_ms))
+    || (value.verdict === 'pass' && value.findings.length > 0)
+    || (value.verdict === 'flag' && value.findings.length === 0)) return false
+  return value.findings.every(item => isRecord(item)
+    && typeof item.span === 'string' && item.span.length >= 4 && item.span.length <= 160
+    && typeof item.note === 'string' && item.note.length >= 4 && item.note.length <= 220
+    && ['number', 'period', 'source', 'assumption', 'unsupported'].includes(String(item.kind)))
+}
+
 function isDone(value: unknown): value is HandlerPayload<'onDone'> {
   return isRecord(value) && typeof value.message_id === 'string' && value.message_id.length > 0
     && typeof value.conversation_id === 'string' && value.conversation_id.length > 0
     && typeof value.mode === 'string' && (value.composition == null || isComposition(value.composition))
     && (value.provider_calls === undefined || (Array.isArray(value.provider_calls) && value.provider_calls.every(isProviderCall)))
     && (value.ledger == null || isLedger(value.ledger))
+    && (value.audit == null || isAudit(value.audit))
     && Array.isArray(value.suggestions) && value.suggestions.every((item) => typeof item === 'string')
 }
 

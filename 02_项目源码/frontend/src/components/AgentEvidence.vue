@@ -40,6 +40,19 @@ const ledgerLabel = computed(() => message.ledger ? ledgerLabels[message.ledger.
       </div>
     </div>
   </div>
+  <div v-if="message.audit" class="audit" :class="message.audit.verdict === 'pass' ? 'audit-pass' : 'audit-flag'">
+    <div class="audit-head">
+      独立模型复核 <small>{{ message.audit.model }}</small>
+      <span>{{ message.audit.verdict === 'pass' ? '未发现可定位问题' : `标记 ${message.audit.findings.length} 项` }}</span>
+    </div>
+    <details v-if="message.audit.findings.length">
+      <summary>查看复核意见</summary>
+      <div v-for="(finding, index) in message.audit.findings" :key="index" class="audit-finding">
+        <p>“{{ finding.span }}”</p>
+        <small>{{ finding.kind }} · {{ finding.note }}</small>
+      </div>
+    </details>
+  </div>
   <ProviderUsage :calls="message.providerCalls" />
   <div v-if="message.toolCalls?.length" :id="`tools-${message.id}`" class="trace-wrap" tabindex="-1">
     <AgentToolTrace :calls="message.toolCalls" />
@@ -77,6 +90,16 @@ const ledgerLabel = computed(() => message.ledger ? ledgerLabels[message.ledger.
 .ledger-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .ledger-copy strong { font-size: 12px; font-weight: 600; }
 .ledger-copy small { font-size: 11px; line-height: 1.5; color: var(--muted); }
+.audit { max-width: 720px; margin-top: 8px; border-left: 3px solid var(--line); padding: 5px 10px; font-size: 11px; color: var(--muted); }
+.audit-pass { border-color: #15796d; }
+.audit-flag { border-color: #b76926; }
+.audit-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.audit-head small { color: var(--muted-light); }
+.audit-head span { margin-left: auto; }
+.audit details { margin-top: 4px; }
+.audit summary { cursor: pointer; }
+.audit-finding { margin-top: 5px; padding-top: 5px; border-top: 1px solid rgba(15,23,42,.06); }
+.audit-finding p { margin: 0 0 2px; color: var(--ink); }
 .trace-wrap { max-width: 720px; }
 .citations { margin-top: 9px; border-top: 1px solid var(--line-soft); padding-top: 8px; }
 .citations-head { display: flex; align-items: center; gap: 5px; font-size: 7.5px; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }

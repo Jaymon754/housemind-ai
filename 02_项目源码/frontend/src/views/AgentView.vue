@@ -146,6 +146,7 @@ interface HistoryMessage {
     provider_calls?: ChatMessage['providerCalls']
     composition?: ChatMessage['composition']
     ledger?: ChatMessage['ledger']
+    audit?: ChatMessage['audit']
     citations?: Citation[]
     tools?: string[]
     tool_records?: {
@@ -227,6 +228,7 @@ async function loadConversation(id: string) {
       providerCalls: item.meta?.provider_calls,
       composition: item.meta?.composition,
       ledger: item.meta?.ledger,
+      audit: item.meta?.audit,
       citations: item.meta?.citations ?? [],
       toolCalls: (item.meta?.tool_records ?? []).map((tool) => ({
         id: makeId(),
@@ -428,6 +430,7 @@ async function runTurn(payload: AgentStreamPayload, preview: string) {
           updateAssistant(assistantId, {
             status: 'done', mode: data.mode, composition: data.composition ?? undefined,
             providerCalls: data.provider_calls, ledger: data.ledger ?? undefined,
+            audit: data.audit ?? undefined,
           })
           if (data.mode !== 'guardrail') sessionMode.value = data.mode
           conversationId.value = data.conversation_id

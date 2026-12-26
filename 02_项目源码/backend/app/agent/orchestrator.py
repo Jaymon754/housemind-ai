@@ -19,7 +19,7 @@ from ..core.security import CANARY, inspect_input, redact_pii, sanitize_output
 from ..rag.engine import get_rag_service
 from ..schemas.requests import BeijingValuationRequest
 from ..services.model_service import get_model_service
-from . import beijing as beijing_workflow, briefing
+from . import auditor, beijing as beijing_workflow, briefing
 from .ledger import build_ledger
 from .tools import TOOL_LABELS, TOOL_SCHEMAS, execute_tool
 
@@ -413,6 +413,7 @@ class AgentOrchestrator:
                 "composition": meta.get("composition"),
                 "provider_calls": meta.get("provider_calls", []),
                 "ledger": meta.get("ledger"),
+                "audit": meta.get("audit"),
                 "conversation_id": conversation_id,
                 "mode": mode,
                 "suggestions": suggestions if suggestions is not None else [
@@ -592,6 +593,20 @@ class AgentOrchestrator:
                 rent_prompt = "恢复全市挂牌均值换算的月租" if turn.context.get("monthly_rent_cny") is not None else "把月租改为 8000 元，看看收益率"
                 suggestions = [f"查看 2025 年 {other_month} 月挂牌月租", rent_prompt, "估值区间如何校准？"]
         text = redact_pii(sanitize_output(report_text))[0]
+        audit = None
+        if (
+            turn is not None and mode == "beijing-deepseek" and not errors
+            and report_text.count("\n\n### ") >= 2 and auditor.available()
+        ):
+            yield sse("status", {"stage": "audit", "label": "独立模型正在核对数字、期间与来源"})
+            with collect_calls() as audit_calls:
+                try:
+                    audit = await asyncio.to_thread(
+                        auditor.audit_report, guard.text, text, records, citations,
+                    )
+                except Exception:
+                    audit = None
+            provider_calls.extend(audit_calls)
         yield sse("status", {"stage": "synthesizing", "label": "正在综合估值、市场与风险信息"})
         trace = [
             {
@@ -611,6 +626,8 @@ class AgentOrchestrator:
             ledger = build_ledger(guard.text, turn, records, citations)
             if ledger:
                 meta["ledger"] = ledger
+            if audit:
+                meta["audit"] = audit
             meta.update(intent=turn.intent, composition=composition, checks=checks, reviews=reviews)
             meta["provider"] = settings.deepseek_model if mode == "beijing-deepseek" else None
         async for chunk in self._stream_text(text, mode, conv_id, citations, meta, suggestions):

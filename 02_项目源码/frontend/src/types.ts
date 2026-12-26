@@ -428,10 +428,24 @@ export interface EvidenceLedger {
   verdict: 'covered' | 'partial' | 'blocked' | 'needs_input'
 }
 
+export interface AuditFinding {
+  span: string
+  kind: 'number' | 'period' | 'source' | 'assumption' | 'unsupported'
+  note: string
+}
+
+export interface ClaimAudit {
+  model: string
+  verdict: 'pass' | 'flag'
+  findings: AuditFinding[]
+  elapsed_ms?: number
+}
+
 export interface ChatMessage {
   providerCalls?: ProviderCall[]
   composition?: Composition
   ledger?: EvidenceLedger
+  audit?: ClaimAudit
   id: string
   role: 'user' | 'assistant'
   content: string

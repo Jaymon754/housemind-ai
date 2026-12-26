@@ -457,11 +457,11 @@ def report_for(records: list[dict[str, Any]], turn: Turn, plan: list[dict]) -> t
         lines.append("TreeSHAP 贡献较大的特征：" + "、".join(
             f"{item['label']}（{item['amount_cny'] / 10000:+,.1f} 万元）"
             for item in sale["explanation"]["contributions"][:3]
-        ) + "。贡献值描述模型输出的组成。" + reference)
+        ) + "。贡献值描述模型输出相对基准的组成，用于解释预测，不解释因果关系。" + reference)
         if sale["comparables"]:
             comparable = sale["comparables"][0]
             scope = {"community": "同小区", "business": "同商圈", "district": "同行政区"}.get(comparable["scope"], "同地理分组")
-            lines.append(f"2025 年 1–6 月{scope}、同卧室数与面积段有 {comparable['count']} 笔样本，"
+            lines.append(f"2025 年 1–6 月{scope}、同卧室数、{comparable['area_min']:g}–{comparable['area_max']:g} ㎡面积段有 {comparable['count']} 笔样本，"
                          f"成交中位数 {comparable['median_price_cny'] / 10000:,.1f} 万元。{reference}")
         else:
             lines.append("同户型、同面积段的可比样本不足，未展示分组中位数。")

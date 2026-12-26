@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SUBMISSION = ROOT / "01_国赛提交"
 SOURCE = ROOT / "02_项目源码"
 DOCS = ROOT / "03_文档与答辩"
-ARCHIVE = SUBMISSION / "HouseMind_AI_国赛项目_1.6_2026-12-26.zip"
+ARCHIVE = SUBMISSION / "HouseMind_AI_国赛项目_1.7_2026-12-26.zip"
 
 
 def collect():

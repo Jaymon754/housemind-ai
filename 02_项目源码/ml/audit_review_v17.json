@@ -1,0 +1,92 @@
+{
+  "utc": "2026-12-26T14:30:16+00:00",
+  "version": "1.7.0",
+  "prompt": "核对北京朝阳望京 90㎡两室 2025-08 的成交、租金和来源。",
+  "mode": "beijing-deepseek",
+  "audit": {
+    "model": "deepseek-v4-pro",
+    "verdict": "pass",
+    "findings": [],
+    "elapsed_ms": 2092
+  },
+  "ledger": {
+    "items": [
+      {
+        "id": "valuation",
+        "label": "历史估值、区间与可比样本",
+        "status": "covered",
+        "detail": "成交工具返回点估计、80% 区间和分组可比。",
+        "evidence": [
+          "北京历史成交估值与归因"
+        ]
+      },
+      {
+        "id": "rent",
+        "label": "同期租金参照与收益率口径",
+        "status": "covered",
+        "detail": "租赁工具按选定月份返回全市挂牌样本口径。",
+        "evidence": [
+          "北京同期挂牌租金"
+        ]
+      },
+      {
+        "id": "source",
+        "label": "可回到原文的引用",
+        "status": "covered",
+        "detail": "报告含 4 条可定位引用。",
+        "evidence": [
+          "北京二手住宅历史成交快照",
+          "2025-08 北京住宅租赁监测",
+          "北京整租参考与单套租金的使用边界"
+        ]
+      }
+    ],
+    "covered": 3,
+    "total": 3,
+    "verdict": "covered"
+  },
+  "provider_calls": [
+    {
+      "stage": "planning",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 588,
+      "output_tokens": 113,
+      "total_tokens": 701,
+      "cache_hit_tokens": 384,
+      "tariff_cny": [
+        0.00066368,
+        0.00132736
+      ],
+      "elapsed_ms": 851
+    },
+    {
+      "stage": "composition",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 240,
+      "output_tokens": 16,
+      "total_tokens": 256,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.000304,
+        0.000608
+      ],
+      "elapsed_ms": 499
+    },
+    {
+      "stage": "review",
+      "model": "deepseek-v4-pro",
+      "result": "received",
+      "input_tokens": 3373,
+      "output_tokens": 16,
+      "total_tokens": 3389,
+      "cache_hit_tokens": 3328,
+      "tariff_cny": [
+        0.0009177,
+        0.0018354
+      ],
+      "elapsed_ms": 2081
+    }
+  ]
+}
