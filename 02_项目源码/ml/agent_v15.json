@@ -1,0 +1,158 @@
+{
+  "utc": "2026-12-26T13:16:12+00:00",
+  "version": "1.5.0",
+  "prompt": "这套房该先核对哪一项？",
+  "steps": {
+    "district": {
+      "mode": "beijing-deepseek",
+      "tools": [
+        "search_property_knowledge",
+        "analyze_beijing_sale"
+      ],
+      "citations": 3,
+      "composition": "deepseek",
+      "calls": [
+        {
+          "stage": "planning",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 569,
+          "output_tokens": 44,
+          "total_tokens": 613,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000745,
+            0.00149
+          ],
+          "elapsed_ms": 573
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 175,
+          "output_tokens": 6,
+          "total_tokens": 181,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000199,
+            0.000398
+          ],
+          "elapsed_ms": 385
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 186,
+          "output_tokens": 5,
+          "total_tokens": 191,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000206,
+            0.000412
+          ],
+          "elapsed_ms": 414
+        },
+        {
+          "stage": "composition",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 195,
+          "output_tokens": 14,
+          "total_tokens": 209,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000251,
+            0.000502
+          ],
+          "elapsed_ms": 405
+        }
+      ],
+      "reviews": [
+        "检索到 4 条口径片段 → 核对成交区间与可比样本",
+        "成交定位到行政区，首组可比样本 1102 笔，风险提示 2 条 → 暂停核验，请补充商圈或小区后再比较"
+      ],
+      "checks": [
+        "模型给出风险提示，补查历史区间适用范围"
+      ],
+      "passed": true
+    },
+    "business": {
+      "mode": "beijing-deepseek",
+      "tools": [
+        "search_property_knowledge",
+        "analyze_beijing_sale"
+      ],
+      "citations": 3,
+      "composition": "deepseek",
+      "calls": [
+        {
+          "stage": "planning",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 569,
+          "output_tokens": 44,
+          "total_tokens": 613,
+          "cache_hit_tokens": 384,
+          "tariff_cny": [
+            0.00036868,
+            0.00073736
+          ],
+          "elapsed_ms": 442
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 159,
+          "output_tokens": 6,
+          "total_tokens": 165,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000183,
+            0.000366
+          ],
+          "elapsed_ms": 623
+        },
+        {
+          "stage": "review",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 169,
+          "output_tokens": 6,
+          "total_tokens": 175,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000193,
+            0.000386
+          ],
+          "elapsed_ms": 463
+        },
+        {
+          "stage": "composition",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 195,
+          "output_tokens": 14,
+          "total_tokens": 209,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000251,
+            0.000502
+          ],
+          "elapsed_ms": 736
+        }
+      ],
+      "reviews": [
+        "检索到 4 条口径片段 → 核对成交区间与可比样本",
+        "成交定位到商圈，首组可比样本 108 笔，风险提示 1 条 → 证据已足够，结束核验"
+      ],
+      "checks": [
+        "模型给出风险提示，补查历史区间适用范围"
+      ],
+      "passed": true
+    }
+  },
+  "passed": true
+}

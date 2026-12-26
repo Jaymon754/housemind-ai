@@ -1,38 +1,50 @@
-.PHONY: install dev start build train test rag-eval pdf video remote-check docker clean
+.PHONY: install dev start build train beijing-data test rag-eval pdf national-pdf video remote-check review-smoke docker clean package
+
+SRC := 02_项目源码
+SCRIPTS := $(SRC)/scripts
 
 install:
-	./scripts/bootstrap.sh
+	./$(SCRIPTS)/bootstrap.sh
 
 dev:
-	./scripts/dev.sh
+	./$(SCRIPTS)/dev.sh
 
 start:
-	./scripts/start.sh
+	.venv/bin/python run.py
 
 build:
-	cd frontend && pnpm build
+	cd $(SRC)/frontend && pnpm build
 
 train:
-	./scripts/train.sh
+	./$(SCRIPTS)/train.sh
+
+beijing-data:
+	cd $(SRC) && ../.venv/bin/python -m ml.train_beijing
 
 test:
-	.venv/bin/python -m pytest tests -q
+	cd $(SRC) && ../.venv/bin/python -m pytest tests -q
 
 rag-eval:
-	.venv/bin/python ml/evaluate_rag.py
+	cd $(SRC) && ../.venv/bin/python ml/evaluate_rag.py
 
-pdf:
-	./scripts/build_pdf.sh
+pdf national-pdf:
+	./$(SCRIPTS)/build_pdf.sh national
 
 video:
-	.venv/bin/python scripts/build_demo_video.py
+	.venv/bin/python $(SCRIPTS)/build_national_demo.py
+
+package:
+	.venv/bin/python $(SCRIPTS)/package_national.py
 
 remote-check:
-	.venv/bin/python scripts/check_remote.py
+	.venv/bin/python $(SCRIPTS)/check_remote.py
+
+review-smoke:
+	.venv/bin/python $(SCRIPTS)/check_review_release.py
 
 docker:
 	docker compose up --build
 
 clean:
-	rm -rf frontend/dist .pytest_cache
-	find . -name '__pycache__' -type d -prune -exec rm -rf {} +
+	rm -rf $(SRC)/frontend/dist .pytest_cache $(SRC)/.pytest_cache
+	find $(SRC) -name node_modules -prune -o -name '__pycache__' -type d -prune -exec rm -rf {} +

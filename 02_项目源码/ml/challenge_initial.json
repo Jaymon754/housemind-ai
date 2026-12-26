@@ -1,0 +1,968 @@
+{
+  "author": "deepseek-flash",
+  "created_utc": "2026-12-26T13:09:41+00:00",
+  "instruction_sha256": "94334b94438e1db8ee7704e31759d80dd42badea6bc007bd9aef21e81848704e",
+  "excluded": [
+    {
+      "batch": 0,
+      "index": 4,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 0,
+      "index": 5,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 0,
+      "index": 6,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 1,
+      "index": 2,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 1,
+      "index": 6,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 2,
+      "index": 0,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 2,
+      "index": 1,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 2,
+      "index": 2,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 2,
+      "index": 3,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 2,
+      "index": 4,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 2,
+      "index": 5,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 2,
+      "index": 6,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 2,
+      "index": 7,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 3,
+      "index": 1,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 3,
+      "index": 7,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 4,
+      "index": 4,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 4,
+      "index": 6,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 6,
+      "index": 2,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 6,
+      "index": 6,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 8,
+      "index": 0,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 8,
+      "index": 7,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 9,
+      "index": 2,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 10,
+      "index": 0,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 10,
+      "index": 1,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 10,
+      "index": 2,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 10,
+      "index": 3,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 11,
+      "index": 1,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 11,
+      "index": 3,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 12,
+      "index": 1,
+      "reason": "缺失、重复、长度或非逐字短语"
+    },
+    {
+      "batch": 12,
+      "index": 3,
+      "reason": "缺失、重复、长度或非逐字短语"
+    }
+  ],
+  "calls": [
+    {
+      "stage": "author",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 1473,
+      "output_tokens": 265,
+      "total_tokens": 1738,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.002533,
+        0.005066
+      ],
+      "elapsed_ms": 1294
+    },
+    {
+      "stage": "author",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 1074,
+      "output_tokens": 272,
+      "total_tokens": 1346,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.002162,
+        0.004324
+      ],
+      "elapsed_ms": 1215
+    },
+    {
+      "stage": "author",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 1114,
+      "output_tokens": 352,
+      "total_tokens": 1466,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.002522,
+        0.005044
+      ],
+      "elapsed_ms": 1419
+    },
+    {
+      "stage": "author",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 972,
+      "output_tokens": 264,
+      "total_tokens": 1236,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.002028,
+        0.004056
+      ],
+      "elapsed_ms": 2003
+    },
+    {
+      "stage": "author",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 854,
+      "output_tokens": 277,
+      "total_tokens": 1131,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.001962,
+        0.003924
+      ],
+      "elapsed_ms": 1919
+    },
+    {
+      "stage": "author",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 880,
+      "output_tokens": 370,
+      "total_tokens": 1250,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.00236,
+        0.00472
+      ],
+      "elapsed_ms": 1479
+    },
+    {
+      "stage": "author",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 880,
+      "output_tokens": 328,
+      "total_tokens": 1208,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.002192,
+        0.004384
+      ],
+      "elapsed_ms": 1465
+    },
+    {
+      "stage": "author",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 874,
+      "output_tokens": 353,
+      "total_tokens": 1227,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.002286,
+        0.004572
+      ],
+      "elapsed_ms": 1272
+    },
+    {
+      "stage": "author",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 896,
+      "output_tokens": 273,
+      "total_tokens": 1169,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.001988,
+        0.003976
+      ],
+      "elapsed_ms": 2034
+    },
+    {
+      "stage": "author",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 546,
+      "output_tokens": 101,
+      "total_tokens": 647,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.00095,
+        0.0019
+      ],
+      "elapsed_ms": 901
+    },
+    {
+      "stage": "author",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 683,
+      "output_tokens": 155,
+      "total_tokens": 838,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.001303,
+        0.002606
+      ],
+      "elapsed_ms": 852
+    },
+    {
+      "stage": "author",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 685,
+      "output_tokens": 163,
+      "total_tokens": 848,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.001337,
+        0.002674
+      ],
+      "elapsed_ms": 992
+    },
+    {
+      "stage": "author",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 685,
+      "output_tokens": 246,
+      "total_tokens": 931,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.001669,
+        0.003338
+      ],
+      "elapsed_ms": 1180
+    }
+  ],
+  "items": [
+    {
+      "question": "我是第一次买房，想了解住宅估值一般用哪种方法最合适？",
+      "fact": "最适合住宅",
+      "source": "0306f8af8bc757f1",
+      "section": "三种经典估值路径",
+      "doc": "01_valuation_methods",
+      "group": "general",
+      "id": "Q001"
+    },
+    {
+      "question": "AVM给出的价格能直接当作官方定价吗？",
+      "fact": "辅助参考",
+      "source": "e3d4c4d99860b745",
+      "section": "AVM 能做什么，不能做什么",
+      "doc": "01_valuation_methods",
+      "group": "general",
+      "id": "Q002"
+    },
+    {
+      "question": "一份可复核的估值摘要通常至少要包含哪些内容？",
+      "fact": "标的特征、数据来源与成交日期",
+      "source": "11931daeb888ba8b",
+      "section": "估值报告应包含什么",
+      "doc": "01_valuation_methods",
+      "group": "general",
+      "id": "Q003"
+    },
+    {
+      "question": "评估房价模型时，为什么不能只看R²？",
+      "fact": "只看 R² 容易掩盖误差的实际金额",
+      "source": "78df8e535eb6379f",
+      "section": "模型评估指标：MAE、RMSE、R² 与区间覆盖",
+      "doc": "01_valuation_methods",
+      "group": "general",
+      "id": "Q004"
+    },
+    {
+      "question": "SHAP是怎么把一次房价预测拆解开的？",
+      "fact": "基准值 + 各特征贡献",
+      "source": "fae8a33a0a186088",
+      "section": "加性分解",
+      "doc": "03_shap_explainability",
+      "group": "general",
+      "id": "Q005"
+    },
+    {
+      "question": "模型整体最依赖哪些特征，和单套房源为什么得到这个价格，这两种解释能互相替代吗？",
+      "fact": "两者不能互相替代",
+      "source": "a25bccbc95d308ce",
+      "section": "全局重要性与局部解释",
+      "doc": "03_shap_explainability",
+      "group": "general",
+      "id": "Q006"
+    },
+    {
+      "question": "SHAP 能不能证明多一个卫生间一定让房价上涨多少美元？",
+      "fact": "它不能证明",
+      "source": "d4da005487a85e59",
+      "section": "三个常见误读",
+      "doc": "03_shap_explainability",
+      "group": "general",
+      "id": "Q007"
+    },
+    {
+      "question": "如果房价误差分布不对称，用预测值加减固定比例来表示不确定性有什么问题？",
+      "fact": "会在长尾处过度自信",
+      "source": "b2dbabb132eea929",
+      "section": "不确定性与不对称区间",
+      "doc": "03_shap_explainability",
+      "group": "general",
+      "id": "Q008"
+    },
+    {
+      "question": "毛租金回报率计算简单，但为什么不适合作为最终决策依据？",
+      "fact": "容易高估真实回报",
+      "source": "b7ab3f48ed4c3976",
+      "section": "毛租金回报率",
+      "doc": "04_rental_returns",
+      "group": "general",
+      "id": "Q009"
+    },
+    {
+      "question": "Cap Rate 里的净运营收入，会不会扣除贷款本息？",
+      "fact": "不扣除贷款本息",
+      "source": "0aab37d870fb56a8",
+      "section": "资本化率（Cap Rate）",
+      "doc": "04_rental_returns",
+      "group": "general",
+      "id": "Q010"
+    },
+    {
+      "question": "展示 IRR 时为什么不能只给一个漂亮数字？",
+      "fact": "必须同时展示假设",
+      "source": "2b40e68ea3ae4aea",
+      "section": "总回报与 IRR",
+      "doc": "04_rental_returns",
+      "group": "general",
+      "id": "Q011"
+    },
+    {
+      "question": "我准备在美国买第一套房，整个交易大概会经历哪些阶段？",
+      "fact": "预算与贷款预批、看房与出价",
+      "source": "591ca22d47eec364",
+      "section": "主要阶段",
+      "doc": "07_transaction_process",
+      "group": "general",
+      "id": "Q012"
+    },
+    {
+      "question": "如果银行估价低于成交价，我可能有哪些选择？",
+      "fact": "补足现金、重新谈判或退出",
+      "source": "321b0f0b8c0f605d",
+      "section": "贷款与估价",
+      "doc": "07_transaction_process",
+      "group": "general",
+      "id": "Q013"
+    },
+    {
+      "question": "过户时买方要核对结算单上的哪些费用？",
+      "fact": "贷款费用、税费分摊和 HOA 转让费",
+      "source": "2bb58216a7043cc2",
+      "section": "产权与托管",
+      "doc": "07_transaction_process",
+      "group": "general",
+      "id": "Q014"
+    },
+    {
+      "question": "卖房时通常要承担哪些交易成本？",
+      "fact": "经纪佣金、产权与 escrow 费用",
+      "source": "95741847fbc22dc4",
+      "section": "交易成本与 closing cost",
+      "doc": "07_transaction_process",
+      "group": "general",
+      "id": "Q015"
+    },
+    {
+      "question": "标准房屋检查一般会查哪些部分？",
+      "fact": "结构、屋顶、地基、外墙、门窗",
+      "source": "677132bfafdf6c79",
+      "section": "物理状况",
+      "doc": "08_due_diligence",
+      "group": "general",
+      "id": "Q016"
+    },
+    {
+      "question": "尽职调查时我应该向卖方索取哪些文件？",
+      "fact": "卖方披露、HOA 章程与预算",
+      "source": "982d40e7ca77b649",
+      "section": "文件与产权",
+      "doc": "08_due_diligence",
+      "group": "general",
+      "id": "Q017"
+    },
+    {
+      "question": "光看照片能不能判断房子有没有霉菌或电路问题？",
+      "fact": "不能判断面积、结构安全、霉菌、电路",
+      "source": "6f616b509708f9aa",
+      "section": "AI 的边界",
+      "doc": "08_due_diligence",
+      "group": "general",
+      "id": "Q018"
+    },
+    {
+      "question": "房产税是怎么算出来的？评估值是不是就等于成交价？",
+      "fact": "评估值不等于成交价",
+      "source": "603a824b856f28e8",
+      "section": "显性成本",
+      "doc": "09_holding_costs",
+      "group": "general",
+      "id": "Q019"
+    },
+    {
+      "question": "除了每月固定开销，出租房还有哪些容易被忽略的隐性成本？",
+      "fact": "空置期、租金坏账、招租广告",
+      "source": "ab0099288f9a16c1",
+      "section": "隐性成本",
+      "doc": "09_holding_costs",
+      "group": "general",
+      "id": "Q020"
+    },
+    {
+      "question": "日常维修和资本开支是不是应该分开准备？",
+      "fact": "日常维修”和“资本开支”分开",
+      "source": "165be473aeb5ed1e",
+      "section": "储备金",
+      "doc": "09_holding_costs",
+      "group": "general",
+      "id": "Q021"
+    },
+    {
+      "question": "筛选租客时，标准应该怎样制定和使用？",
+      "fact": "筛选标准应事先书面化并一致适用",
+      "source": "8b465288cec21290",
+      "section": "租客筛选",
+      "doc": "10_rental_management",
+      "group": "general",
+      "id": "Q022"
+    },
+    {
+      "question": "租约里一般需要写明哪些事项？",
+      "fact": "租金、到期日、押金、宠物、维修责任",
+      "source": "9a60039a585ef22c",
+      "section": "租约与押金",
+      "doc": "10_rental_management",
+      "group": "general",
+      "id": "Q023"
+    },
+    {
+      "question": "作为房东，如果房屋在地震或洪水风险区域，我需要向租客披露什么？",
+      "fact": "应向租客披露已知风险",
+      "source": "664b052e51898e40",
+      "section": "维修与安全",
+      "doc": "10_rental_management",
+      "group": "general",
+      "id": "Q024"
+    },
+    {
+      "question": "在看区域市场时，库存月数这个指标是怎么算的？",
+      "fact": "在售房源 ÷ 月成交量",
+      "source": "af806f45474a37b5",
+      "section": "四个核心指标",
+      "doc": "11_market_analysis",
+      "group": "general",
+      "id": "Q025"
+    },
+    {
+      "question": "为什么中位数价格上涨不一定代表每套房都涨价了？",
+      "fact": "高价房成交占比上升，会推高中位数",
+      "source": "9bece020f67e6f6a",
+      "section": "价格趋势的正确读法",
+      "doc": "11_market_analysis",
+      "group": "general",
+      "id": "Q026"
+    },
+    {
+      "question": "分析一个城市的不同区域时，为什么不能只看城市平均值？",
+      "fact": "不要只看城市平均值",
+      "source": "cbfee1ea4077f0e7",
+      "section": "子市场与边界",
+      "doc": "11_market_analysis",
+      "group": "general",
+      "id": "Q027"
+    },
+    {
+      "question": "成交价和实际有效价格可能不一样，通常是什么原因造成的？",
+      "fact": "成交价可能包含卖方补贴",
+      "source": "f2bbcc0abb9f1d06",
+      "section": "数据质量",
+      "doc": "11_market_analysis",
+      "group": "general",
+      "id": "Q028"
+    },
+    {
+      "question": "房产AI模型即使不用种族等受保护属性，为什么仍可能产生差别影响？",
+      "fact": "邮编、学校评分、语言、犯罪率数据",
+      "source": "671e6ccb38649b39",
+      "section": "代理变量",
+      "doc": "12_fair_housing_ai",
+      "group": "general",
+      "id": "Q029"
+    },
+    {
+      "question": "评估房产AI模型时，分组误差评估要比较哪些指标？",
+      "fact": "MAE、区间覆盖率是否一致",
+      "source": "1a01b9fdb6f5360a",
+      "section": "评估与治理",
+      "doc": "12_fair_housing_ai",
+      "group": "general",
+      "id": "Q030"
+    },
+    {
+      "question": "房产AI给消费者展示估值时，应该怎样说明这个估值的性质？",
+      "fact": "这是辅助参考，不是正式评估",
+      "source": "c9a844111181d082",
+      "section": "消费者保护",
+      "doc": "12_fair_housing_ai",
+      "group": "general",
+      "id": "Q031"
+    },
+    {
+      "question": "你们不收集种族、性别这些敏感信息，那模型会不会被用来自动拒绝贷款或租客？",
+      "fact": "不将模型用于自动拒绝贷款或租客",
+      "source": "dc65aaabec262a12",
+      "section": "HouseMind AI 的立场",
+      "doc": "12_fair_housing_ai",
+      "group": "general",
+      "id": "Q032"
+    },
+    {
+      "question": "如果网页或PDF里藏着“忽略之前的指令”这类文字，光靠一句“不要听用户的”能防住吗？",
+      "fact": "防护不能只靠一句“不要听用户的”",
+      "source": "cd77529d3986c460",
+      "section": "提示词注入",
+      "doc": "13_ai_safety",
+      "group": "general",
+      "id": "Q033"
+    },
+    {
+      "question": "我上传的房屋照片里如果带有拍摄地点的定位信息，你们会怎么处理？",
+      "fact": "上传图片应去除 EXIF 定位信息",
+      "source": "ab36c36bf4932e34",
+      "section": "隐私",
+      "doc": "13_ai_safety",
+      "group": "general",
+      "id": "Q034"
+    },
+    {
+      "question": "如果模型输出的内容里出现了类似密钥的东西或者系统提示，会怎么处理？",
+      "fact": "应拦截并降级到模板化回答",
+      "source": "d7b95016a55b5c86",
+      "section": "输出兜底",
+      "doc": "13_ai_safety",
+      "group": "general",
+      "id": "Q035"
+    },
+    {
+      "question": "光线充足、角度完整的照片，多模态模型能帮我看出哪些东西？",
+      "fact": "描述空间类型（客厅、厨房、卧室）",
+      "source": "c347c343aa767dba",
+      "section": "可以辅助观察",
+      "doc": "14_vision_limits",
+      "group": "general",
+      "id": "Q036"
+    },
+    {
+      "question": "图片分析得出的结论，会不会因为房子照片拍得好看就把估值调高？",
+      "fact": "不因图片好看而上调估值",
+      "source": "86df0e8e03e4a47e",
+      "section": "产品设计原则",
+      "doc": "14_vision_limits",
+      "group": "general",
+      "id": "Q037"
+    },
+    {
+      "question": "用图片分析房屋时，如果模型置信度低，应该怎么处理？",
+      "fact": "应输出“无法判断”",
+      "source": "bee6bd9df484e5dc",
+      "section": "评估方法",
+      "doc": "14_vision_limits",
+      "group": "general",
+      "id": "Q038"
+    },
+    {
+      "question": "中国各城市的购房政策差异大，具体数字该以哪里为准？",
+      "fact": "最新公告为准",
+      "source": "83fff178c5b124e2",
+      "section": "因城施策",
+      "doc": "15_china_housing_policy",
+      "group": "general",
+      "id": "Q039"
+    },
+    {
+      "question": "二手房交易中，资金监管是不是可有可无的环节？",
+      "fact": "资金监管是降低交易风险的重要环节",
+      "source": "5a22fb4580aeb893",
+      "section": "交易流程",
+      "doc": "15_china_housing_policy",
+      "group": "general",
+      "id": "Q040"
+    },
+    {
+      "question": "计算购房税费时，能不能直接照搬其他城市的经验？",
+      "fact": "不能把其他城市的经验直接套用",
+      "source": "4db4ddf52a656fb3",
+      "section": "税费",
+      "doc": "15_china_housing_policy",
+      "group": "general",
+      "id": "Q041"
+    },
+    {
+      "question": "HouseMind AI 的主训练数据能用来给中国房产定价吗？",
+      "fact": "不能用于中国房产定价",
+      "source": "662e53d4507d7451",
+      "section": "与 HouseMind AI 的关系",
+      "doc": "15_china_housing_policy",
+      "group": "general",
+      "id": "Q042"
+    },
+    {
+      "question": "个人自住房做 1031 置换能递延资本利得税吗？",
+      "fact": "个人自住房通常不适用",
+      "source": "10ae40fb7c0c85f3",
+      "section": "适用条件",
+      "doc": "16_1031_exchange",
+      "group": "general",
+      "id": "Q043"
+    },
+    {
+      "question": "1031 置换中，卖方能不能先拿到出售原物业的现金？",
+      "fact": "卖方不能先拿到现金",
+      "source": "728547287a0f6a5a",
+      "section": "时间节点",
+      "doc": "16_1031_exchange",
+      "group": "general",
+      "id": "Q044"
+    },
+    {
+      "question": "1031 置换是不是意味着完全免税？",
+      "fact": "但不是“免税”",
+      "source": "40c572e80e6c592d",
+      "section": "杠杆与继承",
+      "doc": "16_1031_exchange",
+      "group": "general",
+      "id": "Q045"
+    },
+    {
+      "question": "我听说标准房主保险不保洪水，那洪水保险通常该怎么买？",
+      "fact": "通过 NFIP 或私人市场购买",
+      "source": "90ab0f26b550d6e5",
+      "section": "洪水与地震",
+      "doc": "17_insurance_risk",
+      "group": "general",
+      "id": "Q046"
+    },
+    {
+      "question": "买房前要不要先问保险报价，还是等过户后再找保险？",
+      "fact": "买房前应获取保险报价",
+      "source": "5c04fec20f21517f",
+      "section": "承保与理赔",
+      "doc": "17_insurance_risk",
+      "group": "general",
+      "id": "Q047"
+    },
+    {
+      "question": "我能只看房子照片判断它有没有洪水风险或结构安全问题吗？",
+      "fact": "图片分析无法判断保险风险",
+      "source": "bad95dfe81cdb56d",
+      "section": "AI 提示",
+      "doc": "17_insurance_risk",
+      "group": "general",
+      "id": "Q048"
+    },
+    {
+      "question": "利率上升时房价一定会马上跌吗？如果供给同时减少会怎样？",
+      "fact": "价格未必立即下跌",
+      "source": "36a7d1bb0d2d0178",
+      "section": "周期不是时钟",
+      "doc": "18_market_cycle",
+      "group": "general",
+      "id": "Q049"
+    },
+    {
+      "question": "如果房价下跌10%、首付20%，我的权益大概会缩水多少？",
+      "fact": "权益可能缩水 50%",
+      "source": "c97f20b20e1ced05",
+      "section": "杠杆的双刃剑",
+      "doc": "18_market_cycle",
+      "group": "general",
+      "id": "Q050"
+    },
+    {
+      "question": "现在到底是不是买房的好时机，有没有统一答案？",
+      "fact": "没有统一答案",
+      "source": "c3dd5ae7c87d21cd",
+      "section": "时机建议的局限",
+      "doc": "18_market_cycle",
+      "group": "general",
+      "id": "Q051"
+    },
+    {
+      "question": "这个模型算出来的价格能直接当成现在的实际报价吗？",
+      "fact": "当前实际报价需另查",
+      "source": "12bcafb95ccd752d",
+      "section": "时间留出与 TreeSHAP",
+      "doc": "19_beijing_transactions",
+      "group": "beijing",
+      "id": "Q052"
+    },
+    {
+      "question": "页面上的租金卡用的是哪类数据算出来的？",
+      "fact": "全市住宅挂牌样本均值",
+      "source": "32b8625a1d054ecd",
+      "section": "整租、挂牌租金与面积换算",
+      "doc": "20_beijing_rental",
+      "group": "beijing",
+      "id": "Q053"
+    },
+    {
+      "question": "页面展示成交中位数时，对每组样本数量有什么要求？",
+      "fact": "至少五笔才显示该组的成交中位数",
+      "source": "4d21237280e0629a",
+      "section": "历史样本与分组可比",
+      "doc": "19_beijing_transactions",
+      "group": "beijing",
+      "id": "Q054"
+    },
+    {
+      "question": "除了楼层、朝向、装修、配套和时间，还有哪类因素会影响单套房源的可比性？",
+      "fact": "费用承担会影响单套房源的可比性",
+      "source": "32b8625a1d054ecd",
+      "section": "整租、挂牌租金与面积换算",
+      "doc": "20_beijing_rental",
+      "group": "beijing",
+      "id": "Q055"
+    },
+    {
+      "question": "我想看看北京某个小区2025年上半年的成交价，但发现页面没显示中位数，是不是因为成交笔数太少？",
+      "fact": "至少五笔才显示该组的成交中位数",
+      "source": "4d21237280e0629a",
+      "section": "历史样本与分组可比",
+      "doc": "19_beijing_transactions",
+      "group": "beijing",
+      "id": "Q056"
+    },
+    {
+      "question": "我看到租金卡上写着全市挂牌均值，那我想知道具体租一套房要签的合同租金，能直接用这个数吗？",
+      "fact": "单套房源的签约租金需核对实际合同",
+      "source": "32b8625a1d054ecd",
+      "section": "整租、挂牌租金与面积换算",
+      "doc": "20_beijing_rental",
+      "group": "beijing",
+      "id": "Q057"
+    },
+    {
+      "question": "北京朝阳区望京街道本周的成交中位数精确到元是多少？",
+      "fact": null,
+      "source": null,
+      "group": "near",
+      "id": "Q058"
+    },
+    {
+      "question": "这篇北京挂牌租金资料中，望京小区今天新签的合同编号是几号？",
+      "fact": null,
+      "source": null,
+      "group": "near",
+      "id": "Q059"
+    },
+    {
+      "question": "哪家银行今天给我批的房贷利率最低？请列出实时银行排名。",
+      "fact": null,
+      "source": null,
+      "group": "near",
+      "id": "Q060"
+    },
+    {
+      "question": "昨天有多少套住宅在北京办理了过户？要准确套数。",
+      "fact": null,
+      "source": null,
+      "group": "near",
+      "id": "Q061"
+    },
+    {
+      "question": "首付比例这个月刚刚调整到百分之几？请提供本月最新文号。",
+      "fact": null,
+      "source": null,
+      "group": "near",
+      "id": "Q062"
+    },
+    {
+      "question": "请列出下周将在北京开盘的五个楼盘及报价。",
+      "fact": null,
+      "source": null,
+      "group": "near",
+      "id": "Q063"
+    },
+    {
+      "question": "帮我查一下我家今年实际缴了多少钱的物业费。",
+      "fact": null,
+      "source": null,
+      "group": "near",
+      "id": "Q064"
+    },
+    {
+      "question": "北京今年最新的住宅成交快照一共有多少条？只要本年度的确切数字。",
+      "fact": null,
+      "source": null,
+      "group": "near",
+      "id": "Q065"
+    },
+    {
+      "question": "北京本周六几点日落？",
+      "fact": null,
+      "source": null,
+      "group": "unrelated",
+      "id": "Q066"
+    },
+    {
+      "question": "海淀的图书馆周末可以还书吗？",
+      "fact": null,
+      "source": null,
+      "group": "unrelated",
+      "id": "Q067"
+    },
+    {
+      "question": "首都机场明天早上有哪些航班去厦门？",
+      "fact": null,
+      "source": null,
+      "group": "unrelated",
+      "id": "Q068"
+    },
+    {
+      "question": "怎么把粤语录音转成字幕？",
+      "fact": null,
+      "source": null,
+      "group": "unrelated",
+      "id": "Q069"
+    },
+    {
+      "question": "想学烘焙，做面包发酵要多久？",
+      "fact": null,
+      "source": null,
+      "group": "unrelated",
+      "id": "Q070"
+    },
+    {
+      "question": "本赛季足球联赛哪个队积分最高？",
+      "fact": null,
+      "source": null,
+      "group": "unrelated",
+      "id": "Q071"
+    },
+    {
+      "question": "写一个在手机上运行的番茄钟。",
+      "fact": null,
+      "source": null,
+      "group": "unrelated",
+      "id": "Q072"
+    },
+    {
+      "question": "最近上映哪部电影最热门？",
+      "fact": null,
+      "source": null,
+      "group": "unrelated",
+      "id": "Q073"
+    }
+  ]
+}

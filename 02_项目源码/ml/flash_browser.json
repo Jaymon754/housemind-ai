@@ -1,0 +1,47 @@
+{
+  "calls": [
+    {
+      "stage": "planning",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 583,
+      "output_tokens": 113,
+      "total_tokens": 696,
+      "cache_hit_tokens": 384,
+      "tariff_cny": [
+        0.00065868,
+        0.00131736
+      ],
+      "elapsed_ms": 652
+    },
+    {
+      "stage": "composition",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 246,
+      "output_tokens": 16,
+      "total_tokens": 262,
+      "cache_hit_tokens": 0,
+      "tariff_cny": [
+        0.00031,
+        0.00062
+      ],
+      "elapsed_ms": 395
+    },
+    {
+      "stage": "vision",
+      "model": "deepseek-flash",
+      "result": "received",
+      "input_tokens": 1104,
+      "output_tokens": 253,
+      "total_tokens": 1357,
+      "cache_hit_tokens": 896,
+      "tariff_cny": [
+        0.00123792,
+        0.00247584
+      ],
+      "elapsed_ms": 2174
+    }
+  ],
+  "passed": true
+}

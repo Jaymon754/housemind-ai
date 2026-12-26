@@ -19,9 +19,9 @@ data/
 
 # Frontend
 frontend/node_modules/
-frontend/dist/
-frontend/.vite/
-frontend/coverage/
+02_项目源码/frontend/dist/
+02_项目源码/frontend/.vite/
+02_项目源码/frontend/coverage/
 .pnpm-store/
 node_modules/
 
@@ -37,5 +37,9 @@ Datasets/.idea/
 :memory:.ses
 
 # Local submission archives
-releases/
+01_国赛提交/*.zip
+03_文档与答辩/内部评审/
+.local/
+.tmp/
+*.tsbuildinfo
 .uv-cache/

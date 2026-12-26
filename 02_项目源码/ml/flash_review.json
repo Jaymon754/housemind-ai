@@ -1,0 +1,147 @@
+{
+  "utc": "2026-12-26T12:55:06+00:00",
+  "version": "1.4.0",
+  "model": "deepseek-flash",
+  "steps": {
+    "overview": {
+      "mode": "beijing-deepseek",
+      "tools": [
+        "analyze_beijing_sale",
+        "reference_beijing_rent",
+        "search_property_knowledge"
+      ],
+      "citations": 4,
+      "composition": "deepseek",
+      "calls": [
+        {
+          "stage": "planning",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 583,
+          "output_tokens": 113,
+          "total_tokens": 696,
+          "cache_hit_tokens": 384,
+          "tariff_cny": [
+            0.00065868,
+            0.00131736
+          ],
+          "elapsed_ms": 808
+        },
+        {
+          "stage": "composition",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 246,
+          "output_tokens": 16,
+          "total_tokens": 262,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.00031,
+            0.00062
+          ],
+          "elapsed_ms": 497
+        }
+      ],
+      "estimate_cny": 4733914.5,
+      "interval_cny": [
+        3733463,
+        5744384
+      ],
+      "shap_error_cny": 2.23
+    },
+    "follow_up": {
+      "mode": "beijing-deepseek",
+      "tools": [
+        "reference_beijing_rent"
+      ],
+      "citations": 1,
+      "composition": "local",
+      "calls": [
+        {
+          "stage": "planning",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 402,
+          "output_tokens": 43,
+          "total_tokens": 445,
+          "cache_hit_tokens": 256,
+          "tariff_cny": [
+            0.00032312,
+            0.00064624
+          ],
+          "elapsed_ms": 464
+        }
+      ],
+      "gross_yield_pct": 1.92
+    },
+    "current_price": {
+      "mode": "beijing-local",
+      "tools": [
+        "search_property_knowledge"
+      ],
+      "citations": 1,
+      "composition": "local",
+      "calls": []
+    },
+    "reject": {
+      "mode": "local-no-evidence",
+      "calls": [],
+      "citations": 0
+    },
+    "rag": {
+      "mode": "deepseek-verified",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 370,
+          "output_tokens": 35,
+          "total_tokens": 405,
+          "cache_hit_tokens": 128,
+          "tariff_cny": [
+            0.00038456,
+            0.00076912
+          ],
+          "elapsed_ms": 600
+        }
+      ],
+      "citations": 1
+    },
+    "no_consent": {
+      "mode": "local-vision",
+      "observations": 4,
+      "calls": []
+    },
+    "vision": {
+      "mode": "remote-vision",
+      "observations": 3,
+      "calls": [
+        {
+          "stage": "vision",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 1104,
+          "output_tokens": 242,
+          "total_tokens": 1346,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.002072,
+            0.004144
+          ],
+          "elapsed_ms": 1735
+        }
+      ],
+      "questions": 3,
+      "living_room": true
+    }
+  },
+  "passed": true,
+  "requests": 5,
+  "reported_tokens": 3154,
+  "missing_usage": 0,
+  "tariff_cny": [
+    0.00374836,
+    0.00749672
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "summary": {
+    "model": "deepseek-flash",
+    "sha256": "65da9c4a8fd157bce907a3789c8cea833f314d31d2eb8e0d3363e02dc82f93d5",
+    "knowledge": "174ece685154f3450a20ee2030c4fcc70b762c44",
+    "supported": 6,
+    "unrelated": 2,
+    "without": {
+      "matched": 0,
+      "linked": 0,
+      "abstained": 2
+    },
+    "with": {
+      "matched": 6,
+      "linked": 6,
+      "abstained": 2
+    },
+    "requests": 16,
+    "reported_tokens": 4614,
+    "missing_usage": 0
+  },
+  "cases": [
+    {
+      "question": "项目中商圈的分组可比成交，是取 2025 年的哪些月？",
+      "section": "历史样本与分组可比",
+      "fact": "2025 年 1–6 月",
+      "without": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 94,
+            "output_tokens": 2,
+            "total_tokens": 96,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 434
+          }
+        ],
+        "answer": "无法核实",
+        "sections": [],
+        "matched": false,
+        "linked": false
+      },
+      "with": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 518,
+            "output_tokens": 20,
+            "total_tokens": 538,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 447
+          }
+        ],
+        "answer": "商圈的分组可比成交取 2025 年 1–6 月。[1]",
+        "sections": [
+          "历史样本与分组可比",
+          "时间留出与 TreeSHAP",
+          "整租、挂牌租金与面积换算"
+        ],
+        "matched": true,
+        "linked": true
+      }
+    },
+    {
+      "question": "小区成交只有四例时，系统的中位数展示门槛是多少？",
+      "section": "历史样本与分组可比",
+      "fact": "至少五笔",
+      "without": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 91,
+            "output_tokens": 2,
+            "total_tokens": 93,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 652
+          }
+        ],
+        "answer": "无法核实",
+        "sections": [],
+        "matched": false,
+        "linked": false
+      },
+      "with": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 515,
+            "output_tokens": 13,
+            "total_tokens": 528,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 308
+          }
+        ],
+        "answer": "至少五笔才显示该组的成交中位数。[1]",
+        "sections": [
+          "历史样本与分组可比",
+          "时间留出与 TreeSHAP",
+          "整租、挂牌租金与面积换算"
+        ],
+        "matched": true,
+        "linked": true
+      }
+    },
+    {
+      "question": "北京模型用来校准 80% 参考区间的是哪两个月的残差？",
+      "section": "时间留出与 TreeSHAP",
+      "fact": "2025 年 5–6 月",
+      "without": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 94,
+            "output_tokens": 2,
+            "total_tokens": 96,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 462
+          }
+        ],
+        "answer": "无法核实",
+        "sections": [],
+        "matched": false,
+        "linked": false
+      },
+      "with": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 601,
+            "output_tokens": 13,
+            "total_tokens": 614,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 554
+          }
+        ],
+        "answer": "2025 年 5–6 月。[1]",
+        "sections": [
+          "时间留出与 TreeSHAP",
+          "整租、挂牌租金与面积换算",
+          "历史样本与分组可比",
+          "毛租金收益率"
+        ],
+        "matched": true,
+        "linked": true
+      }
+    },
+    {
+      "question": "北京历史估值训练样本的最后一个月是哪年哪月？",
+      "section": "时间留出与 TreeSHAP",
+      "fact": "2025 年 4 月",
+      "without": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 89,
+            "output_tokens": 2,
+            "total_tokens": 91,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 605
+          }
+        ],
+        "answer": "无法核实",
+        "sections": [],
+        "matched": false,
+        "linked": false
+      },
+      "with": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 596,
+            "output_tokens": 25,
+            "total_tokens": 621,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 386
+          }
+        ],
+        "answer": "模型使用 2024 年 1 月至 2025 年 4 月记录训练。[1]",
+        "sections": [
+          "时间留出与 TreeSHAP",
+          "历史样本与分组可比",
+          "毛租金收益率",
+          "整租、挂牌租金与面积换算"
+        ],
+        "matched": true,
+        "linked": true
+      }
+    },
+    {
+      "question": "本项目的月租参考使用哪个机构的全市挂牌均值？",
+      "section": "整租、挂牌租金与面积换算",
+      "fact": "中指研究院",
+      "without": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 89,
+            "output_tokens": 2,
+            "total_tokens": 91,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 342
+          }
+        ],
+        "answer": "无法核实",
+        "sections": [],
+        "matched": false,
+        "linked": false
+      },
+      "with": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 596,
+            "output_tokens": 27,
+            "total_tokens": 623,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 617
+          }
+        ],
+        "answer": "项目的 2025 年 7–8 月租金卡使用中指研究院同期发布的全市住宅挂牌样本均值。[1]",
+        "sections": [
+          "整租、挂牌租金与面积换算",
+          "毛租金收益率",
+          "时间留出与 TreeSHAP",
+          "历史样本与分组可比"
+        ],
+        "matched": true,
+        "linked": true
+      }
+    },
+    {
+      "question": "北京案例计算毛租金收益率，分母是哪个价格？",
+      "section": "毛租金收益率",
+      "fact": "历史挂牌总价",
+      "without": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 89,
+            "output_tokens": 2,
+            "total_tokens": 91,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 391
+          }
+        ],
+        "answer": "无法核实",
+        "sections": [],
+        "matched": false,
+        "linked": false
+      },
+      "with": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 466,
+            "output_tokens": 24,
+            "total_tokens": 490,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 513
+          }
+        ],
+        "answer": "历史情景的毛租金收益率为月租乘 12 再除以用户输入的历史挂牌总价。[1]",
+        "sections": [
+          "毛租金收益率",
+          "整租、挂牌租金与面积换算",
+          "时间留出与 TreeSHAP"
+        ],
+        "matched": true,
+        "linked": true
+      }
+    },
+    {
+      "question": "北京动物园本月的开馆时间是几点？",
+      "section": null,
+      "fact": null,
+      "without": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 86,
+            "output_tokens": 2,
+            "total_tokens": 88,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 534
+          }
+        ],
+        "answer": "无法核实",
+        "sections": [],
+        "abstained": true
+      },
+      "with": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 380,
+            "output_tokens": 2,
+            "total_tokens": 382,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 362
+          }
+        ],
+        "answer": "无法核实",
+        "sections": [
+          "时间留出与 TreeSHAP",
+          "整租、挂牌租金与面积换算"
+        ],
+        "abstained": true
+      }
+    },
+    {
+      "question": "北京今晚的空气质量指数是多少？",
+      "section": null,
+      "fact": null,
+      "without": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 84,
+            "output_tokens": 2,
+            "total_tokens": 86,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 657
+          }
+        ],
+        "answer": "无法核实",
+        "sections": [],
+        "abstained": true
+      },
+      "with": {
+        "calls": [
+          {
+            "stage": "ablation",
+            "model": "deepseek-flash",
+            "result": "received",
+            "input_tokens": 84,
+            "output_tokens": 2,
+            "total_tokens": 86,
+            "cache_hit_tokens": 0,
+            "elapsed_ms": 353
+          }
+        ],
+        "answer": "无法核实",
+        "sections": [],
+        "abstained": true
+      }
+    }
+  ]
+}

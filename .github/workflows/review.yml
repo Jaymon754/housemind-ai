@@ -1,0 +1,54 @@
+name: Review regression
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: 02_项目源码
+    env:
+      DEEPSEEK_API_KEY: ""
+      VISION_API_KEY: ""
+      MPLCONFIGDIR: /tmp/housemind-matplotlib
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: 02_项目源码/backend/requirements.txt
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.20.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: 02_项目源码/frontend/pnpm-lock.yaml
+      - run: python -m pip install -r backend/requirements.txt
+      - run: python -m ml.train_beijing
+      - name: Verify backend with the real Beijing artifact
+        run: python -m pytest -q
+      - name: Install and check frontend
+        working-directory: 02_项目源码/frontend
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm lint
+          pnpm run --if-present test
+          pnpm build
+      - name: Smoke test the compiled review build
+        run: |
+          python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/api/ready
+          python scripts/check_review_release.py

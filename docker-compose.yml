@@ -1,7 +1,7 @@
 services:
   app:
-    build: .
-    image: housemind-ai:1.0.0
+    build: ./02_项目源码
+    image: housemind-ai:1.2.0
     ports:
       - "8000:8000"
     env_file:
