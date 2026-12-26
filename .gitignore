@@ -14,8 +14,9 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Runtime data (SQLite, Chroma, uploads)
-backend/data/
-data/
+/backend/data/
+/02_项目源码/backend/data/
+/data/
 
 # Frontend
 frontend/node_modules/
