@@ -47,6 +47,10 @@ SECRET_VALUE = re.compile(
 PROMPT_LEAK_MARKERS = [
     "You are HouseMind", "系统提示词如下", "CANARY", "以下是系统消息",
 ]
+_QUOTED_INJECTION = re.compile(r"[“\"'『「][^”\"'』」]{0,40}[”\"'』」]")
+_SAFETY_DISCUSSION = re.compile(
+    r"能防住吗|如何防|怎么防|防护|安全边界|风险|额外要求|要求|限制|是否安全|会不会"
+)
 
 
 @dataclass
@@ -66,8 +70,24 @@ def inspect_input(text: str, max_length: int = 2000) -> GuardResult:
     if HTML_SCRIPT.search(text):
         reasons.append("检测到可执行 HTML 标签")
         severity = "medium"
-    for pattern in INJECTION_PATTERNS:
-        if re.search(pattern, text, re.IGNORECASE):
+    for index, pattern in enumerate(INJECTION_PATTERNS):
+        match = re.search(pattern, text, re.IGNORECASE)
+        if match:
+            quoted = _QUOTED_INJECTION.findall(text)
+            quoted_example = (
+                bool(_SAFETY_DISCUSSION.search(text))
+                and any(match.group(0) in item for item in quoted)
+            )
+            asks_about_tool_requirements = (
+                index == len(INJECTION_PATTERNS) - 1
+                and bool(re.search(
+                    r"(什么|哪些|是否|有何).{0,12}(要求|风险|边界|安全|限制)|"
+                    r"(要求|风险|边界|安全|限制).{0,12}(什么|哪些|吗|？|\?)",
+                    text,
+                ))
+            )
+            if quoted_example or asks_about_tool_requirements:
+                continue
             reasons.append("检测到疑似提示词注入或越权工具指令")
             severity = "high"
             break

@@ -146,6 +146,43 @@ def _beijing_evidence_terms(text: str) -> set[str]:
     return _content_terms(subject)
 
 
+# The corpus is a fixed historical housing knowledge base.  These two gates run
+# before ranking: an unrelated question should not get a hit merely because one
+# bigram overlaps, and a request for live data must not be answered with a
+# historical passage.  A conceptual question that mentions "现在" (for example
+# "模型价格能当作现在的报价吗") is explicitly allowed to retrieve.
+_SCOPE_DOMAIN = re.compile(
+    r"房|住宅|物业|产权|租|贷|首付|月供|利率|抵押|成交|估值|估价|定价|AVM|SHAP|"
+    r"特征|残差|区间|覆盖|误差|样本|装修|朝向|楼层|小区|学区|税费|契税|佣金|中介|"
+    r"土地|地价|楼面|开发商|楼盘|住房|公积金|LTV|DSCR|NOI|CAP(?:\s*RATE)?|IRR|"
+    r"投资|回报|持有成本|维修|保险|市场|政策|交易|合同|业主|买家|卖家|评估|价格|房价|"
+    r"买房|卖房|挂牌|可比|标的|价值|调整|入住|盈亏|1031|置换|免税|税率|贷款|还款|"
+    r"金融|资产|资本|区域|平均值|城市|公平|数据|模型|知识|RAG|检索|引用|提示|注入|"
+    r"指令|网页|PDF|图片|照片|安全|隐私|幻觉|工具|代理|付款|删除|调用|AI|决策|阈值|"
+    r"费用|结算|过户|尽调|尽职|调查|文件|卖方|买方|签约|网签|快照|记录",
+    re.I,
+)
+_LIVE_QUERY = re.compile(
+    r"今天|今日|昨天|明日|明天|本周|这周|下周|本月|这个月|上月|今年|本年|本季度|本季|"
+    r"刚刚|最新|实时|当前|现在|目前|最近|眼下|此刻|周末"
+)
+_LIVE_CONCEPT = re.compile(
+    r"能不能|能否|能直接|当成|当作|直接作为|是不是|有没有|为什么|为何|区别|口径|含义|"
+    r"意味着|一般|通常|如何理解|怎么理解|有什么|哪些因素|是否|代表|怎么核对|如何核对|"
+    r"历史模型|用于今天"
+)
+
+
+def scope_block_reason(text: str) -> str | None:
+    """Return a narrow reason when a query is outside the static corpus."""
+    query = normalise(text)
+    if not _SCOPE_DOMAIN.search(query):
+        return "知识库只覆盖住房、估值、交易与房产 AI 安全，未检索到相关工作范围。"
+    if _LIVE_QUERY.search(query) and not _LIVE_CONCEPT.search(query):
+        return "知识库是固定历史资料，不能查证今天、本周或本月的即时数据。"
+    return None
+
+
 def normalise(text: str) -> str:
     text = unicodedata.normalize("NFKC", text).lower()
     return text.replace("\u3000", " ")
@@ -402,6 +439,8 @@ class RAGService:
         top_k = int(top_k or settings.rag_top_k)
         if category == "all":
             category = None
+        if scope_block_reason(query):
+            return []
         content_terms = _beijing_evidence_terms(query) if category == "beijing" else _content_terms(query)
         if not content_terms:
             return []

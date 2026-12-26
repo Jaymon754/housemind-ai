@@ -7,6 +7,7 @@ import pytest
 from pydantic import ValidationError
 
 from backend.app.agent import beijing, deliberation, orchestrator
+from backend.app.agent.ledger import build_ledger
 from backend.app.rag import engine
 from ml import blind_eval
 from scripts import review_panel, pilot_ledger, summarize_pilot
@@ -26,6 +27,59 @@ def test_frozen_eval_and_public_panel_match(tmp_path):
     assert review_panel.build() == json.loads(review_panel.TARGET.read_bytes())
     assert blind_eval.digest(ML / "challenge_initial.json") == json.loads(KEY.read_bytes())["initial_sha256"]
     assert blind_eval.digest(Path(engine.__file__)) == json.loads(TRIALS.read_bytes())["engine_sha256"]
+
+
+def test_scope_gate_rejects_live_or_off_domain_queries_without_hiding_answerable_ones():
+    rag = engine.get_rag_service()
+    live = "北京朝阳区望京街道本周的成交中位数精确到元是多少？"
+    off_domain = "最近上映哪部电影最热门？"
+    answerable = "模型显示的价格代表此刻的实际报价吗？"
+    assert engine.scope_block_reason(live)
+    assert engine.scope_block_reason(off_domain)
+    assert engine.scope_block_reason(answerable) is None
+    assert rag.search(live, top_k=4, strategy="hybrid") == []
+    assert rag.search(off_domain, top_k=4, strategy="hybrid") == []
+    assert rag.search(answerable, top_k=4, strategy="hybrid")
+
+
+def test_evidence_ledger_reports_full_partial_and_blocked_obligations():
+    case = beijing.BeijingValuationRequest(**CASE)
+    overview = beijing.resolve_turn("核对北京朝阳 90㎡2室在 2025-08 的成交、租金和来源", case, None)
+    assert overview.intent == "overview"
+    records = [
+        {"name": beijing.SALE, "label": "成交估值"},
+        {"name": beijing.RENT, "label": "租赁参照"},
+        {"name": beijing.KNOWLEDGE, "label": "知识库"},
+    ]
+    citations = [{"title": "北京成交与租赁口径"}]
+    ledger = build_ledger("核对成交、租金和来源", overview, records, citations)
+    assert ledger["verdict"] == "covered" and ledger["covered"] == ledger["total"] >= 3
+    assert {item["status"] for item in ledger["items"]} == {"covered"}
+
+    partial = build_ledger("核对成交、租金和来源", overview, records[:1], citations)
+    assert partial["verdict"] == "partial" and partial["covered"] < partial["total"]
+    assert any(item["status"] == "missing" for item in partial["items"])
+
+    blocked = beijing.resolve_turn("这套房现在值多少钱？", case, None)
+    assert blocked.intent == "blocked"
+    assert build_ledger("这套房现在值多少钱？", blocked, [], [])["verdict"] == "blocked"
+
+
+def test_evidence_ledger_is_included_in_the_done_event(client):
+    response = client.post("/api/agent/stream", json={
+        "message": "核对北京朝阳望京 90㎡两室 2025-08 的成交、租金和来源。",
+        "beijing": CASE,
+    })
+    events = []
+    for block in response.text.strip().split("\n\n"):
+        lines = block.splitlines()
+        if len(lines) == 2 and lines[0].startswith("event: ") and lines[1].startswith("data: "):
+            events.append((lines[0][7:], json.loads(lines[1][6:])))
+    done = next(data for event, data in events if event == "done")
+    ledger = done["ledger"]
+    assert ledger["verdict"] == "covered"
+    assert ledger["covered"] == ledger["total"] == 3
+    assert any(item["id"] == "source" for item in ledger["items"])
 
 
 def test_incomplete_duplicate_or_mislabeled_trials_are_rejected(tmp_path):

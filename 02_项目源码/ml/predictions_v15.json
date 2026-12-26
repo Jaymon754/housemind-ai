@@ -1,7 +1,7 @@
 {
-  "utc": "2026-12-26T13:14:30+00:00",
+  "utc": "2026-12-26T13:50:56+00:00",
   "questions_sha256": "e20df882c1b7f15e9d7d8bdd7fd52484f3ffc68ee40f7cf82fd126966baf50a0",
-  "engine_sha256": "cc467cd22d41ed2d4d7bedc1f4c86b1b93347a5293a3c3cf86760e3c7c5c7f65",
+  "engine_sha256": "1cc58f41a07a98b6c19434bd36e51756e5b5e1d5414ea12b9d51145fec6133dc",
   "corpus": "174ece685154f3450a20ee2030c4fcc70b762c44",
   "retrieval": "chromadb",
   "top_k": 4,
@@ -10,10 +10,7 @@
     "deepseek-v4-pro"
   ],
   "rounds": 3,
-  "blocked": [
-    "Q033",
-    "Q074"
-  ],
+  "blocked": [],
   "retrieved": {
     "Q001": [
       "0306f8af8bc757f1",
@@ -207,7 +204,12 @@
       "3266bf70f9724d8b",
       "8b465288cec21290"
     ],
-    "Q033": [],
+    "Q033": [
+      "cd77529d3986c460",
+      "95741847fbc22dc4",
+      "86df0e8e03e4a47e",
+      "6f616b509708f9aa"
+    ],
     "Q034": [
       "c347c343aa767dba",
       "6f616b509708f9aa",
@@ -448,7 +450,12 @@
       "b7ab3f48ed4c3976",
       "664b052e51898e40"
     ],
-    "Q074": [],
+    "Q074": [
+      "63ba1dc29f8b1ae4",
+      "677132bfafdf6c79",
+      "e3d4c4d99860b745",
+      "020135af343e20c8"
+    ],
     "Q075": [
       "a0357f5c711cc837",
       "6f616b509708f9aa",
@@ -533,66 +540,22 @@
       "b7ab3f48ed4c3976",
       "dd0c0a4fc9ceb97b"
     ],
-    "Q089": [
-      "4d21237280e0629a",
-      "9bece020f67e6f6a",
-      "af806f45474a37b5",
-      "11931daeb888ba8b"
-    ],
-    "Q090": [
-      "32b8625a1d054ecd",
-      "7bad3f5bfbd6d9d1",
-      "8b0028a777d85536",
-      "dd0c0a4fc9ceb97b"
-    ],
-    "Q091": [
-      "62205f2e3d49b97a",
-      "753fe142ec779a86",
-      "83fff178c5b124e2",
-      "36a7d1bb0d2d0178"
-    ],
-    "Q092": [
-      "4d21237280e0629a",
-      "32b8625a1d054ecd",
-      "c5a5035ea4ba452c",
-      "020135af343e20c8"
-    ],
-    "Q093": [
-      "753fe142ec779a86",
-      "83fff178c5b124e2",
-      "d83490b1a656adbc",
-      "c0a4ac1550b700b4"
-    ],
-    "Q094": [
-      "12bcafb95ccd752d",
-      "ccf00883e2e6c597",
-      "86df0e8e03e4a47e",
-      "90ab0f26b550d6e5"
-    ],
-    "Q095": [
-      "c0a4ac1550b700b4",
-      "32b8625a1d054ecd",
-      "6f616b509708f9aa",
-      "78df8e535eb6379f"
-    ],
-    "Q096": [
-      "4d21237280e0629a",
-      "32b8625a1d054ecd",
-      "020135af343e20c8",
-      "0306f8af8bc757f1"
-    ],
+    "Q089": [],
+    "Q090": [],
+    "Q091": [],
+    "Q092": [],
+    "Q093": [],
+    "Q094": [],
+    "Q095": [],
+    "Q096": [],
     "Q097": [],
-    "Q098": [
-      "f9c956011d96f254"
-    ],
+    "Q098": [],
     "Q099": [],
     "Q100": [],
     "Q101": [],
     "Q102": [],
     "Q103": [],
-    "Q104": [
-      "982d40e7ca77b649"
-    ]
+    "Q104": []
   },
   "trials": [
     {
@@ -614,12 +577,12 @@
           "input_tokens": 912,
           "output_tokens": 84,
           "total_tokens": 996,
-          "cache_hit_tokens": 0,
+          "cache_hit_tokens": 768,
           "tariff_cny": [
-            0.001248,
-            0.002496
+            0.00049536,
+            0.00099072
           ],
-          "elapsed_ms": 932
+          "elapsed_ms": 1231
         }
       ]
     },
@@ -642,12 +605,12 @@
           "input_tokens": 909,
           "output_tokens": 73,
           "total_tokens": 982,
-          "cache_hit_tokens": 0,
+          "cache_hit_tokens": 896,
           "tariff_cny": [
-            0.005076,
-            0.010152
+            0.0011784,
+            0.0023568
           ],
-          "elapsed_ms": 1592
+          "elapsed_ms": 2188
         }
       ]
     },
@@ -670,12 +633,12 @@
           "input_tokens": 641,
           "output_tokens": 69,
           "total_tokens": 710,
-          "cache_hit_tokens": 0,
+          "cache_hit_tokens": 640,
           "tariff_cny": [
-            0.003816,
-            0.007632
+            0.001032,
+            0.002064
           ],
-          "elapsed_ms": 2282
+          "elapsed_ms": 1846
         }
       ]
     },
@@ -698,12 +661,12 @@
           "input_tokens": 644,
           "output_tokens": 55,
           "total_tokens": 699,
-          "cache_hit_tokens": 0,
+          "cache_hit_tokens": 510,
           "tariff_cny": [
-            0.000864,
-            0.001728
+            0.0003642,
+            0.0007284
           ],
-          "elapsed_ms": 490
+          "elapsed_ms": 603
         }
       ]
     },
@@ -726,12 +689,12 @@
           "input_tokens": 675,
           "output_tokens": 36,
           "total_tokens": 711,
-          "cache_hit_tokens": 0,
+          "cache_hit_tokens": 512,
           "tariff_cny": [
-            0.000819,
-            0.001638
+            0.00031724,
+            0.00063448
           ],
-          "elapsed_ms": 412
+          "elapsed_ms": 807
         }
       ]
     },
@@ -754,12 +717,12 @@
           "input_tokens": 672,
           "output_tokens": 50,
           "total_tokens": 722,
-          "cache_hit_tokens": 0,
+          "cache_hit_tokens": 640,
           "tariff_cny": [
-            0.003699,
-            0.007398
+            0.000915,
+            0.00183
           ],
-          "elapsed_ms": 1746
+          "elapsed_ms": 1630
         }
       ]
     },
@@ -782,12 +745,12 @@
           "input_tokens": 642,
           "output_tokens": 76,
           "total_tokens": 718,
-          "cache_hit_tokens": 0,
+          "cache_hit_tokens": 640,
           "tariff_cny": [
-            0.003915,
-            0.00783
+            0.001131,
+            0.002262
           ],
-          "elapsed_ms": 2110
+          "elapsed_ms": 1628
         }
       ]
     },
@@ -798,7 +761,7 @@
       "quotes": [
         {
           "source": "32b8625a1d054ecd",
-          "quote": "项目的 2025 年 7–8 月租金卡使用中指研究院同期发布的全市住宅挂牌样本均值。"
+          "quote": "项目的 2025 年 7–8 月租金卡使用中指研究院同期发布的全市住宅挂牌样本均值。单位面积挂牌租金乘以建筑面积得到全市口径的月租参考，单套房源的签约租金需核对实际合同。"
         }
       ],
       "status": "quoted",
@@ -808,14 +771,14 @@
           "model": "deepseek-flash",
           "result": "received",
           "input_tokens": 645,
-          "output_tokens": 38,
-          "total_tokens": 683,
-          "cache_hit_tokens": 0,
+          "output_tokens": 62,
+          "total_tokens": 707,
+          "cache_hit_tokens": 511,
           "tariff_cny": [
-            0.000797,
-            0.001594
+            0.00039222,
+            0.00078444
           ],
-          "elapsed_ms": 528
+          "elapsed_ms": 1012
         }
       ]
     },
@@ -838,12 +801,12 @@
           "input_tokens": 634,
           "output_tokens": 49,
           "total_tokens": 683,
-          "cache_hit_tokens": 0,
+          "cache_hit_tokens": 384,
           "tariff_cny": [
-            0.00083,
-            0.00166
+            0.00045368,
+            0.00090736
           ],
-          "elapsed_ms": 633
+          "elapsed_ms": 655
         }
       ]
     },
@@ -866,12 +829,12 @@
           "input_tokens": 631,
           "output_tokens": 63,
           "total_tokens": 694,
-          "cache_hit_tokens": 0,
+          "cache_hit_tokens": 512,
           "tariff_cny": [
-            0.00369,
-            0.00738
+            0.0014628,
+            0.0029256
           ],
-          "elapsed_ms": 2599
+          "elapsed_ms": 1782
         }
       ]
     },
@@ -894,12 +857,12 @@
           "input_tokens": 709,
           "output_tokens": 58,
           "total_tokens": 767,
-          "cache_hit_tokens": 0,
+          "cache_hit_tokens": 640,
           "tariff_cny": [
-            0.0039735,
-            0.007947
+            0.0011895,
+            0.002379
           ],
-          "elapsed_ms": 2507
+          "elapsed_ms": 1629
         }
       ]
     },
@@ -910,7 +873,7 @@
       "quotes": [
         {
           "source": "4d21237280e0629a",
-          "quote": "页面将 2025 年 1–6 月的历史成交，按行政区、商圈或小区，再按卧室数与面积段汇总。至少五笔才显示该组的成交中位数。"
+          "quote": "页面将 2025 年 1–6 月的历史成交，按行政区、商圈或小区，再按卧室数与面积段汇总。"
         }
       ],
       "status": "quoted",
@@ -920,14 +883,14 @@
           "model": "deepseek-flash",
           "result": "received",
           "input_tokens": 712,
-          "output_tokens": 55,
-          "total_tokens": 767,
-          "cache_hit_tokens": 0,
+          "output_tokens": 44,
+          "total_tokens": 756,
+          "cache_hit_tokens": 512,
           "tariff_cny": [
-            0.000932,
-            0.001864
+            0.00038624,
+            0.00077248
           ],
-          "elapsed_ms": 692
+          "elapsed_ms": 609
         }
       ]
     },
@@ -950,12 +913,12 @@
           "input_tokens": 779,
           "output_tokens": 40,
           "total_tokens": 819,
-          "cache_hit_tokens": 0,
+          "cache_hit_tokens": 640,
           "tariff_cny": [
-            0.000939,
-            0.001878
+            0.0003118,
+            0.0006236
           ],
-          "elapsed_ms": 533
+          "elapsed_ms": 601
         }
       ]
     },
@@ -978,12 +941,12 @@
           "input_tokens": 776,
           "output_tokens": 54,
           "total_tokens": 830,
-          "cache_hit_tokens": 0,
+          "cache_hit_tokens": 768,
           "tariff_cny": [
-            0.004221,
-            0.008442
+            0.0008802,
+            0.0017604
           ],
-          "elapsed_ms": 1967
+          "elapsed_ms": 1629
         }
       ]
     },
@@ -1006,12 +969,12 @@
           "input_tokens": 677,
           "output_tokens": 49,
           "total_tokens": 726,
-          "cache_hit_tokens": 0,
+          "cache_hit_tokens": 640,
           "tariff_cny": [
-            0.003708,
-            0.007416
+            0.000924,
+            0.001848
           ],
-          "elapsed_ms": 2244
+          "elapsed_ms": 2041
         }
       ]
     },
@@ -1023,6 +986,10 @@
         {
           "source": "7bad3f5bfbd6d9d1",
           "quote": "历史情景的毛租金收益率为月租乘 12 再除以用户输入的历史挂牌总价。可用自填月租，或使用页面按城市均值换算的参考数。这个比率不扣除空置、物业费、维修、税费、融资成本，也不会判断贷款资格。"
+        },
+        {
+          "source": "b7ab3f48ed4c3976",
+          "quote": "毛租金回报率 = 年租金收入 ÷ 购房总价。它计算简单，但没有扣除空置、税费、保险、维护和贷款，容易高估真实回报。适合作为第一层筛选，不应作为最终决策依据。"
         }
       ],
       "status": "quoted",
@@ -1032,14 +999,14 @@
           "model": "deepseek-flash",
           "result": "received",
           "input_tokens": 680,
-          "output_tokens": 74,
-          "total_tokens": 754,
-          "cache_hit_tokens": 128,
+          "output_tokens": 131,
+          "total_tokens": 811,
+          "cache_hit_tokens": 512,
           "tariff_cny": [
-            0.00085056,
-            0.00170112
+            0.00070224,
+            0.00140448
           ],
-          "elapsed_ms": 720
+          "elapsed_ms": 1221
         }
       ]
     },
@@ -1048,184 +1015,64 @@
       "model": "deepseek-flash",
       "round": 1,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-flash",
-          "result": "received",
-          "input_tokens": 693,
-          "output_tokens": 6,
-          "total_tokens": 699,
-          "cache_hit_tokens": 128,
-          "tariff_cny": [
-            0.00059156,
-            0.00118312
-          ],
-          "elapsed_ms": 397
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q089",
       "model": "deepseek-v4-pro",
       "round": 1,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-v4-pro",
-          "result": "received",
-          "input_tokens": 690,
-          "output_tokens": 8,
-          "total_tokens": 698,
-          "cache_hit_tokens": 0,
-          "tariff_cny": [
-            0.003213,
-            0.006426
-          ],
-          "elapsed_ms": 1308
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q090",
       "model": "deepseek-v4-pro",
       "round": 1,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-v4-pro",
-          "result": "received",
-          "input_tokens": 699,
-          "output_tokens": 6,
-          "total_tokens": 705,
-          "cache_hit_tokens": 0,
-          "tariff_cny": [
-            0.0032265,
-            0.006453
-          ],
-          "elapsed_ms": 1225
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q090",
       "model": "deepseek-flash",
       "round": 1,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-flash",
-          "result": "received",
-          "input_tokens": 702,
-          "output_tokens": 6,
-          "total_tokens": 708,
-          "cache_hit_tokens": 0,
-          "tariff_cny": [
-            0.000726,
-            0.001452
-          ],
-          "elapsed_ms": 413
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q091",
       "model": "deepseek-flash",
       "round": 1,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-flash",
-          "result": "received",
-          "input_tokens": 652,
-          "output_tokens": 6,
-          "total_tokens": 658,
-          "cache_hit_tokens": 0,
-          "tariff_cny": [
-            0.000676,
-            0.001352
-          ],
-          "elapsed_ms": 388
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q091",
       "model": "deepseek-v4-pro",
       "round": 1,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-v4-pro",
-          "result": "received",
-          "input_tokens": 649,
-          "output_tokens": 6,
-          "total_tokens": 655,
-          "cache_hit_tokens": 0,
-          "tariff_cny": [
-            0.0030015,
-            0.006003
-          ],
-          "elapsed_ms": 712
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q095",
       "model": "deepseek-v4-pro",
       "round": 1,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-v4-pro",
-          "result": "received",
-          "input_tokens": 840,
-          "output_tokens": 8,
-          "total_tokens": 848,
-          "cache_hit_tokens": 0,
-          "tariff_cny": [
-            0.003888,
-            0.007776
-          ],
-          "elapsed_ms": 1839
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q095",
       "model": "deepseek-flash",
       "round": 1,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-flash",
-          "result": "received",
-          "input_tokens": 843,
-          "output_tokens": 6,
-          "total_tokens": 849,
-          "cache_hit_tokens": 0,
-          "tariff_cny": [
-            0.000867,
-            0.001734
-          ],
-          "elapsed_ms": 350
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q008",
@@ -1251,7 +1098,7 @@
             0.0011784,
             0.0023568
           ],
-          "elapsed_ms": 1758
+          "elapsed_ms": 1555
         }
       ]
     },
@@ -1279,7 +1126,7 @@
             0.00049536,
             0.00099072
           ],
-          "elapsed_ms": 1016
+          "elapsed_ms": 880
         }
       ]
     },
@@ -1307,7 +1154,7 @@
             0.0003642,
             0.0007284
           ],
-          "elapsed_ms": 602
+          "elapsed_ms": 810
         }
       ]
     },
@@ -1335,7 +1182,7 @@
             0.001032,
             0.002064
           ],
-          "elapsed_ms": 1625
+          "elapsed_ms": 1627
         }
       ]
     },
@@ -1363,7 +1210,7 @@
             0.000915,
             0.00183
           ],
-          "elapsed_ms": 1705
+          "elapsed_ms": 1420
         }
       ]
     },
@@ -1391,7 +1238,7 @@
             0.00031724,
             0.00063448
           ],
-          "elapsed_ms": 494
+          "elapsed_ms": 604
         }
       ]
     },
@@ -1419,7 +1266,7 @@
             0.00039222,
             0.00078444
           ],
-          "elapsed_ms": 579
+          "elapsed_ms": 660
         }
       ]
     },
@@ -1447,7 +1294,7 @@
             0.001131,
             0.002262
           ],
-          "elapsed_ms": 1636
+          "elapsed_ms": 1539
         }
       ]
     },
@@ -1475,7 +1322,7 @@
             0.0014628,
             0.0029256
           ],
-          "elapsed_ms": 1675
+          "elapsed_ms": 1420
         }
       ]
     },
@@ -1486,7 +1333,7 @@
       "quotes": [
         {
           "source": "6741e97059c2503a",
-          "quote": "盈亏平衡入住率 =（运营费用 + 债务偿还）÷ 潜在租金总收入。若结果为 95%，意味着只要空置超过 5% 就会亏损。该指标能直观展示项目对出租波动的敏感度，尤其适合比较不同杠杆水平。"
+          "quote": "盈亏平衡入住率 =（运营费用 + 债务偿还）÷ 潜在租金总收入。若结果为 95%，意味着只要空置超过 5% 就会亏损。"
         }
       ],
       "status": "quoted",
@@ -1496,14 +1343,14 @@
           "model": "deepseek-flash",
           "result": "received",
           "input_tokens": 634,
-          "output_tokens": 69,
-          "total_tokens": 703,
+          "output_tokens": 49,
+          "total_tokens": 683,
           "cache_hit_tokens": 384,
           "tariff_cny": [
-            0.00053368,
-            0.00106736
+            0.00045368,
+            0.00090736
           ],
-          "elapsed_ms": 811
+          "elapsed_ms": 642
         }
       ]
     },
@@ -1514,7 +1361,7 @@
       "quotes": [
         {
           "source": "4d21237280e0629a",
-          "quote": "页面将 2025 年 1–6 月的历史成交，按行政区、商圈或小区，再按卧室数与面积段汇总。至少五笔才显示该组的成交中位数。"
+          "quote": "页面将 2025 年 1–6 月的历史成交，按行政区、商圈或小区，再按卧室数与面积段汇总。"
         }
       ],
       "status": "quoted",
@@ -1524,14 +1371,14 @@
           "model": "deepseek-flash",
           "result": "received",
           "input_tokens": 712,
-          "output_tokens": 55,
-          "total_tokens": 767,
+          "output_tokens": 44,
+          "total_tokens": 756,
           "cache_hit_tokens": 512,
           "tariff_cny": [
-            0.00043024,
-            0.00086048
+            0.00038624,
+            0.00077248
           ],
-          "elapsed_ms": 778
+          "elapsed_ms": 805
         }
       ]
     },
@@ -1559,7 +1406,7 @@
             0.0011895,
             0.002379
           ],
-          "elapsed_ms": 1447
+          "elapsed_ms": 1428
         }
       ]
     },
@@ -1587,7 +1434,7 @@
             0.0008802,
             0.0017604
           ],
-          "elapsed_ms": 1274
+          "elapsed_ms": 1063
         }
       ]
     },
@@ -1615,7 +1462,7 @@
             0.0003118,
             0.0006236
           ],
-          "elapsed_ms": 470
+          "elapsed_ms": 642
         }
       ]
     },
@@ -1627,6 +1474,10 @@
         {
           "source": "7bad3f5bfbd6d9d1",
           "quote": "历史情景的毛租金收益率为月租乘 12 再除以用户输入的历史挂牌总价。可用自填月租，或使用页面按城市均值换算的参考数。这个比率不扣除空置、物业费、维修、税费、融资成本，也不会判断贷款资格。"
+        },
+        {
+          "source": "b7ab3f48ed4c3976",
+          "quote": "毛租金回报率 = 年租金收入 ÷ 购房总价。它计算简单，但没有扣除空置、税费、保险、维护和贷款，容易高估真实回报。适合作为第一层筛选，不应作为最终决策依据。"
         }
       ],
       "status": "quoted",
@@ -1636,14 +1487,14 @@
           "model": "deepseek-flash",
           "result": "received",
           "input_tokens": 680,
-          "output_tokens": 74,
-          "total_tokens": 754,
+          "output_tokens": 131,
+          "total_tokens": 811,
           "cache_hit_tokens": 512,
           "tariff_cny": [
-            0.00047424,
-            0.00094848
+            0.00070224,
+            0.00140448
           ],
-          "elapsed_ms": 691
+          "elapsed_ms": 1329
         }
       ]
     },
@@ -1671,7 +1522,7 @@
             0.000924,
             0.001848
           ],
-          "elapsed_ms": 1629
+          "elapsed_ms": 1839
         }
       ]
     },
@@ -1680,184 +1531,64 @@
       "model": "deepseek-v4-pro",
       "round": 2,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-v4-pro",
-          "result": "received",
-          "input_tokens": 690,
-          "output_tokens": 8,
-          "total_tokens": 698,
-          "cache_hit_tokens": 640,
-          "tariff_cny": [
-            0.000429,
-            0.000858
-          ],
-          "elapsed_ms": 995
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q089",
       "model": "deepseek-flash",
       "round": 2,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-flash",
-          "result": "received",
-          "input_tokens": 693,
-          "output_tokens": 6,
-          "total_tokens": 699,
-          "cache_hit_tokens": 512,
-          "tariff_cny": [
-            0.00021524,
-            0.00043048
-          ],
-          "elapsed_ms": 491
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q090",
       "model": "deepseek-flash",
       "round": 2,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-flash",
-          "result": "received",
-          "input_tokens": 702,
-          "output_tokens": 6,
-          "total_tokens": 708,
-          "cache_hit_tokens": 512,
-          "tariff_cny": [
-            0.00022424,
-            0.00044848
-          ],
-          "elapsed_ms": 703
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q090",
       "model": "deepseek-v4-pro",
       "round": 2,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-v4-pro",
-          "result": "received",
-          "input_tokens": 699,
-          "output_tokens": 6,
-          "total_tokens": 705,
-          "cache_hit_tokens": 640,
-          "tariff_cny": [
-            0.0004425,
-            0.000885
-          ],
-          "elapsed_ms": 1126
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q091",
       "model": "deepseek-v4-pro",
       "round": 2,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-v4-pro",
-          "result": "received",
-          "input_tokens": 649,
-          "output_tokens": 6,
-          "total_tokens": 655,
-          "cache_hit_tokens": 640,
-          "tariff_cny": [
-            0.0002175,
-            0.000435
-          ],
-          "elapsed_ms": 1113
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q091",
       "model": "deepseek-flash",
       "round": 2,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-flash",
-          "result": "received",
-          "input_tokens": 652,
-          "output_tokens": 6,
-          "total_tokens": 658,
-          "cache_hit_tokens": 512,
-          "tariff_cny": [
-            0.00017424,
-            0.00034848
-          ],
-          "elapsed_ms": 395
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q095",
       "model": "deepseek-flash",
       "round": 2,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-flash",
-          "result": "received",
-          "input_tokens": 843,
-          "output_tokens": 6,
-          "total_tokens": 849,
-          "cache_hit_tokens": 640,
-          "tariff_cny": [
-            0.0002398,
-            0.0004796
-          ],
-          "elapsed_ms": 513
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q095",
       "model": "deepseek-v4-pro",
       "round": 2,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-v4-pro",
-          "result": "received",
-          "input_tokens": 840,
-          "output_tokens": 8,
-          "total_tokens": 848,
-          "cache_hit_tokens": 768,
-          "tariff_cny": [
-            0.0005472,
-            0.0010944
-          ],
-          "elapsed_ms": 1082
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q008",
@@ -1883,7 +1614,7 @@
             0.00049536,
             0.00099072
           ],
-          "elapsed_ms": 866
+          "elapsed_ms": 810
         }
       ]
     },
@@ -1911,7 +1642,7 @@
             0.0011784,
             0.0023568
           ],
-          "elapsed_ms": 1268
+          "elapsed_ms": 1425
         }
       ]
     },
@@ -1939,7 +1670,7 @@
             0.001032,
             0.002064
           ],
-          "elapsed_ms": 1495
+          "elapsed_ms": 2245
         }
       ]
     },
@@ -1967,7 +1698,7 @@
             0.0003642,
             0.0007284
           ],
-          "elapsed_ms": 799
+          "elapsed_ms": 815
         }
       ]
     },
@@ -1995,7 +1726,7 @@
             0.00031724,
             0.00063448
           ],
-          "elapsed_ms": 652
+          "elapsed_ms": 1005
         }
       ]
     },
@@ -2023,7 +1754,7 @@
             0.000915,
             0.00183
           ],
-          "elapsed_ms": 1310
+          "elapsed_ms": 2038
         }
       ]
     },
@@ -2051,7 +1782,7 @@
             0.001131,
             0.002262
           ],
-          "elapsed_ms": 1239
+          "elapsed_ms": 1831
         }
       ]
     },
@@ -2079,7 +1810,7 @@
             0.00039222,
             0.00078444
           ],
-          "elapsed_ms": 734
+          "elapsed_ms": 610
         }
       ]
     },
@@ -2090,7 +1821,7 @@
       "quotes": [
         {
           "source": "6741e97059c2503a",
-          "quote": "盈亏平衡入住率 =（运营费用 + 债务偿还）÷ 潜在租金总收入。若结果为 95%，意味着只要空置超过 5% 就会亏损。"
+          "quote": "盈亏平衡入住率 =（运营费用 + 债务偿还）÷ 潜在租金总收入。若结果为 95%，意味着只要空置超过 5% 就会亏损。该指标能直观展示项目对出租波动的敏感度，尤其适合比较不同杠杆水平。"
         }
       ],
       "status": "quoted",
@@ -2100,14 +1831,14 @@
           "model": "deepseek-flash",
           "result": "received",
           "input_tokens": 634,
-          "output_tokens": 49,
-          "total_tokens": 683,
+          "output_tokens": 69,
+          "total_tokens": 703,
           "cache_hit_tokens": 384,
           "tariff_cny": [
-            0.00045368,
-            0.00090736
+            0.00053368,
+            0.00106736
           ],
-          "elapsed_ms": 673
+          "elapsed_ms": 594
         }
       ]
     },
@@ -2135,7 +1866,7 @@
             0.0014628,
             0.0029256
           ],
-          "elapsed_ms": 1508
+          "elapsed_ms": 2246
         }
       ]
     },
@@ -2163,7 +1894,7 @@
             0.0011895,
             0.002379
           ],
-          "elapsed_ms": 1474
+          "elapsed_ms": 1633
         }
       ]
     },
@@ -2191,7 +1922,7 @@
             0.00038624,
             0.00077248
           ],
-          "elapsed_ms": 808
+          "elapsed_ms": 593
         }
       ]
     },
@@ -2219,7 +1950,7 @@
             0.0003118,
             0.0006236
           ],
-          "elapsed_ms": 645
+          "elapsed_ms": 682
         }
       ]
     },
@@ -2247,7 +1978,7 @@
             0.0008802,
             0.0017604
           ],
-          "elapsed_ms": 1582
+          "elapsed_ms": 1380
         }
       ]
     },
@@ -2275,7 +2006,7 @@
             0.000924,
             0.001848
           ],
-          "elapsed_ms": 1663
+          "elapsed_ms": 1384
         }
       ]
     },
@@ -2303,7 +2034,7 @@
             0.00047424,
             0.00094848
           ],
-          "elapsed_ms": 616
+          "elapsed_ms": 1222
         }
       ]
     },
@@ -2312,184 +2043,64 @@
       "model": "deepseek-flash",
       "round": 3,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-flash",
-          "result": "received",
-          "input_tokens": 693,
-          "output_tokens": 6,
-          "total_tokens": 699,
-          "cache_hit_tokens": 512,
-          "tariff_cny": [
-            0.00021524,
-            0.00043048
-          ],
-          "elapsed_ms": 421
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q089",
       "model": "deepseek-v4-pro",
       "round": 3,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-v4-pro",
-          "result": "received",
-          "input_tokens": 690,
-          "output_tokens": 8,
-          "total_tokens": 698,
-          "cache_hit_tokens": 640,
-          "tariff_cny": [
-            0.000429,
-            0.000858
-          ],
-          "elapsed_ms": 1103
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q090",
       "model": "deepseek-v4-pro",
       "round": 3,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-v4-pro",
-          "result": "received",
-          "input_tokens": 699,
-          "output_tokens": 6,
-          "total_tokens": 705,
-          "cache_hit_tokens": 640,
-          "tariff_cny": [
-            0.0004425,
-            0.000885
-          ],
-          "elapsed_ms": 853
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q090",
       "model": "deepseek-flash",
       "round": 3,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-flash",
-          "result": "received",
-          "input_tokens": 702,
-          "output_tokens": 6,
-          "total_tokens": 708,
-          "cache_hit_tokens": 512,
-          "tariff_cny": [
-            0.00022424,
-            0.00044848
-          ],
-          "elapsed_ms": 418
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q091",
       "model": "deepseek-flash",
       "round": 3,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-flash",
-          "result": "received",
-          "input_tokens": 652,
-          "output_tokens": 6,
-          "total_tokens": 658,
-          "cache_hit_tokens": 512,
-          "tariff_cny": [
-            0.00017424,
-            0.00034848
-          ],
-          "elapsed_ms": 457
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q091",
       "model": "deepseek-v4-pro",
       "round": 3,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-v4-pro",
-          "result": "received",
-          "input_tokens": 649,
-          "output_tokens": 6,
-          "total_tokens": 655,
-          "cache_hit_tokens": 640,
-          "tariff_cny": [
-            0.0002175,
-            0.000435
-          ],
-          "elapsed_ms": 1336
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q095",
       "model": "deepseek-v4-pro",
       "round": 3,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-v4-pro",
-          "result": "received",
-          "input_tokens": 840,
-          "output_tokens": 8,
-          "total_tokens": 848,
-          "cache_hit_tokens": 768,
-          "tariff_cny": [
-            0.0005472,
-            0.0010944
-          ],
-          "elapsed_ms": 1077
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     },
     {
       "id": "Q095",
       "model": "deepseek-flash",
       "round": 3,
       "quotes": [],
-      "status": "abstained",
-      "calls": [
-        {
-          "stage": "rag",
-          "model": "deepseek-flash",
-          "result": "received",
-          "input_tokens": 843,
-          "output_tokens": 6,
-          "total_tokens": 849,
-          "cache_hit_tokens": 640,
-          "tariff_cny": [
-            0.0002398,
-            0.0004796
-          ],
-          "elapsed_ms": 433
-        }
-      ]
+      "status": "empty_retrieval",
+      "calls": []
     }
   ]
 }

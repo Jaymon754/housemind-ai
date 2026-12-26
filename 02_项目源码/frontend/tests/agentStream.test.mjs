@@ -90,3 +90,18 @@ test('usage counters survive done and impossible billing ranges invalidate it', 
     await assert.rejects(readAgentEvents(bytesByChunk(frame('done', payload)), {}), AgentStreamInterruptedError)
   }
 })
+
+test('evidence ledger survives done and inconsistent counts are rejected', async () => {
+  const ledger = {
+    items: [{ id: 'valuation', label: '历史估值、区间与可比样本', status: 'covered', detail: '成交工具返回完整结果。', evidence: ['成交估值'] }],
+    covered: 1, total: 1, verdict: 'covered',
+  }
+  let actual
+  await readAgentEvents(bytesByChunk(frame('done', { ...finish, ledger })), {
+    onDone: data => { actual = data.ledger },
+  })
+  assert.deepEqual(actual, ledger)
+  for (const bad of [{ ...ledger, covered: 2 }, { ...ledger, total: 2 }, { ...ledger, items: [{ ...ledger.items[0], status: 'done' }] }]) {
+    await assert.rejects(readAgentEvents(bytesByChunk(frame('done', { ...finish, ledger: bad })), {}), AgentStreamInterruptedError)
+  }
+})

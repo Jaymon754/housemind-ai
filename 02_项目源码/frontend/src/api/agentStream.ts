@@ -1,4 +1,4 @@
-import type { Citation, Composition, ProviderCall } from '@/types'
+import type { Citation, Composition, EvidenceLedger, ProviderCall } from '@/types'
 import type { BeijingInputs } from './beijing'
 
 export interface AgentStreamHandlers {
@@ -14,7 +14,7 @@ export interface AgentStreamHandlers {
   onToolError?: (data: { name: string; message: string }) => void
   onToken?: (text: string) => void
   onCitations?: (citations: Citation[]) => void
-  onDone?: (data: { message_id: string; conversation_id: string; mode: string; suggestions: string[]; composition?: Composition | null; provider_calls?: ProviderCall[] }) => void
+  onDone?: (data: { message_id: string; conversation_id: string; mode: string; suggestions: string[]; composition?: Composition | null; provider_calls?: ProviderCall[]; ledger?: EvidenceLedger | null }) => void
 }
 
 type HandlerPayload<K extends keyof AgentStreamHandlers> = Parameters<NonNullable<AgentStreamHandlers[K]>>[0]
@@ -71,11 +71,23 @@ function isProviderCall(item: unknown): item is ProviderCall {
   return ['input_tokens', 'output_tokens', 'total_tokens'].every(k => item[k] == null || (nonNegative(item[k]) && Number.isSafeInteger(item[k])))
 }
 
+function isLedger(value: unknown): value is EvidenceLedger {
+  if (!isRecord(value) || !Array.isArray(value.items) || !nonNegative(value.covered)
+    || !nonNegative(value.total) || value.covered > value.total
+    || value.total !== value.items.length
+    || !['covered', 'partial', 'blocked', 'needs_input'].includes(String(value.verdict))) return false
+  return value.items.every(item => isRecord(item)
+    && typeof item.id === 'string' && typeof item.label === 'string' && typeof item.detail === 'string'
+    && ['covered', 'missing', 'blocked', 'needs_input'].includes(String(item.status))
+    && Array.isArray(item.evidence) && item.evidence.every(text => typeof text === 'string'))
+}
+
 function isDone(value: unknown): value is HandlerPayload<'onDone'> {
   return isRecord(value) && typeof value.message_id === 'string' && value.message_id.length > 0
     && typeof value.conversation_id === 'string' && value.conversation_id.length > 0
     && typeof value.mode === 'string' && (value.composition == null || isComposition(value.composition))
     && (value.provider_calls === undefined || (Array.isArray(value.provider_calls) && value.provider_calls.every(isProviderCall)))
+    && (value.ledger == null || isLedger(value.ledger))
     && Array.isArray(value.suggestions) && value.suggestions.every((item) => typeof item === 'string')
 }
 

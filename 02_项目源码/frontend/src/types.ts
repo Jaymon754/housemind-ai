@@ -413,9 +413,25 @@ export interface Composition {
   tokens?: number | null
 }
 
+export interface EvidenceLedgerItem {
+  id: string
+  label: string
+  status: 'covered' | 'missing' | 'blocked' | 'needs_input'
+  detail: string
+  evidence: string[]
+}
+
+export interface EvidenceLedger {
+  items: EvidenceLedgerItem[]
+  covered: number
+  total: number
+  verdict: 'covered' | 'partial' | 'blocked' | 'needs_input'
+}
+
 export interface ChatMessage {
   providerCalls?: ProviderCall[]
   composition?: Composition
+  ledger?: EvidenceLedger
   id: string
   role: 'user' | 'assistant'
   content: string

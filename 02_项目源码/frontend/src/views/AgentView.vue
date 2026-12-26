@@ -145,6 +145,7 @@ interface HistoryMessage {
     beijing?: BeijingInputs | null
     provider_calls?: ChatMessage['providerCalls']
     composition?: ChatMessage['composition']
+    ledger?: ChatMessage['ledger']
     citations?: Citation[]
     tools?: string[]
     tool_records?: {
@@ -225,6 +226,7 @@ async function loadConversation(id: string) {
       createdAt: item.created_at,
       providerCalls: item.meta?.provider_calls,
       composition: item.meta?.composition,
+      ledger: item.meta?.ledger,
       citations: item.meta?.citations ?? [],
       toolCalls: (item.meta?.tool_records ?? []).map((tool) => ({
         id: makeId(),
@@ -423,7 +425,10 @@ async function runTurn(payload: AgentStreamPayload, preview: string) {
         onDone: (data) => {
           if (!isCurrent()) return
           request.flush()
-          updateAssistant(assistantId, { status: 'done', mode: data.mode, composition: data.composition ?? undefined, providerCalls: data.provider_calls })
+          updateAssistant(assistantId, {
+            status: 'done', mode: data.mode, composition: data.composition ?? undefined,
+            providerCalls: data.provider_calls, ledger: data.ledger ?? undefined,
+          })
           if (data.mode !== 'guardrail') sessionMode.value = data.mode
           conversationId.value = data.conversation_id
           if (data.mode !== 'guardrail') beijingDraft.value = null

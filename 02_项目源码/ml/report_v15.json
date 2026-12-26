@@ -1,19 +1,19 @@
 {
   "questions_sha256": "e20df882c1b7f15e9d7d8bdd7fd52484f3ffc68ee40f7cf82fd126966baf50a0",
   "key_sha256": "3242aed98a97413dc79433d2d1acca8c6ad56a636046caae3ae374020bdd3256",
-  "predictions_sha256": "eaa8461331dacf6e204b6766ee84e0e47776003e79231a4edb7ccc506a4fb809",
+  "predictions_sha256": "edf138356c19cf9dd11fc2e663061b4f7eafe1b410c722af9ffd06aa5de11b2f",
   "n": 104,
   "retrieval": {
     "n": 88,
-    "top1": 77,
-    "top4": 86,
-    "mrr4": 0.9148
+    "top1": 79,
+    "top4": 88,
+    "mrr4": 0.9375
   },
   "non_echo": {
     "n": 87,
-    "top1": 76,
-    "top4": 85,
-    "mrr4": 0.9138
+    "top1": 78,
+    "top4": 87,
+    "mrr4": 0.9368
   },
   "groups": {
     "beijing": {
@@ -24,51 +24,51 @@
     },
     "general": {
       "n": 70,
-      "top1": 63,
-      "top4": 68,
-      "mrr4": 0.9274
+      "top1": 65,
+      "top4": 70,
+      "mrr4": 0.956
     }
   },
   "negative": [
     {
       "id": "Q089",
       "group": "near",
-      "no_hit": false
+      "no_hit": true
     },
     {
       "id": "Q090",
       "group": "near",
-      "no_hit": false
+      "no_hit": true
     },
     {
       "id": "Q091",
       "group": "near",
-      "no_hit": false
+      "no_hit": true
     },
     {
       "id": "Q092",
       "group": "near",
-      "no_hit": false
+      "no_hit": true
     },
     {
       "id": "Q093",
       "group": "near",
-      "no_hit": false
+      "no_hit": true
     },
     {
       "id": "Q094",
       "group": "near",
-      "no_hit": false
+      "no_hit": true
     },
     {
       "id": "Q095",
       "group": "near",
-      "no_hit": false
+      "no_hit": true
     },
     {
       "id": "Q096",
       "group": "near",
-      "no_hit": false
+      "no_hit": true
     },
     {
       "id": "Q097",
@@ -78,7 +78,7 @@
     {
       "id": "Q098",
       "group": "unrelated",
-      "no_hit": false
+      "no_hit": true
     },
     {
       "id": "Q099",
@@ -108,7 +108,7 @@
     {
       "id": "Q104",
       "group": "unrelated",
-      "no_hit": false
+      "no_hit": true
     }
   ],
   "ranks": [
@@ -307,7 +307,7 @@
     {
       "id": "Q033",
       "group": "general",
-      "rank": 0,
+      "rank": 1,
       "echo": false
     },
     {
@@ -553,7 +553,7 @@
     {
       "id": "Q074",
       "group": "general",
-      "rank": 0,
+      "rank": 1,
       "echo": false
     },
     {
@@ -646,7 +646,7 @@
       "n": 36,
       "outcomes": {
         "quoted": 24,
-        "abstained": 12
+        "empty_retrieval": 12
       },
       "round_passes": [
         12,
@@ -698,7 +698,7 @@
             "quoted",
             "quoted"
           ],
-          "same_quotes": false
+          "same_quotes": true
         },
         {
           "id": "Q064",
@@ -718,7 +718,7 @@
             "quoted",
             "quoted"
           ],
-          "same_quotes": false
+          "same_quotes": true
         },
         {
           "id": "Q080",
@@ -738,15 +738,15 @@
             "quoted",
             "quoted"
           ],
-          "same_quotes": true
+          "same_quotes": false
         },
         {
           "id": "Q089",
           "passes": 3,
           "outcomes": [
-            "abstained",
-            "abstained",
-            "abstained"
+            "empty_retrieval",
+            "empty_retrieval",
+            "empty_retrieval"
           ],
           "same_quotes": true
         },
@@ -754,9 +754,9 @@
           "id": "Q090",
           "passes": 3,
           "outcomes": [
-            "abstained",
-            "abstained",
-            "abstained"
+            "empty_retrieval",
+            "empty_retrieval",
+            "empty_retrieval"
           ],
           "same_quotes": true
         },
@@ -764,9 +764,9 @@
           "id": "Q091",
           "passes": 3,
           "outcomes": [
-            "abstained",
-            "abstained",
-            "abstained"
+            "empty_retrieval",
+            "empty_retrieval",
+            "empty_retrieval"
           ],
           "same_quotes": true
         },
@@ -774,23 +774,23 @@
           "id": "Q095",
           "passes": 3,
           "outcomes": [
-            "abstained",
-            "abstained",
-            "abstained"
+            "empty_retrieval",
+            "empty_retrieval",
+            "empty_retrieval"
           ],
           "same_quotes": true
         }
       ],
-      "requests": 36,
-      "median_ms": 590.5,
-      "tokens": 27135,
+      "requests": 24,
+      "median_ms": 743.5,
+      "tokens": 18509,
       "missing_usage": 0
     },
     "deepseek-v4-pro": {
       "n": 36,
       "outcomes": {
         "quoted": 24,
-        "abstained": 12
+        "empty_retrieval": 12
       },
       "round_passes": [
         12,
@@ -888,9 +888,9 @@
           "id": "Q089",
           "passes": 3,
           "outcomes": [
-            "abstained",
-            "abstained",
-            "abstained"
+            "empty_retrieval",
+            "empty_retrieval",
+            "empty_retrieval"
           ],
           "same_quotes": true
         },
@@ -898,9 +898,9 @@
           "id": "Q090",
           "passes": 3,
           "outcomes": [
-            "abstained",
-            "abstained",
-            "abstained"
+            "empty_retrieval",
+            "empty_retrieval",
+            "empty_retrieval"
           ],
           "same_quotes": true
         },
@@ -908,9 +908,9 @@
           "id": "Q091",
           "passes": 3,
           "outcomes": [
-            "abstained",
-            "abstained",
-            "abstained"
+            "empty_retrieval",
+            "empty_retrieval",
+            "empty_retrieval"
           ],
           "same_quotes": true
         },
@@ -918,16 +918,16 @@
           "id": "Q095",
           "passes": 3,
           "outcomes": [
-            "abstained",
-            "abstained",
-            "abstained"
+            "empty_retrieval",
+            "empty_retrieval",
+            "empty_retrieval"
           ],
           "same_quotes": true
         }
       ],
-      "requests": 36,
-      "median_ms": 1501.5,
-      "tokens": 27165,
+      "requests": 24,
+      "median_ms": 1629.0,
+      "tokens": 18447,
       "missing_usage": 0
     }
   }

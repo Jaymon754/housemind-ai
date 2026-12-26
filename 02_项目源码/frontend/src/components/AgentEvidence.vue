@@ -1,10 +1,19 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { BookOpen, ChevronRight } from 'lucide-vue-next'
 import ProviderUsage from '@/components/ProviderUsage.vue'
 import AgentToolTrace from '@/components/AgentToolTrace.vue'
 import type { ChatMessage } from '@/types'
 
-defineProps<{ message: ChatMessage }>()
+const { message } = defineProps<{ message: ChatMessage }>()
+const ledgerMarks = { covered: '✓', missing: '!', blocked: '—', needs_input: '?' } as const
+const ledgerLabels = {
+  covered: '用户要求均有证据',
+  partial: '仍有缺口',
+  blocked: '已停止在数据边界',
+  needs_input: '等待补充信息',
+} as const
+const ledgerLabel = computed(() => message.ledger ? ledgerLabels[message.ledger.verdict] : '')
 </script>
 
 <template>
@@ -13,6 +22,24 @@ defineProps<{ message: ChatMessage }>()
     <template v-if="!message.providerCalls?.length && message.composition.elapsed_ms != null"> · 编排 {{ message.composition.elapsed_ms }} ms</template>
     <template v-if="!message.providerCalls?.length && message.composition.tokens"> · 仅编排 {{ message.composition.tokens }} tokens</template>
   </p>
+  <div v-if="message.ledger?.items.length" class="ledger">
+    <div class="ledger-head">
+      核验清单 <span>{{ message.ledger.covered }} / {{ message.ledger.total }}</span>
+      <small>{{ ledgerLabel }}</small>
+    </div>
+    <div
+      v-for="item in message.ledger.items"
+      :key="item.id"
+      class="ledger-item"
+      :class="`ledger-${item.status}`"
+    >
+      <span class="ledger-mark" aria-hidden="true">{{ ledgerMarks[item.status] }}</span>
+      <div class="ledger-copy">
+        <strong>{{ item.label }}</strong>
+        <small>{{ item.detail }}</small>
+      </div>
+    </div>
+  </div>
   <ProviderUsage :calls="message.providerCalls" />
   <div v-if="message.toolCalls?.length" :id="`tools-${message.id}`" class="trace-wrap" tabindex="-1">
     <AgentToolTrace :calls="message.toolCalls" />
@@ -38,6 +65,18 @@ defineProps<{ message: ChatMessage }>()
 
 <style scoped>
 .composition { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.ledger { max-width: 720px; margin-top: 10px; border: 1px solid var(--line-soft); border-radius: 8px; padding: 9px 12px; background: #f7fafc; }
+.ledger-head { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; margin-bottom: 5px; }
+.ledger-head span { border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; font-size: 10px; }
+.ledger-head small { margin-left: auto; color: var(--muted-light); }
+.ledger-item { display: flex; gap: 7px; padding: 5px 0; border-top: 1px solid rgba(15,23,42,.06); }
+.ledger-mark { width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; flex: 0 0 auto; font-size: 10px; font-weight: 700; }
+.ledger-covered .ledger-mark { color: #11655e; background: #dff2ec; }
+.ledger-missing .ledger-mark { color: #9a4a13; background: #fbe8d7; }
+.ledger-blocked .ledger-mark, .ledger-needs_input .ledger-mark { color: #42566c; background: #e5edf4; }
+.ledger-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ledger-copy strong { font-size: 12px; font-weight: 600; }
+.ledger-copy small { font-size: 11px; line-height: 1.5; color: var(--muted); }
 .trace-wrap { max-width: 720px; }
 .citations { margin-top: 9px; border-top: 1px solid var(--line-soft); padding-top: 8px; }
 .citations-head { display: flex; align-items: center; gap: 5px; font-size: 7.5px; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }

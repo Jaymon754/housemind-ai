@@ -20,7 +20,7 @@ def _bool(name: str, default: bool = False) -> bool:
 @dataclass(frozen=True)
 class Settings:
     app_name: str = "HouseMind AI"
-    app_version: str = "1.5.0"
+    app_version: str = "1.6.0"
     env: str = field(default_factory=lambda: os.getenv("APP_ENV", "development"))
     host: str = field(default_factory=lambda: os.getenv("HOST", "127.0.0.1"))
     port: int = field(default_factory=lambda: int(os.getenv("PORT", "8000")))

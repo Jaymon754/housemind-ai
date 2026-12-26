@@ -20,6 +20,7 @@ from ..rag.engine import get_rag_service
 from ..schemas.requests import BeijingValuationRequest
 from ..services.model_service import get_model_service
 from . import beijing as beijing_workflow, briefing
+from .ledger import build_ledger
 from .tools import TOOL_LABELS, TOOL_SCHEMAS, execute_tool
 
 SYSTEM_PROMPT = f"""你是 HouseMind AI 的智能房产顾问，服务对象是正在考虑买房或投资出租房的用户。
@@ -411,6 +412,7 @@ class AgentOrchestrator:
                 "message_id": message_id,
                 "composition": meta.get("composition"),
                 "provider_calls": meta.get("provider_calls", []),
+                "ledger": meta.get("ledger"),
                 "conversation_id": conversation_id,
                 "mode": mode,
                 "suggestions": suggestions if suggestions is not None else [
@@ -606,6 +608,9 @@ class AgentOrchestrator:
         trace.extend(errors)
         meta = {"tools": [r["name"] for r in records], "tool_records": trace, "provider_calls": provider_calls}
         if turn is not None:
+            ledger = build_ledger(guard.text, turn, records, citations)
+            if ledger:
+                meta["ledger"] = ledger
             meta.update(intent=turn.intent, composition=composition, checks=checks, reviews=reviews)
             meta["provider"] = settings.deepseek_model if mode == "beijing-deepseek" else None
         async for chunk in self._stream_text(text, mode, conv_id, citations, meta, suggestions):
