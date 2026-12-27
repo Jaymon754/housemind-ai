@@ -1,0 +1,560 @@
+{
+  "rows_raw": 445034,
+  "rows_clean": 439646,
+  "reference_rows": 277109,
+  "train_rows": 105956,
+  "calibration_rows": 12406,
+  "test_rows": 10421,
+  "mae_cny": 523716.25,
+  "baseline_mae_cny": 1378059.62,
+  "comparable_baseline_mae_cny": 681843.82,
+  "comparable_baseline_match_counts": {
+    "community": 3199,
+    "business": 5930,
+    "district": 1192,
+    "city": 94,
+    "historical_district": 6
+  },
+  "r2": 0.9119,
+  "coverage_pct": 79.32,
+  "interval_width_cny": 1194613,
+  "interval_method": "absolute_residual",
+  "by_location": {
+    "district": {
+      "rows": 10421,
+      "mae_cny": 952575.5,
+      "coverage_pct": 79.33,
+      "median_width_cny": 2924271,
+      "uncalibrated_coverage_pct": 50.74,
+      "comparable_baseline_mae_cny": 930892.25,
+      "slices": {
+        "district": {
+          "东城": {
+            "rows": 367,
+            "mae_cny": 1082464.38,
+            "coverage_pct": 72.75,
+            "median_width_cny": 2924271
+          },
+          "丰台": {
+            "rows": 1286,
+            "mae_cny": 738844.06,
+            "coverage_pct": 86.94,
+            "median_width_cny": 2924271
+          },
+          "大兴": {
+            "rows": 729,
+            "mae_cny": 866471.06,
+            "coverage_pct": 82.17,
+            "median_width_cny": 2924271
+          },
+          "密云": {
+            "rows": 89,
+            "mae_cny": 332790.0,
+            "coverage_pct": 97.75,
+            "median_width_cny": 2924271
+          },
+          "平谷": {
+            "rows": 13,
+            "mae_cny": 588129.31,
+            "coverage_pct": 100.0,
+            "median_width_cny": 2924271
+          },
+          "延庆": {
+            "rows": 3,
+            "mae_cny": 701280.25,
+            "coverage_pct": 100.0,
+            "median_width_cny": 2924271
+          },
+          "怀柔": {
+            "rows": 56,
+            "mae_cny": 577178.94,
+            "coverage_pct": 91.07,
+            "median_width_cny": 2924271
+          },
+          "房山": {
+            "rows": 337,
+            "mae_cny": 642564.06,
+            "coverage_pct": 93.47,
+            "median_width_cny": 2924271
+          },
+          "昌平": {
+            "rows": 883,
+            "mae_cny": 762833.31,
+            "coverage_pct": 86.3,
+            "median_width_cny": 2924271
+          },
+          "朝阳": {
+            "rows": 2863,
+            "mae_cny": 1167248.0,
+            "coverage_pct": 72.62,
+            "median_width_cny": 2924271
+          },
+          "海淀": {
+            "rows": 1357,
+            "mae_cny": 1240248.88,
+            "coverage_pct": 66.32,
+            "median_width_cny": 2924271
+          },
+          "石景山": {
+            "rows": 398,
+            "mae_cny": 640446.12,
+            "coverage_pct": 91.71,
+            "median_width_cny": 2924271
+          },
+          "西城": {
+            "rows": 578,
+            "mae_cny": 1445154.62,
+            "coverage_pct": 58.48,
+            "median_width_cny": 2924271
+          },
+          "通州": {
+            "rows": 933,
+            "mae_cny": 571363.81,
+            "coverage_pct": 94.53,
+            "median_width_cny": 2924271
+          },
+          "门头沟": {
+            "rows": 202,
+            "mae_cny": 504066.22,
+            "coverage_pct": 94.55,
+            "median_width_cny": 2924271
+          },
+          "顺义": {
+            "rows": 327,
+            "mae_cny": 721556.38,
+            "coverage_pct": 90.83,
+            "median_width_cny": 2924271
+          }
+        },
+        "predicted_price_band": {
+          "300 万以下": {
+            "rows": 3708,
+            "mae_cny": 514528.34,
+            "coverage_pct": 96.22,
+            "median_width_cny": 2924271
+          },
+          "300–550 万": {
+            "rows": 4714,
+            "mae_cny": 923462.81,
+            "coverage_pct": 79.02,
+            "median_width_cny": 2924271
+          },
+          "550 万及以上": {
+            "rows": 1999,
+            "mae_cny": 1833774.12,
+            "coverage_pct": 48.72,
+            "median_width_cny": 2924271
+          }
+        }
+      }
+    },
+    "business": {
+      "rows": 10421,
+      "mae_cny": 709768.44,
+      "coverage_pct": 79.48,
+      "median_width_cny": 2010921,
+      "uncalibrated_coverage_pct": 65.23,
+      "comparable_baseline_mae_cny": 721471.96,
+      "slices": {
+        "district": {
+          "东城": {
+            "rows": 367,
+            "mae_cny": 782287.38,
+            "coverage_pct": 74.11,
+            "median_width_cny": 2010921
+          },
+          "丰台": {
+            "rows": 1286,
+            "mae_cny": 599217.94,
+            "coverage_pct": 85.46,
+            "median_width_cny": 2010921
+          },
+          "大兴": {
+            "rows": 729,
+            "mae_cny": 631139.25,
+            "coverage_pct": 82.44,
+            "median_width_cny": 2010921
+          },
+          "密云": {
+            "rows": 89,
+            "mae_cny": 281010.22,
+            "coverage_pct": 95.51,
+            "median_width_cny": 2010921
+          },
+          "平谷": {
+            "rows": 13,
+            "mae_cny": 628311.0,
+            "coverage_pct": 92.31,
+            "median_width_cny": 2010921
+          },
+          "延庆": {
+            "rows": 3,
+            "mae_cny": 106314.71,
+            "coverage_pct": 100.0,
+            "median_width_cny": 2010921
+          },
+          "怀柔": {
+            "rows": 56,
+            "mae_cny": 380126.5,
+            "coverage_pct": 92.86,
+            "median_width_cny": 2010921
+          },
+          "房山": {
+            "rows": 337,
+            "mae_cny": 356544.59,
+            "coverage_pct": 95.25,
+            "median_width_cny": 2010921
+          },
+          "昌平": {
+            "rows": 883,
+            "mae_cny": 633723.5,
+            "coverage_pct": 80.97,
+            "median_width_cny": 2010921
+          },
+          "朝阳": {
+            "rows": 2863,
+            "mae_cny": 812325.44,
+            "coverage_pct": 74.12,
+            "median_width_cny": 2010921
+          },
+          "海淀": {
+            "rows": 1357,
+            "mae_cny": 928548.12,
+            "coverage_pct": 69.27,
+            "median_width_cny": 2010921
+          },
+          "石景山": {
+            "rows": 398,
+            "mae_cny": 601685.44,
+            "coverage_pct": 86.68,
+            "median_width_cny": 2010921
+          },
+          "西城": {
+            "rows": 578,
+            "mae_cny": 878359.38,
+            "coverage_pct": 73.7,
+            "median_width_cny": 2010921
+          },
+          "通州": {
+            "rows": 933,
+            "mae_cny": 545195.69,
+            "coverage_pct": 87.46,
+            "median_width_cny": 2010921
+          },
+          "门头沟": {
+            "rows": 202,
+            "mae_cny": 458418.94,
+            "coverage_pct": 93.56,
+            "median_width_cny": 2010921
+          },
+          "顺义": {
+            "rows": 327,
+            "mae_cny": 642284.81,
+            "coverage_pct": 87.16,
+            "median_width_cny": 2010921
+          }
+        },
+        "predicted_price_band": {
+          "300 万以下": {
+            "rows": 3686,
+            "mae_cny": 394652.06,
+            "coverage_pct": 95.69,
+            "median_width_cny": 2010921
+          },
+          "300–550 万": {
+            "rows": 4564,
+            "mae_cny": 657203.06,
+            "coverage_pct": 79.89,
+            "median_width_cny": 2010921
+          },
+          "550 万及以上": {
+            "rows": 2171,
+            "mae_cny": 1355290.0,
+            "coverage_pct": 51.13,
+            "median_width_cny": 2010921
+          }
+        }
+      }
+    },
+    "community": {
+      "rows": 10421,
+      "mae_cny": 523716.25,
+      "coverage_pct": 79.32,
+      "median_width_cny": 1194613,
+      "comparable_baseline_mae_cny": 681843.82
+    }
+  },
+  "interval_calibration_rows_by_predicted_price": {
+    "300 万以下": 4145,
+    "300–550 万": 5217,
+    "550 万及以上": 3044
+  },
+  "test_by_month": {
+    "202507": {
+      "rows": 5683,
+      "mae_cny": 501015.19,
+      "coverage_pct": 79.85,
+      "median_width_cny": 1194613
+    },
+    "202508": {
+      "rows": 4738,
+      "mae_cny": 550945.06,
+      "coverage_pct": 78.68,
+      "median_width_cny": 1194613
+    }
+  },
+  "slices": {
+    "district": {
+      "东城": {
+        "rows": 367,
+        "mae_cny": 648260.44,
+        "coverage_pct": 67.03,
+        "median_width_cny": 1194613
+      },
+      "丰台": {
+        "rows": 1286,
+        "mae_cny": 481985.09,
+        "coverage_pct": 81.1,
+        "median_width_cny": 1194613
+      },
+      "大兴": {
+        "rows": 729,
+        "mae_cny": 443442.41,
+        "coverage_pct": 86.97,
+        "median_width_cny": 1194613
+      },
+      "密云": {
+        "rows": 89,
+        "mae_cny": 293449.47,
+        "coverage_pct": 93.26,
+        "median_width_cny": 1194613
+      },
+      "平谷": {
+        "rows": 13,
+        "mae_cny": 337853.94,
+        "coverage_pct": 100.0,
+        "median_width_cny": 1194613
+      },
+      "延庆": {
+        "rows": 3,
+        "mae_cny": 106314.71,
+        "coverage_pct": 100.0,
+        "median_width_cny": 1194613
+      },
+      "怀柔": {
+        "rows": 56,
+        "mae_cny": 299314.41,
+        "coverage_pct": 91.07,
+        "median_width_cny": 1194613
+      },
+      "房山": {
+        "rows": 337,
+        "mae_cny": 305611.0,
+        "coverage_pct": 93.18,
+        "median_width_cny": 1194613
+      },
+      "昌平": {
+        "rows": 883,
+        "mae_cny": 576089.62,
+        "coverage_pct": 76.56,
+        "median_width_cny": 1194613
+      },
+      "朝阳": {
+        "rows": 2863,
+        "mae_cny": 522118.22,
+        "coverage_pct": 79.25,
+        "median_width_cny": 1194613
+      },
+      "海淀": {
+        "rows": 1357,
+        "mae_cny": 691636.81,
+        "coverage_pct": 66.54,
+        "median_width_cny": 1194613
+      },
+      "石景山": {
+        "rows": 398,
+        "mae_cny": 386624.0,
+        "coverage_pct": 89.45,
+        "median_width_cny": 1194613
+      },
+      "西城": {
+        "rows": 578,
+        "mae_cny": 708163.12,
+        "coverage_pct": 66.44,
+        "median_width_cny": 1194613
+      },
+      "通州": {
+        "rows": 933,
+        "mae_cny": 415294.94,
+        "coverage_pct": 88.1,
+        "median_width_cny": 1194613
+      },
+      "门头沟": {
+        "rows": 202,
+        "mae_cny": 393893.66,
+        "coverage_pct": 93.07,
+        "median_width_cny": 1194613
+      },
+      "顺义": {
+        "rows": 327,
+        "mae_cny": 470209.47,
+        "coverage_pct": 85.93,
+        "median_width_cny": 1194613
+      }
+    },
+    "actual_price_band": {
+      "300 万以下": {
+        "rows": 4434,
+        "mae_cny": 376985.34,
+        "coverage_pct": 92.2,
+        "median_width_cny": 1194613
+      },
+      "300–550 万": {
+        "rows": 3898,
+        "mae_cny": 517113.94,
+        "coverage_pct": 77.99,
+        "median_width_cny": 1194613
+      },
+      "550 万及以上": {
+        "rows": 2089,
+        "mae_cny": 847479.19,
+        "coverage_pct": 54.48,
+        "median_width_cny": 1194613
+      }
+    },
+    "predicted_price_band": {
+      "300 万以下": {
+        "rows": 3674,
+        "mae_cny": 303178.19,
+        "coverage_pct": 95.48,
+        "median_width_cny": 1194613
+      },
+      "300–550 万": {
+        "rows": 4268,
+        "mae_cny": 496003.72,
+        "coverage_pct": 80.39,
+        "median_width_cny": 1194613
+      },
+      "550 万及以上": {
+        "rows": 2479,
+        "mae_cny": 898276.25,
+        "coverage_pct": 53.53,
+        "median_width_cny": 1194613
+      }
+    },
+    "community_history": {
+      "1–24 笔小区历史": {
+        "rows": 1909,
+        "mae_cny": 636456.5,
+        "coverage_pct": 71.45,
+        "median_width_cny": 1194613
+      },
+      "无小区历史": {
+        "rows": 416,
+        "mae_cny": 592993.44,
+        "coverage_pct": 71.63,
+        "median_width_cny": 1194613
+      },
+      "至少 25 笔小区历史": {
+        "rows": 8096,
+        "mae_cny": 493572.94,
+        "coverage_pct": 81.57,
+        "median_width_cny": 1194613
+      }
+    }
+  },
+  "interval_comparison": {
+    "absolute_residual": {
+      "rows": 10421,
+      "mae_cny": 523716.25,
+      "coverage_pct": 79.32,
+      "median_width_cny": 1194613,
+      "by_actual_price": {
+        "300 万以下": {
+          "rows": 4434,
+          "mae_cny": 376985.34,
+          "coverage_pct": 92.2,
+          "median_width_cny": 1194613
+        },
+        "300–550 万": {
+          "rows": 3898,
+          "mae_cny": 517113.94,
+          "coverage_pct": 77.99,
+          "median_width_cny": 1194613
+        },
+        "550 万及以上": {
+          "rows": 2089,
+          "mae_cny": 847479.19,
+          "coverage_pct": 54.48,
+          "median_width_cny": 1194613
+        }
+      },
+      "by_community_history": {
+        "1–24 笔小区历史": {
+          "rows": 1909,
+          "mae_cny": 636456.5,
+          "coverage_pct": 71.45,
+          "median_width_cny": 1194613
+        },
+        "无小区历史": {
+          "rows": 416,
+          "mae_cny": 592993.44,
+          "coverage_pct": 71.63,
+          "median_width_cny": 1194613
+        },
+        "至少 25 笔小区历史": {
+          "rows": 8096,
+          "mae_cny": 493572.94,
+          "coverage_pct": 81.57,
+          "median_width_cny": 1194613
+        }
+      }
+    },
+    "log_residual_by_predicted_price": {
+      "rows": 10421,
+      "mae_cny": 523716.25,
+      "coverage_pct": 77.31,
+      "median_width_cny": 1002979,
+      "by_actual_price": {
+        "300 万以下": {
+          "rows": 4434,
+          "mae_cny": 376985.34,
+          "coverage_pct": 74.2,
+          "median_width_cny": 752212
+        },
+        "300–550 万": {
+          "rows": 3898,
+          "mae_cny": 517113.94,
+          "coverage_pct": 78.53,
+          "median_width_cny": 1166653
+        },
+        "550 万及以上": {
+          "rows": 2089,
+          "mae_cny": 847479.19,
+          "coverage_pct": 81.62,
+          "median_width_cny": 2101606
+        }
+      },
+      "by_community_history": {
+        "1–24 笔小区历史": {
+          "rows": 1909,
+          "mae_cny": 636456.5,
+          "coverage_pct": 69.57,
+          "median_width_cny": 1038529
+        },
+        "无小区历史": {
+          "rows": 416,
+          "mae_cny": 592993.44,
+          "coverage_pct": 53.85,
+          "median_width_cny": 819813
+        },
+        "至少 25 笔小区历史": {
+          "rows": 8096,
+          "mae_cny": 493572.94,
+          "coverage_pct": 80.34,
+          "median_width_cny": 1013822
+        }
+      }
+    }
+  }
+}

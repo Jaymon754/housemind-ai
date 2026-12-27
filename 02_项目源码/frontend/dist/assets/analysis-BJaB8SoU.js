@@ -1,0 +1,1 @@
+import{d as f,r as n}from"./vue-95o4GI_l.js";const m=f("analysis",()=>{const s=n(null),l=n(null),o=n(null),t=n(null),i=n(null),a=n(null),u=n(!1);function c(e){s.value=e}function r(e){l.value=e}return{valuation:s,vision:l,beijing:o,compareArea:t,beijingResult:i,beijingBaseline:a,linkImageToAgent:u,setValuation:c,setVision:r}});export{m as u};
