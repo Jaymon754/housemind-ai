@@ -44,3 +44,8 @@ Datasets/.idea/
 .tmp/
 *.tsbuildinfo
 .uv-cache/
+
+# Private study exports and manually reconciled pilot records
+wangjing-*.json
+private-*.json
+receipts*.csv

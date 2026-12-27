@@ -12,6 +12,7 @@ from typing import Any, AsyncGenerator
 from sqlalchemy import select
 
 from ..core.config import settings
+from . import fact_check
 from ..core.provider import collect_calls, complete
 from ..core.database import Conversation, Message, SessionLocal, ToolEvent, init_db
 from ..core.ownership import claim_object, owner_ids, owns_object
@@ -101,6 +102,7 @@ class AgentOrchestrator:
                 {"role": row.role, "content": row.content}
                 for row in reversed(history_rows)
                 if row.role in {"user", "assistant"}
+                and not (row.role == "assistant" and beijing_workflow.PHOTO in (row.meta or {}).get("tools", []))
             ]
             previous_user = next((row for row in history_rows if row.role == "user"), None)
             context = (previous_user.meta or {}).get("beijing") if previous_user else None
@@ -594,8 +596,14 @@ class AgentOrchestrator:
                 suggestions = [f"查看 2025 年 {other_month} 月挂牌月租", rent_prompt, "估值区间如何校准？"]
         text = redact_pii(sanitize_output(report_text))[0]
         audit = None
+        issues = fact_check.check(text, {r["name"]: r["data"] for r in records}) if turn else []
+        if issues:
+            text = "本轮报告与工具数据不一致，已停止展示正文。请核对工具记录后重试。待查项为" + "、".join(issues) + "。"
+            citations = []
+            yield sse("status", {"stage": "fallback", "label": "正文未通过数值与口径核对"})
         if (
             turn is not None and mode == "beijing-deepseek" and not errors
+            and not issues and not image_id and all(r["name"] != beijing_workflow.PHOTO for r in records)
             and report_text.count("\n\n### ") >= 2 and auditor.available()
         ):
             yield sse("status", {"stage": "audit", "label": "独立模型正在核对数字、期间与来源"})
@@ -606,6 +614,7 @@ class AgentOrchestrator:
                     )
                 except Exception:
                     audit = None
+                    yield sse("status", {"stage": "fallback", "label": "复核暂不可用，本轮仅展示工具核验结果"})
             provider_calls.extend(audit_calls)
         yield sse("status", {"stage": "synthesizing", "label": "正在综合估值、市场与风险信息"})
         trace = [
@@ -624,7 +633,7 @@ class AgentOrchestrator:
         meta = {"tools": [r["name"] for r in records], "tool_records": trace, "provider_calls": provider_calls}
         if turn is not None:
             ledger = build_ledger(guard.text, turn, records, citations)
-            if ledger:
+            if ledger and not issues:
                 meta["ledger"] = ledger
             if audit:
                 meta["audit"] = audit
@@ -652,7 +661,7 @@ class AgentOrchestrator:
             messages.append({"role": item["role"], "content": item["content"][:1500]})
         user_content = message
         if image_id:
-            user_content += f"\n\n[用户上传了图片，image_id={image_id}。请调用 analyze_house_image 工具。]"
+            user_content += f"\n\n[用户上传了图片，image_id=current_attachment。请调用 analyze_house_image 工具。]"
         messages.append({"role": "user", "content": user_content})
 
         records: list[dict[str, Any]] = []
@@ -692,13 +701,16 @@ class AgentOrchestrator:
                     except json.JSONDecodeError:
                         args = None
                     if name not in allowed_tools or not isinstance(args, dict) or (
-                        name == "analyze_house_image" and (not image_id or args.get("image_id") != image_id)
+                        name == "analyze_house_image" and (not image_id or args != {"image_id": "current_attachment"})
                     ):
                         messages.append({
                             "role": "tool", "tool_call_id": call.id,
                             "content": '{"error":"工具或参数不在本轮授权范围内"}',
                         })
                         continue
+                    if name == beijing_workflow.PHOTO:
+                        # The model may refer to this attachment only. Its storage ID stays local.
+                        args = {"image_id": image_id}
                     yield sse(
                         "tool_call",
                         {

@@ -22,9 +22,11 @@ def stats() -> dict:
 def search(payload: KnowledgeQuery, request: Request) -> dict:
     enforce_rate(request, "knowledge", limit=60)
     rag = get_rag_service()
-    results = rag.search(payload.question, top_k=payload.top_k, category=payload.category)
+    trace = {}
+    results = rag.search(payload.question, top_k=payload.top_k, category=payload.category, trace=trace)
     return {
         "question": payload.question,
+        "retrieval": trace,
         "results": results,
         "citations": rag.citations(results),
         "scope_gate": "passed" if results else scope_block_reason(payload.question),

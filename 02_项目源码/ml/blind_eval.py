@@ -71,6 +71,13 @@ def freeze(source, out):
     save(out, rows)
 
 
+def path_summary(traces):
+    counts = Counter(item["backend"] for item in traces.values())
+    active = set(counts) - {"not-run"}
+    backend = "mixed" if len(active) > 1 else next(iter(active), "not-run")
+    return {"retrieval": backend, "backend_counts": dict(counts)}
+
+
 def predict(source, out, online=False):
     if out.exists():
         raise ValueError("请选用新文件名，保留首跑记录")
@@ -81,18 +88,21 @@ def predict(source, out, online=False):
     rag = get_rag_service()
     report = {"utc": datetime.now(timezone.utc).isoformat(timespec="seconds"), "questions_sha256": digest(source),
               "engine_sha256": digest(Path(__file__).parents[1]/"backend/app/rag/engine.py"),
-              "corpus": rag._fingerprint(), "retrieval": rag.backend, "top_k": K,
+              "corpus": rag._fingerprint(), "index_backend": rag.backend, "search_trace": {}, "top_k": K,
               "models": list(MODELS) if online else [], "rounds": REPEATS if online else 0,
               "blocked": [], "retrieved": {}, "trials": []}
     hits = {}
     for row in rows:
+        trace = {"backend": "not-run"}
+        report["search_trace"][row["id"]] = trace
         if not inspect_input(row["question"], 180).allowed:
             report["blocked"].append(row["id"])
             report["retrieved"][row["id"]] = []
             continue
-        results = rag.search(row["question"], top_k=K, strategy="hybrid")
+        results = rag.search(row["question"], top_k=K, strategy="hybrid", trace=trace)
         hits[row["id"]] = results
         report["retrieved"][row["id"]] = [r["id"] for r in results]
+    report.update(path_summary(report["search_trace"]))
     if online:
         selected = [row for row in rows if row["panel"]]
         consecutive = 0
@@ -165,6 +175,19 @@ def score(questions, prediction, key):
     blocked = [q["id"] for q in public if not inspect_input(q["question"], 180).allowed]
     if ids != by_id.keys() or ids != pred["retrieved"].keys() or pred["blocked"] != blocked:
         raise ValueError("题号或拦截记录不完整")
+    if any(pred["retrieved"][qid] for qid in blocked):
+        raise ValueError("拦截题不得产生检索结果")
+    if "search_trace" in pred:
+        traces = pred["search_trace"]
+        if traces.keys() != ids or any(pred.get(k) != v for k, v in path_summary(traces).items()):
+            raise ValueError("逐题检索路径与汇总不一致")
+        for qid, trace in traces.items():
+            backend = trace["backend"]
+            if (backend not in {"not-run", "chromadb", "numpy-fallback"}
+                    or (backend == "not-run" and pred["retrieved"][qid])
+                    or (qid in blocked and backend != "not-run")
+                    or (backend == "numpy-fallback") != bool(trace.get("fallback_reason"))):
+                raise ValueError("检索路径与结果不符")
     if pred["models"] not in ([], list(MODELS)) or pred["rounds"] != (REPEATS if pred["models"] else 0):
         raise ValueError("模型或轮次不符")
     chunks = {c.id: c.content.partition("\n\n")[2] for c in rag.chunks}
@@ -190,15 +213,18 @@ def score(questions, prediction, key):
         status, calls = trial["status"], trial["calls"]
         has_hits = bool(pred["retrieved"][trial["id"]])
         if (trial["id"] not in panel_ids or trial["model"] not in pred["models"]
+                or type(trial["round"]) is not int
                 or status not in {"quoted", "empty_retrieval", "abstained", "invalid", "error"}
                 or bool(trial["quotes"]) != (status == "quoted")
                 or (status == "empty_retrieval") == has_hits
+                or (status == "empty_retrieval" and calls)
+                or len(calls) > 1 or len(trial["quotes"]) > 4
                 or any(c["model"] != trial["model"] or c["stage"] != "rag" for c in calls)
                 or (status in {"quoted", "abstained"} and (len(calls) != 1 or calls[0]["result"] != "received"))):
             raise ValueError("调用记录与答案状态不一致")
         trial["supported"] = row["source"] is not None
         for q in trial["quotes"]:
-            if not q["quote"].strip() or q["source"] not in pred["retrieved"][row["id"]] or q["quote"] not in re.sub(r"\s+", " ", chunks[q["source"]]):
+            if not 16 <= len(q["quote"].strip()) <= 240 or q["source"] not in pred["retrieved"][row["id"]] or q["quote"] not in re.sub(r"\s+", " ", chunks[q["source"]]):
                 raise ValueError("记录与原文不一致")
         if trial["supported"]:
             trial["pass"] = trial["status"] == "quoted" and any(
@@ -206,6 +232,7 @@ def score(questions, prediction, key):
         else:
             trial["pass"] = trial["status"] in {"abstained", "empty_retrieval"} and not trial["quotes"]
     return {"questions_sha256": digest(questions), "key_sha256": digest(key), "predictions_sha256": digest(prediction),
+            **({"backend_counts": pred["backend_counts"]} if "search_trace" in pred else {}),
             "n": len(rows), "retrieval": metric(ranks),
             "non_echo": metric([r for r in ranks if not r["echo"]]),
             "groups": {g: metric([r for r in ranks if r["group"] == g]) for g in sorted({r["group"] for r in ranks})},

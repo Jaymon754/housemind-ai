@@ -46,12 +46,18 @@ const ledgerLabel = computed(() => message.ledger ? ledgerLabels[message.ledger.
       <span>{{ message.audit.verdict === 'pass' ? '未发现可定位问题' : `标记 ${message.audit.findings.length} 项` }}</span>
     </div>
     <details v-if="message.audit.findings.length">
-      <summary>查看复核意见</summary>
+      <summary>查看模型意见，需人工核对</summary>
       <div v-for="(finding, index) in message.audit.findings" :key="index" class="audit-finding">
         <p>“{{ finding.span }}”</p>
         <small>{{ finding.kind }} · {{ finding.note }}</small>
       </div>
     </details>
+  </div>
+  <div v-else-if="message.providerCalls?.some(c => c.stage === 'audit')" class="audit audit-flag">
+    未取得有效的跨模型复核结论，请查看下方工具记录。
+  </div>
+  <div v-else-if="message.mode === 'beijing-deepseek' && message.toolCalls?.some(c => c.name === 'analyze_house_image')" class="audit">
+    本轮含照片，已跳过报告的跨模型复核。
   </div>
   <ProviderUsage :calls="message.providerCalls" />
   <div v-if="message.toolCalls?.length" :id="`tools-${message.id}`" class="trace-wrap" tabindex="-1">

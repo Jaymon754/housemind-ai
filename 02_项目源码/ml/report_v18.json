@@ -1,0 +1,649 @@
+{
+  "questions_sha256": "e20df882c1b7f15e9d7d8bdd7fd52484f3ffc68ee40f7cf82fd126966baf50a0",
+  "key_sha256": "3242aed98a97413dc79433d2d1acca8c6ad56a636046caae3ae374020bdd3256",
+  "predictions_sha256": "9026c1cd2d6cf7fa00b6f0a7009ec1dad5b24f15bbd6183861676edc4d55df23",
+  "backend_counts": {
+    "chromadb": 88,
+    "not-run": 16
+  },
+  "n": 104,
+  "retrieval": {
+    "n": 88,
+    "top1": 79,
+    "top4": 88,
+    "mrr4": 0.9384
+  },
+  "non_echo": {
+    "n": 87,
+    "top1": 78,
+    "top4": 87,
+    "mrr4": 0.9377
+  },
+  "groups": {
+    "beijing": {
+      "n": 18,
+      "top1": 14,
+      "top4": 18,
+      "mrr4": 0.8657
+    },
+    "general": {
+      "n": 70,
+      "top1": 65,
+      "top4": 70,
+      "mrr4": 0.9571
+    }
+  },
+  "negative": [
+    {
+      "id": "Q089",
+      "group": "near",
+      "no_hit": true
+    },
+    {
+      "id": "Q090",
+      "group": "near",
+      "no_hit": true
+    },
+    {
+      "id": "Q091",
+      "group": "near",
+      "no_hit": true
+    },
+    {
+      "id": "Q092",
+      "group": "near",
+      "no_hit": true
+    },
+    {
+      "id": "Q093",
+      "group": "near",
+      "no_hit": true
+    },
+    {
+      "id": "Q094",
+      "group": "near",
+      "no_hit": true
+    },
+    {
+      "id": "Q095",
+      "group": "near",
+      "no_hit": true
+    },
+    {
+      "id": "Q096",
+      "group": "near",
+      "no_hit": true
+    },
+    {
+      "id": "Q097",
+      "group": "unrelated",
+      "no_hit": true
+    },
+    {
+      "id": "Q098",
+      "group": "unrelated",
+      "no_hit": true
+    },
+    {
+      "id": "Q099",
+      "group": "unrelated",
+      "no_hit": true
+    },
+    {
+      "id": "Q100",
+      "group": "unrelated",
+      "no_hit": true
+    },
+    {
+      "id": "Q101",
+      "group": "unrelated",
+      "no_hit": true
+    },
+    {
+      "id": "Q102",
+      "group": "unrelated",
+      "no_hit": true
+    },
+    {
+      "id": "Q103",
+      "group": "unrelated",
+      "no_hit": true
+    },
+    {
+      "id": "Q104",
+      "group": "unrelated",
+      "no_hit": true
+    }
+  ],
+  "ranks": [
+    {
+      "id": "Q001",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q002",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q003",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q004",
+      "group": "general",
+      "rank": 3,
+      "echo": false
+    },
+    {
+      "id": "Q005",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q006",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q007",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q008",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q009",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q010",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q011",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q012",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q013",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q014",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q015",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q016",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q017",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q018",
+      "group": "general",
+      "rank": 2,
+      "echo": false
+    },
+    {
+      "id": "Q019",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q020",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q021",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q022",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q023",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q024",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q025",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q026",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q027",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q028",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q029",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q030",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q031",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q032",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q033",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q034",
+      "group": "general",
+      "rank": 3,
+      "echo": false
+    },
+    {
+      "id": "Q035",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q036",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q037",
+      "group": "general",
+      "rank": 3,
+      "echo": false
+    },
+    {
+      "id": "Q038",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q039",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q040",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q041",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q042",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q043",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q044",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q045",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q046",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q047",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q048",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q049",
+      "group": "general",
+      "rank": 2,
+      "echo": false
+    },
+    {
+      "id": "Q050",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q051",
+      "group": "general",
+      "rank": 1,
+      "echo": true
+    },
+    {
+      "id": "Q052",
+      "group": "beijing",
+      "rank": 3,
+      "echo": false
+    },
+    {
+      "id": "Q053",
+      "group": "beijing",
+      "rank": 4,
+      "echo": false
+    },
+    {
+      "id": "Q054",
+      "group": "beijing",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q055",
+      "group": "beijing",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q056",
+      "group": "beijing",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q057",
+      "group": "beijing",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q058",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q059",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q060",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q061",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q062",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q063",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q064",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q065",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q066",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q067",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q068",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q069",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q070",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q071",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q072",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q073",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q074",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q075",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q076",
+      "group": "general",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q077",
+      "group": "beijing",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q078",
+      "group": "beijing",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q079",
+      "group": "beijing",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q080",
+      "group": "beijing",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q081",
+      "group": "beijing",
+      "rank": 2,
+      "echo": false
+    },
+    {
+      "id": "Q082",
+      "group": "beijing",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q083",
+      "group": "beijing",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q084",
+      "group": "beijing",
+      "rank": 2,
+      "echo": false
+    },
+    {
+      "id": "Q085",
+      "group": "beijing",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q086",
+      "group": "beijing",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q087",
+      "group": "beijing",
+      "rank": 1,
+      "echo": false
+    },
+    {
+      "id": "Q088",
+      "group": "beijing",
+      "rank": 1,
+      "echo": false
+    }
+  ],
+  "models": {}
+}

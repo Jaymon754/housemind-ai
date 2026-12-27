@@ -109,11 +109,16 @@ test('evidence ledger survives done and inconsistent counts are rejected', async
 test('cross-model audit survives done and inconsistent verdicts are rejected', async () => {
   const finding = { span: '全市挂牌均值折算月租 7,632.90 元', kind: 'assumption', note: '未标明这是城市挂牌样本假设。' }
   const audit = { model: 'deepseek-v4-pro', verdict: 'flag', findings: [finding], elapsed_ms: 22 }
+  const calls = [
+    { stage: 'review', model: 'deepseek-flash', result: 'received', elapsed_ms: 16 },
+    { stage: 'audit', model: audit.model, result: 'received', elapsed_ms: 22 },
+  ]
   let actual
-  await readAgentEvents(bytesByChunk(frame('done', { ...finish, audit })), {
-    onDone: data => { actual = data.audit },
+  await readAgentEvents(bytesByChunk(frame('done', { ...finish, audit, provider_calls: calls })), {
+    onDone: data => { actual = data },
   })
-  assert.deepEqual(actual, audit)
+  assert.deepEqual(actual.audit, audit)
+  assert.deepEqual(actual.provider_calls, calls)
   for (const bad of [
     { ...audit, verdict: 'pass' },
     { ...audit, findings: [] },

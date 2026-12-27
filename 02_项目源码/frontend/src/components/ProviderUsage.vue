@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import type { ProviderCall } from '@/types'
 
 const props = defineProps<{ calls?: ProviderCall[] }>()
-const stages = { planning: '工具规划', review: '证据复核', composition: '报告编排', rag: '原文核对', vision: '照片理解' }
+const stages = { planning: '工具规划', review: '后续决策', audit: '报告复核', composition: '报告编排', rag: '原文核对', vision: '照片理解' }
 const details = computed(() => props.calls ?? [])
 const tokens = computed(() => details.value.every(call => call.total_tokens != null)
   ? details.value.reduce((sum, c) => sum + (c.total_tokens ?? 0), 0) : null)

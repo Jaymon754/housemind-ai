@@ -76,7 +76,7 @@ try {
   await review.locator('summary').click()
   await review.locator('select').first().selectOption({ index: 11 })
   await review.locator('select').last().selectOption({ index: 2 })
-  assert.equal(await review.getByText('未选取引文，依据不足。').count(), 2)
+  assert.equal(await review.getByText('范围检查已拦截，未调用模型。').count(), 2)
   await review.locator('select').first().selectOption({ index: 0 })
   for (const large of [false, true]) {
     if (large) await button('投屏大字').click()
@@ -89,6 +89,14 @@ try {
     }
   }
   console.log('Pilot, keyboard, responsive layouts', errors)
+  await page.goto(new URL('/knowledge', base).href)
+  const question = page.getByLabel('知识库检索问题')
+  await question.fill('北京今天签约的合同租金是多少？')
+  await button('提问').click()
+  await page.getByText(/暂无可用证据/).first().waitFor()
+  await question.fill('历史成交估值的参考区间如何校准？')
+  await button('提问').click()
+  await page.locator('.results-head').getByText(/Chroma 向量|NumPy 向量/).waitFor()
   await page.goto(new URL('/vision', base).href)
   await page.locator('.grant summary').click()
   await button('生成一次性授权码').click()

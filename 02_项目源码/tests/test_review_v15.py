@@ -9,7 +9,7 @@ from pydantic import ValidationError
 from backend.app.agent import beijing, deliberation, orchestrator
 from backend.app.agent.ledger import build_ledger
 from backend.app.rag import engine
-from ml import blind_eval
+from ml import blind_eval, compare_retrieval
 from scripts import review_panel, pilot_ledger, summarize_pilot
 from scripts.check_review_release import CASE
 
@@ -26,7 +26,40 @@ def test_frozen_eval_and_public_panel_match(tmp_path):
     assert blind_eval.score(PUBLIC, TRIALS, KEY) == json.loads((ML / "report_v15.json").read_bytes())
     assert review_panel.build() == json.loads(review_panel.TARGET.read_bytes())
     assert blind_eval.digest(ML / "challenge_initial.json") == json.loads(KEY.read_bytes())["initial_sha256"]
-    assert blind_eval.digest(Path(engine.__file__)) == json.loads(TRIALS.read_bytes())["engine_sha256"]
+    # This file contains the earlier gated run. Bind it to the archived comparison,
+    # never silently annotate historical model responses with today's engine hash.
+    archived = json.loads((ML / "comparison_v18.json").read_bytes())["historical"]
+    assert archived["engine_sha256"] == json.loads(TRIALS.read_bytes())["engine_sha256"]
+    assert archived["predictions_sha256"] == blind_eval.digest(TRIALS)
+
+
+def test_offline_rerun_and_comparison_have_reproducible_scores():
+    predictions = ML / "predictions_v18.json"
+    record = json.loads(predictions.read_bytes())
+    assert record["models"] == [] and record["trials"] == []
+    assert record["engine_sha256"] == blind_eval.digest(Path(engine.__file__))
+    assert blind_eval.score(PUBLIC, predictions, KEY) == json.loads((ML / "report_v18.json").read_bytes())
+    stored = json.loads((ML / "comparison_v18.json").read_bytes())
+    replay = compare_retrieval.compare(predictions)
+    # Locally installed versions may differ or Chroma may be absent. Replay
+    # verifies both sets of recorded rankings, not host-specific probe output.
+    assert replay["changes"] == stored["changes"]
+    assert replay["offline"] == stored["offline"]
+    assert replay["historical"]["numpy_replay_mismatches"] == stored["historical"]["numpy_replay_mismatches"] == []
+    assert replay["changed_panel_questions"] == stored["changed_panel_questions"] == 0
+
+
+def test_evaluation_rejects_mislabeled_retrieval_and_phantom_requests(tmp_path):
+    target = tmp_path / "invalid.json"
+    current = json.loads((ML / "predictions_v18.json").read_bytes())
+    current["search_trace"]["Q001"]["backend"] = "not-run"
+    old = json.loads(TRIALS.read_bytes())
+    empty = next(t for t in old["trials"] if t["status"] == "empty_retrieval")
+    empty["calls"] = [next(t["calls"][0] for t in old["trials"] if t["calls"] and t["model"] == empty["model"])]
+    for bad in (current, old):
+        target.write_text(json.dumps(bad))
+        with pytest.raises(ValueError):
+            blind_eval.score(PUBLIC, target, KEY)
 
 
 def test_scope_gate_rejects_live_or_off_domain_queries_without_hiding_answerable_ones():
@@ -58,11 +91,14 @@ def test_evidence_ledger_reports_full_partial_and_blocked_obligations():
     overview = beijing.resolve_turn("核对北京朝阳 90㎡2室在 2025-08 的成交、租金和来源", case, None)
     assert overview.intent == "overview"
     records = [
-        {"name": beijing.SALE, "label": "成交估值"},
-        {"name": beijing.RENT, "label": "租赁参照"},
+        {"name": beijing.SALE, "label": "成交估值", "data": {
+            "estimate": {"value_cny": 5000000, "low_cny": 3900000, "high_cny": 6000000},
+            "comparables": [{"count": 108}]}},
+        {"name": beijing.RENT, "label": "租赁参照", "data": {
+            "period": "2025-08", "area_scaled_cny_month": 7632.9}},
         {"name": beijing.KNOWLEDGE, "label": "知识库"},
     ]
-    citations = [{"title": "北京成交与租赁口径"}]
+    citations = [{"index": 1, "title": "北京成交与租赁口径", "section": "计算口径"}]
     ledger = build_ledger("核对成交、租金和来源", overview, records, citations)
     assert ledger["verdict"] == "covered" and ledger["covered"] == ledger["total"] >= 3
     assert {item["status"] for item in ledger["items"]} == {"covered"}

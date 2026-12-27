@@ -1,0 +1,107 @@
+{
+  "scope": "仅离线复跑检索。旧记录的 retrieval 只表示索引初始化，未记录逐次使用的向量后端。旧参数探针与 NumPy 对照用于复核原因，不能充当历史请求日志。未重新调用在线模型。",
+  "questions_sha256": "e20df882c1b7f15e9d7d8bdd7fd52484f3ffc68ee40f7cf82fd126966baf50a0",
+  "corpus": "174ece685154f3450a20ee2030c4fcc70b762c44",
+  "chromadb_version": "1.3.4",
+  "historical": {
+    "engine_sha256": "1cc58f41a07a98b6c19434bd36e51756e5b5e1d5414ea12b9d51145fec6133dc",
+    "predictions_sha256": "edf138356c19cf9dd11fc2e663061b4f7eafe1b410c722af9ffd06aa5de11b2f",
+    "index_backend": "chromadb",
+    "legacy_include_probe": "ValueError",
+    "numpy_replay_mismatches": [],
+    "retrieval": {
+      "n": 88,
+      "top1": 79,
+      "top4": 88,
+      "mrr4": 0.9375
+    },
+    "no_hit": 16,
+    "online_requests": 48,
+    "empty_trials_without_call": 24
+  },
+  "offline": {
+    "engine_sha256": "94418c546f941c03d92fbb71c0976683b3f3b28400ebf177b512870dbf513ca3",
+    "predictions_sha256": "9026c1cd2d6cf7fa00b6f0a7009ec1dad5b24f15bbd6183861676edc4d55df23",
+    "backend_counts": {
+      "chromadb": 88,
+      "not-run": 16
+    },
+    "retrieval": {
+      "n": 88,
+      "top1": 79,
+      "top4": 88,
+      "mrr4": 0.9384
+    },
+    "no_hit": 16,
+    "online_requests": 0
+  },
+  "questions": 104,
+  "panel_questions": 12,
+  "changed_panel_questions": 0,
+  "changes": [
+    {
+      "id": "Q026",
+      "panel": false,
+      "before": [
+        "9bece020f67e6f6a",
+        "d4da005487a85e59",
+        "a25bccbc95d308ce",
+        "e3d4c4d99860b745"
+      ],
+      "after": [
+        "9bece020f67e6f6a",
+        "d4da005487a85e59",
+        "b2dbabb132eea929",
+        "e3d4c4d99860b745"
+      ]
+    },
+    {
+      "id": "Q034",
+      "panel": false,
+      "before": [
+        "c347c343aa767dba",
+        "6f616b509708f9aa",
+        "a0357f5c711cc837",
+        "ab36c36bf4932e34"
+      ],
+      "after": [
+        "c347c343aa767dba",
+        "6f616b509708f9aa",
+        "ab36c36bf4932e34",
+        "26fd601b329f022d"
+      ]
+    },
+    {
+      "id": "Q048",
+      "panel": false,
+      "before": [
+        "bad95dfe81cdb56d",
+        "a0357f5c711cc837",
+        "6f616b509708f9aa",
+        "c347c343aa767dba"
+      ],
+      "after": [
+        "bad95dfe81cdb56d",
+        "a0357f5c711cc837",
+        "6f616b509708f9aa",
+        "d7b95016a55b5c86"
+      ]
+    },
+    {
+      "id": "Q066",
+      "panel": false,
+      "before": [
+        "753fe142ec779a86",
+        "d83490b1a656adbc",
+        "95741847fbc22dc4",
+        "c3dd5ae7c87d21cd"
+      ],
+      "after": [
+        "753fe142ec779a86",
+        "d83490b1a656adbc",
+        "c3dd5ae7c87d21cd",
+        "2bb58216a7043cc2"
+      ]
+    }
+  ]
+}

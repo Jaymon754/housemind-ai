@@ -397,7 +397,7 @@ export interface AgentToolCall {
 }
 
 export interface ProviderCall {
-  stage: 'planning' | 'review' | 'composition' | 'rag' | 'vision'
+  stage: 'planning' | 'review' | 'audit' | 'composition' | 'rag' | 'vision'
   model: string
   result: string
   elapsed_ms: number

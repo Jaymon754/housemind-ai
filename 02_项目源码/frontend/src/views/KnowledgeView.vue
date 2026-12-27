@@ -35,9 +35,20 @@ const error = ref('')
 const readerOpen = ref(false)
 const readerLoading = ref(false)
 const reader = ref<{ doc_id: string; meta: Record<string, string>; markdown: string } | null>(null)
-const hasAutoQueried = ref(false)
-
-const corpusLede = computed(() => `${stats.value?.documents ?? 18} 篇方法文档、${stats.value?.chunks ?? 71} 个语义片段。Chroma 向量召回与 BM25 字面检索混合排序，回答必须携带可点击来源；检索不到就说不知道。`)
+const backend = ref('')
+const scope = ref('')
+const pathLabel = computed(() => {
+  switch (backend.value) {
+    case 'chromadb': return 'Chroma 向量 + BM25'
+    case 'numpy-fallback': return 'Chroma 不可用，已切换为 NumPy 向量 + BM25'
+    case 'lexical-local': return '北京专题 · BM25'
+    case 'not-run': return '未执行检索'
+    default: return '等待提问'
+  }
+})
+const corpusLede = computed(() => stats.value
+  ? `${stats.value.documents} 篇文档、${stats.value.chunks} 个片段。全库采用向量与关键词混合检索，北京专题优先匹配本地口径。可打开原文核对。`
+  : '可检索历史成交、估值区间与挂牌租金的适用范围。')
 
 const suggestions = [
   'DSCR 低于 1.25 意味着什么？',
@@ -56,7 +67,7 @@ const docs = computed(() => {
 const maxScore = computed(() => Math.max(0.001, ...results.value.map((item) => item.score)))
 const remoteAnswer = computed(() => answer.value?.mode === 'deepseek-verified' || answer.value?.mode === 'deepseek')
 const modeLabel = computed(() => {
-  if (mode.value === 'search') return '仅检索模式'
+  if (!answer.value) return '仅检索模式'
   if (answer.value?.mode === 'deepseek-insufficient') return 'DeepSeek · 依据不足'
   if (answer.value?.mode === 'deepseek-verified') return 'DeepSeek · 引文已核对'
   if (remoteAnswer.value) return 'DeepSeek 生成'
@@ -78,6 +89,7 @@ async function loadStats() {
 }
 
 async function run(custom?: string) {
+  if (loading.value) return
   const text = (custom ?? question.value).trim()
   if (text.length < 2) {
     toast.push('请输入至少 2 个字符的问题', 'error')
@@ -89,12 +101,16 @@ async function run(custom?: string) {
   error.value = ''
   answer.value = null
   results.value = []
+  backend.value = scope.value = ''
   try {
     if (mode.value === 'answer') {
       answer.value = await api.knowledgeQuery({ question: text, top_k: 6, category: category.value || null })
+      backend.value = answer.value.retrieval.backend
       results.value = answer.value.results
     } else {
       const data = await api.knowledgeSearch({ question: text, top_k: 8, category: category.value || null })
+      backend.value = data.retrieval.backend
+      scope.value = data.scope_gate || ''
       results.value = data.results
     }
   } catch (err) {
@@ -106,7 +122,6 @@ async function run(custom?: string) {
 }
 
 function chooseSuggestion(text: string) {
-  mode.value = 'answer'
   run(text)
 }
 
@@ -133,13 +148,7 @@ function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Enter' && !event.isComposing) run()
 }
 
-onMounted(async () => {
-  await loadStats()
-  if (!hasAutoQueried.value) {
-    hasAutoQueried.value = true
-    await run()
-  }
-})
+onMounted(loadStats)
 </script>
 
 <template>
@@ -162,7 +171,7 @@ onMounted(async () => {
           <h2>问一个具体的问题，<br /><em>而不是“介绍一下”。</em></h2>
         </div>
         <div class="ask-meta">
-          <span><i />{{ stats?.backend ?? 'CHROMA' }} PERSISTENT</span>
+          <span><i />{{ stats?.backend === 'chromadb' ? 'Chroma 索引就绪' : stats ? '本地向量索引' : '正在读取索引' }}</span>
           <span>512D SIGNED HASHING + BM25</span>
         </div>
       </div>
@@ -201,7 +210,7 @@ onMounted(async () => {
         <ArrowRight :size="13" />
         <div class="pipeline-step">
           <span class="step-num">02</span>
-          <div><strong>Hybrid Recall</strong><small>向量 {{ stats?.chunks ?? 71 }} 片段 + BM25 字符 n-gram</small></div>
+          <div><strong>Hybrid Recall</strong><small>{{ pathLabel }}</small></div>
         </div>
         <ArrowRight :size="13" />
         <div class="pipeline-step">
@@ -211,7 +220,7 @@ onMounted(async () => {
         <ArrowRight :size="13" />
         <div class="pipeline-step">
           <span class="step-num">04</span>
-          <div><strong>Grounded Answer</strong><small>回答约束在 retrieved chunks 内</small></div>
+          <div><strong>Grounded Answer</strong><small>逐条回查引用原文</small></div>
         </div>
       </div>
     </section>
@@ -257,6 +266,7 @@ onMounted(async () => {
             <div>
               <div class="card-label">{{ answer ? 'RETRIEVED EVIDENCE' : 'SEARCH RESULTS' }}</div>
               <h3 class="section-title">{{ results.length }} 个相关片段</h3>
+              <small>{{ activeQuestion }} · {{ pathLabel }}</small>
             </div>
             <span class="badge badge-outline">{{ modeLabel }}</span>
           </div>
@@ -282,8 +292,11 @@ onMounted(async () => {
           </article>
         </template>
 
+        <div v-else-if="activeQuestion" class="card" role="status">
+          <EmptyState :title="pathLabel + ' · 暂无可用证据'" :description="answer?.answer || scope || '没有找到符合条件的段落。请尝试清除分类筛选，或说明要核对的历史月份。'" />
+        </div>
         <div v-else class="card">
-          <EmptyState title="输入一个具体问题" description="系统会先检索，再回答。不会脱离资料编造来源。" />
+          <EmptyState title="可以先试试上方示例" description="问答模式会在有依据且配置了模型时发起在线请求。选择仅检索可在本地查看原文。" />
         </div>
       </section>
 

@@ -13,7 +13,17 @@ const label = (id: string) => id === 'deepseek-flash' ? 'DeepSeek Flash' : 'Deep
 <template>
   <details class="card review">
     <summary>AI 实测记录 · 对照 12 道题的三轮引文</summary>
-    <p>2026 年 12 月 26 日保存的联测结果。查看记录不会调用模型。</p>
+    <p>2026 年 12 月 26–27 日保存的在线记录和本地复测。查看记录不会调用模型。</p>
+    <h3>把试稿改错，复核能发现吗？</h3>
+    <p>以望京报告为对照，每份试稿只改一处。V4 Pro 独立复核 4 次。随后新增的服务端检查，用相同试稿对照工具字段回放。</p>
+    <div class="pair">
+      <section v-for="row in review.audit" :key="row.original">
+        <strong>{{ row.original ? row.original + ' → ' + row.replacement : '对照组 · 原始报告' }}</strong>
+        <div>Pro · {{ row.located ? '指出改动' : row.replacement ? '漏检' : '未标记问题' }}</div>
+        <div>服务端 · {{ row.issues.length ? '拦截，核对' + row.issues.join('、') : '关键字段一致' }}</div>
+      </section>
+    </div>
+    <p>模型漏掉了租金口径变化，也曾把正确的中位数标为可疑。现版本先检查模板中的金额、月份和样本口径。模型意见仅供复查。这组开发用例不能推算实际检出率。</p>
     <h3>同一套房，何时需要追问？</h3>
     <p>询问「这套房该先核对哪一项？」时，顾问先检索资料，再决定是否查成交。两次都使用朝阳区 90 ㎡ 两居室。</p>
     <div class="pair">
@@ -23,13 +33,13 @@ const label = (id: string) => id === 'deepseek-flash' ? 'DeepSeek Flash' : 'Deep
       </section>
     </div>
     <h3>搜到相似段落，足够回答吗？</h3>
-    <p>全库检索的 {{ r.n }} 道事实题中，{{ r.top1 }} 道首条命中指定原文，{{ r.top4 }} 道在前四条内命中。安全检查拦下的 {{ review.blocked.length }} 道计作未命中。另有 {{ review.negative }} 道缺少依据的问题，仍有 {{ review.negative - review.empty }} 道搜到了相似片段。</p>
-    <p>联测预选 8 道事实题和 4 道主题相近但无依据的问题。下方分别统计引文是否包含指定原文短语、模型是否拒答，以及三轮引文列表是否完全相同。</p>
+    <p>本地复测通过 Chroma 执行了 {{ review.queries }} 次向量查询。{{ r.n }} 道事实题中，{{ r.top1 }} 道首条命中指定原文，{{ r.top4 }} 道在前四条内命中。另有 {{ review.negative }} 道缺少依据的问题，全部由范围检查拦下。</p>
+    <p>联测预选 8 道事实题和 4 道主题相近但无依据的问题。每个模型只收到 8 道事实题，各答三次。其余四题在检索前停止。下方可对照三轮实际引文。</p>
     <div class="pair">
       <section v-for="m in review.models" :key="m.name">
         <strong>{{ label(m.name) }}</strong>
-        <div>引文命中 {{ m.linked }}/{{ m.supported }} · 拒答 {{ m.abstained }}/{{ m.unsupported }}</div>
-        <div>三轮完全相同 {{ m.stable }}/{{ review.questions.length }} 题</div>
+        <div>引文命中 {{ m.linked }}/{{ m.requests }} 次请求</div>
+        <div>三轮引文完全相同 {{ m.stable }}/{{ m.supported / 3 }} 题</div>
         <div>请求耗时中位数 {{ m.ms }} ms</div>
       </section>
     </div>
@@ -50,7 +60,8 @@ const label = (id: string) => id === 'deepseek-flash' ? 'DeepSeek Flash' : 'Deep
       <div class="pair">
         <section v-for="t in trials" :key="t.name">
           <strong>{{ label(t.name) }}</strong>
-          <p v-if="t.status === 'abstained'">未选取引文，依据不足。</p>
+          <p v-if="t.status === 'empty_retrieval'">范围检查已拦截，未调用模型。</p>
+          <p v-else-if="t.status === 'abstained'">未选取引文，依据不足。</p>
           <p v-for="q in t.quotes" :key="q.source + q.quote">{{ q.quote }} <small>〔{{ q.source }}〕</small></p>
         </section>
       </div>

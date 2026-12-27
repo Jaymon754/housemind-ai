@@ -1,5 +1,6 @@
 """Build the review archive with the same layout as the local workspace."""
 from pathlib import Path
+import sys
 import os
 
 from dotenv import dotenv_values
@@ -10,7 +11,9 @@ ROOT = Path(__file__).resolve().parents[2]
 SUBMISSION = ROOT / "01_国赛提交"
 SOURCE = ROOT / "02_项目源码"
 DOCS = ROOT / "03_文档与答辩"
-ARCHIVE = SUBMISSION / "HouseMind_AI_国赛项目_1.7_2026-12-26.zip"
+sys.path.insert(0, str(SOURCE))
+from scripts.frontend_bundle import STAMP, fingerprint, ready  # noqa: E402
+ARCHIVE = SUBMISSION / "HouseMind_AI_国赛项目_1.8_2026-12-27.zip"
 
 
 def collect():
@@ -41,6 +44,9 @@ def collect():
 
 
 def main():
+    front = SOURCE / "frontend"
+    if not ready(front):
+        raise SystemExit("前端产物缺失或已过期，请先执行 make build。")
     skip_dirs = {"__pycache__", ".idea", ".pytest_cache", ".git", "node_modules", ".venv", "uploads"}
     skip_types = {".sqlite", ".sqlite3", ".db", ".ses", ".log", ".zip", ".pyc", ".tsbuildinfo", ".key", ".pem"}
     local = dotenv_values(ROOT / ".env")
@@ -51,7 +57,7 @@ def main():
         with ZipFile(target, "w", ZIP_DEFLATED) as archive:
             for file in collect():
                 rel = file.relative_to(ROOT)
-                if file.is_dir() or skip_dirs.intersection(rel.parts) or file.suffix in skip_types:
+                if file.name == STAMP or file.is_dir() or skip_dirs.intersection(rel.parts) or file.suffix in skip_types:
                     continue
                 if any(part.startswith(".") and part != ".github" for part in rel.parts[:-1]):
                     continue
@@ -62,6 +68,7 @@ def main():
                 if file.resolve() != file:
                     raise ValueError(f"请核对符号链接 {rel}")
                 archive.write(file, "HouseMind_AI/" + rel.as_posix())
+            archive.writestr("HouseMind_AI/02_项目源码/frontend/dist/" + STAMP, fingerprint(front))
         with ZipFile(target) as archive:
             if bad := archive.testzip():
                 raise ValueError(f"压缩包校验失败 {bad}")

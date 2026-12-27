@@ -11,6 +11,18 @@ from scripts.verify_deepseek import agent
 from scripts.check_review_release import CASE
 
 
+def check_decisions(log, text, results, meta):
+    """Count post-tool decisions separately from the optional final report audit."""
+    decisions = [c for c in log["calls"] if c["stage"] == "review"]
+    audits = [c for c in log["calls"] if c["stage"] == "audit"]
+    reviews = meta.get("reviews", [])
+    log.update(reviews=reviews, checks=meta.get("checks", []), audit_requests=len(audits),
+               audit_verdict=(meta.get("audit") or {}).get("verdict"))
+    return (log["mode"] == "beijing-deepseek" and 1 <= len(results) <= 3
+            and 1 <= len(reviews) <= 2 and all(r in text and "→" in r for r in reviews)
+            and len(reviews) == len(decisions) and all(c["result"] == "received" for c in decisions))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--online", action="store_true", required=True)
@@ -34,10 +46,7 @@ def main():
                 for scope, case in [("district", {k:v for k,v in CASE.items() if k != "business"}), ("business", CASE)]:
                     conv, text, results, log = agent(client, report, scope, prompt, beijing=case)
                     meta = client.get("/api/agent/conversations/" + conv).json()["messages"][-1]["meta"]
-                    log.update(reviews=meta.get("reviews", []), checks=meta.get("checks", []))
-                    log["passed"] = (log["mode"] == "beijing-deepseek" and 1 <= len(results) <= 3
-                        and 1 <= len(log["reviews"]) <= 2 and all(r in text and "→" in r for r in log["reviews"])
-                        and len(log["reviews"]) == sum(c["stage"] == "review" and c["result"] == "received" for c in log["calls"]))
+                    log["passed"] = check_decisions(log, text, results, meta)
             report["passed"] = all(s["passed"] for s in report["steps"].values())
         finally:
             with args.out.open("x", encoding="utf8") as f:

@@ -60,7 +60,7 @@ def next_step(message, context, records, options):
     available = {r["name"]: r for r in options if r["name"] not in used}
     actions = {"finish": "证据已足够，结束核验"}
     if not context.get("business") and not context.get("community"):
-        actions["ask"] = "暂停核验，请补充商圈或小区后再比较"
+        actions["ask"] = "暂停核验，请单独回复“商圈改为”加所在区的商圈名称，或在北京估值页选好小区后重新带入"
     actions.update({key: label for key, (name, label, _) in _ACTIONS.items() if name in available})
     observations = facts(records)
     action = choose({"问题": message, "已有证据": observations, "候选": actions})

@@ -12,14 +12,10 @@ FRONTEND = ROOT / "frontend"
 
 
 def prepare_frontend() -> None:
-    index = FRONTEND / "dist/index.html"
-    sources = [FRONTEND / name for name in ("package.json", "pnpm-lock.yaml", "vite.config.ts", "index.html")]
-    for directory in ("src", "public"):
-        sources.extend((FRONTEND / directory).rglob("*"))
-    if index.is_file() and (index.parent / "assets").is_dir():
-        built = index.stat().st_mtime_ns
-        if not any(path.is_file() and path.stat().st_mtime_ns > built for path in sources):
-            return
+    from scripts.frontend_bundle import ready
+
+    if ready(FRONTEND):
+        return
 
     node = shutil.which("node")
     if not node:

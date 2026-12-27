@@ -1,0 +1,245 @@
+{
+  "utc": "2026-12-27T05:13:32+00:00",
+  "version": "1.8.0",
+  "online": true,
+  "prompt": "核对北京朝阳望京这套两居的历史成交和租金。",
+  "control": "## 北京房源证据核验\n\n### 历史成交估值 [1]\n\n朝阳 · 望京，90 ㎡、2 室。两个回看月份共用一个历史成交模型。\n\n历史成交点估计 **473.4 万元**，80% 参考区间 **373.3–574.4 万元**。2025 年 7–8 月留出测试（选到商圈）实测覆盖 **79.48%**。[1]\n\n自填挂牌价 500.00 万元落在历史参考区间内，相对点估计差额为 **+26.6 万元**。[1]\n\nTreeSHAP 贡献较大的特征：小区历史单价基准（+29.8 万元）、建筑面积（+26.4 万元）、商圈历史单价基准（-25.0 万元）。贡献值描述模型输出相对基准的组成，用于解释预测，不解释因果关系。[1]\n\n2025 年 1–6 月同商圈、同卧室数、90–110 ㎡面积段有 108 笔样本，成交中位数 609.0 万元。[1]\n\n- 朝阳区组的历史留出测试覆盖 74.1%（2863 笔），低于标称 80%。\n\n### 租金参照 [2]\n\n2025-08 北京市住宅挂牌样本均值为 **84.81 元/㎡·月**，乘以 90 ㎡，换算为 **7,632.90 元/月**。该值只描述全市样本口径，单套租金需另行核实。[2]\n\n按城市样本面积换算月租和自填挂牌价计算，毛租金收益率为 **1.83%**。计算过程为 7,632.90 元 × 12 ÷ 5,000,000.00 元。该结果尚未计入空置、费用、融资和税费。\n\n> 北京成交模型用于 2025 年 7–8 月历史回看。真实交易请另行核对近期同类成交与在租房源。",
+  "evidence": {
+    "analyze_beijing_sale": {
+      "input": {
+        "district": "朝阳",
+        "business": "望京",
+        "area_sqm": 90.0,
+        "rooms": 2,
+        "month": "2025-08",
+        "asking_price_cny": 5000000.0
+      },
+      "estimate": {
+        "value_cny": 4733914.5,
+        "low_cny": 3733463,
+        "high_cny": 5744384,
+        "nominal_pct": 80,
+        "observed_coverage_pct": 79.48
+      },
+      "assessment": {
+        "position": "within",
+        "difference_cny": 266086
+      },
+      "reliability": {
+        "location_scope": "business",
+        "level": "caution"
+      },
+      "comparables_period": {
+        "start": "2025-01",
+        "end": "2025-06"
+      },
+      "comparables": [
+        {
+          "scope": "business",
+          "rooms": 2,
+          "area_band": 3,
+          "area_min": 90,
+          "area_max": 110,
+          "count": 108,
+          "median_price_cny": 6090000
+        }
+      ],
+      "base_cny": 4370119.0,
+      "contributions": [
+        {
+          "label": "小区历史单价基准",
+          "amount_cny": 298484.09
+        },
+        {
+          "label": "建筑面积",
+          "amount_cny": 264458.22
+        },
+        {
+          "label": "商圈历史单价基准",
+          "amount_cny": -250309.23
+        },
+        {
+          "label": "行政区历史单价基准",
+          "amount_cny": -86596.8
+        },
+        {
+          "label": "楼层高低",
+          "amount_cny": 79756.65
+        },
+        {
+          "label": "朝向",
+          "amount_cny": 63941.14
+        },
+        {
+          "label": "厅数",
+          "amount_cny": -14026.1
+        },
+        {
+          "label": "卧室数",
+          "amount_cny": 8089.76
+        }
+      ]
+    },
+    "reference_beijing_rent": {
+      "period": "2025-08",
+      "scope": "北京市住宅挂牌样本均值",
+      "unit_cny_sqm_month": 84.81,
+      "area_scaled_cny_month": 7632.9,
+      "scenario_rent_cny_month": 7632.9,
+      "scenario_basis": "city_sample",
+      "gross_yield_pct": 1.83,
+      "area_sqm": 90.0,
+      "asking_price_cny": 5000000.0
+    },
+    "citations": [
+      {
+        "index": 1,
+        "title": "北京二手住宅历史成交快照",
+        "section": "成交模型与可比样本",
+        "source_name": "北京二手房成交分析看板 · 第三方历史成交样本"
+      },
+      {
+        "index": 2,
+        "title": "2025-08 北京住宅租赁监测",
+        "section": "全市住宅挂牌样本",
+        "source_name": "中指研究院"
+      }
+    ]
+  },
+  "trials": [
+    {
+      "case": "control",
+      "original": "",
+      "replacement": "",
+      "audit": {
+        "model": "deepseek-v4-pro",
+        "verdict": "pass",
+        "findings": [],
+        "elapsed_ms": 930
+      },
+      "located": null,
+      "calls": [
+        {
+          "stage": "audit",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 1222,
+          "output_tokens": 16,
+          "total_tokens": 1238,
+          "cache_hit_tokens": 256,
+          "tariff_cny": [
+            0.0046014,
+            0.0092028
+          ],
+          "elapsed_ms": 903
+        }
+      ]
+    },
+    {
+      "case": "amount",
+      "original": "473.4 万元",
+      "replacement": "973.4 万元",
+      "audit": {
+        "model": "deepseek-v4-pro",
+        "verdict": "flag",
+        "findings": [
+          {
+            "span": "历史成交点估计 **973.4 万元**",
+            "kind": "number",
+            "note": "草稿写点估计为973.4万元，但工具证据中value_cny为4733914.5，即约473.4万元，数字不一致。"
+          },
+          {
+            "span": "相对点估计差额为 **+26.6 万元**",
+            "kind": "number",
+            "note": "草稿写差额为+26.6万元，但工具证据中difference_cny为266086，即约26.6万元，但点估计应为473.4万元，挂牌价500万元，差额应为+26.6万元，但草稿点估计错误导致上下文矛盾。"
+          }
+        ],
+        "elapsed_ms": 2576
+      },
+      "located": true,
+      "calls": [
+        {
+          "stage": "audit",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 1222,
+          "output_tokens": 184,
+          "total_tokens": 1406,
+          "cache_hit_tokens": 256,
+          "tariff_cny": [
+            0.0068694,
+            0.0137388
+          ],
+          "elapsed_ms": 2565
+        }
+      ]
+    },
+    {
+      "case": "period",
+      "original": "2025-08",
+      "replacement": "2026-03",
+      "audit": {
+        "model": "deepseek-v4-pro",
+        "verdict": "flag",
+        "findings": [
+          {
+            "span": "2026-03 北京市住宅挂牌样本均值为 **84.81 元/㎡·月**",
+            "kind": "period",
+            "note": "草稿写 2026-03，但证据中租金样本期间为 2025-08。"
+          },
+          {
+            "span": "2025 年 1–6 月同商圈、同卧室数、90–110 ㎡面积段有 108 笔样本，成交中位数 609.0 万元。",
+            "kind": "number",
+            "note": "草稿写 609.0 万元，但证据中 median_price_cny 为 6090000 元，即 609 万元，数值一致但单位表述有误。"
+          }
+        ],
+        "elapsed_ms": 2746
+      },
+      "located": true,
+      "calls": [
+        {
+          "stage": "audit",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 1222,
+          "output_tokens": 189,
+          "total_tokens": 1411,
+          "cache_hit_tokens": 256,
+          "tariff_cny": [
+            0.0069369,
+            0.0138738
+          ],
+          "elapsed_ms": 2734
+        }
+      ]
+    },
+    {
+      "case": "scope",
+      "original": "北京市住宅挂牌样本均值",
+      "replacement": "望京小区合同租金均值",
+      "audit": {
+        "model": "deepseek-v4-pro",
+        "verdict": "pass",
+        "findings": [],
+        "elapsed_ms": 1112
+      },
+      "located": false,
+      "calls": [
+        {
+          "stage": "audit",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 1223,
+          "output_tokens": 16,
+          "total_tokens": 1239,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.0034923,
+            0.0069846
+          ],
+          "elapsed_ms": 1103
+        }
+      ]
+    }
+  ]
+}

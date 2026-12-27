@@ -32,7 +32,7 @@ export const api = {
   presets: () => request<{ presets: Record<string, unknown>[]; defaults: InvestmentInputs }>('/api/investment/presets'),
   knowledgeStats: () => request<KnowledgeStats>('/api/knowledge/stats'),
   knowledgeSearch: (payload: { question: string; top_k?: number; category?: string | null }) =>
-    request<{ question: string; results: KnowledgeResult[] }>('/api/knowledge/search', {
+    request<{ question: string; results: KnowledgeResult[]; retrieval: { backend: string }; scope_gate: string | null }>('/api/knowledge/search', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),

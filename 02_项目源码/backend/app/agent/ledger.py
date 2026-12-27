@@ -6,6 +6,7 @@ second opinion model and never changes the tools, numbers or citations.
 """
 from __future__ import annotations
 
+from math import isfinite
 import re
 from typing import Any
 
@@ -27,8 +28,22 @@ def _item(key: str, label: str, status: str, detail: str, evidence: list[str] | 
     }
 
 
-def _presence(records: list[dict[str, Any]], names: set[str]) -> list[str]:
-    return [record["label"] for record in records if record["name"] in names]
+def _number(value: Any) -> bool:
+    return type(value) in (int, float) and isfinite(value)
+
+
+def _has_estimate(data: dict) -> bool:
+    estimate = data.get("estimate") or {}
+    low, price, high = (estimate.get(k) for k in ("low_cny", "value_cny", "high_cny"))
+    return all(_number(v) for v in (low, price, high)) and low <= price <= high and price > 0
+
+
+def _first_group(data: dict) -> dict | None:
+    # Match the first group actually shown by report_for, not another geographic level.
+    rows = data.get("comparables") or []
+    if rows and type(rows[0].get("count")) is int and rows[0]["count"] >= 5:
+        return rows[0]
+    return None
 
 
 def build_ledger(
@@ -44,63 +59,80 @@ def build_ledger(
     """
     if turn is None:
         return None
-    names = {record["name"] for record in records}
+    data = {r["name"]: r.get("data") or {} for r in records}
+    labels = {r["name"]: r.get("label", r["name"]) for r in records}
     items: list[dict[str, Any]] = []
 
-    def covered(key: str, label: str, ok: bool, detail: str, evidence: list[str] | None = None) -> None:
-        items.append(_item(key, label, "covered" if ok else "missing", detail, evidence))
+    def check(key: str, label: str, tool: str, ok: bool, success: str, missing: str) -> None:
+        items.append(_item(key, label, "covered" if ok else "missing", success if ok else missing,
+                           [labels[tool]] if ok and tool in labels else []))
 
     if turn.intent == "blocked":
         items.append(_item("scope", "时间与市场范围", "blocked", turn.notice or "当前问题超出现有数据范围。"))
     elif turn.intent == "clarify":
         items.append(_item("input", "继续核验所需信息", "needs_input", turn.notice or "需要补充房源参数或照片。"))
-    elif turn.intent in {"sale", "overview"}:
-        covered("valuation", "历史估值、区间与可比样本", SALE in names or COMPARE in names,
-                "成交工具返回点估计、80% 区间和分组可比。" if SALE in names else "尚缺估值工具结果。",
-                _presence(records, {SALE, COMPARE}))
-        if turn.intent == "overview":
-            covered("rent", "同期租金参照与收益率口径", RENT in names,
-                    "租赁工具按选定月份返回全市挂牌样本口径。" if RENT in names else "尚缺租赁工具结果。",
-                    _presence(records, {RENT}))
+
+    if turn.intent in {"sale", "overview"}:
+        sale = data.get(SALE, {})
+        check("valuation", "历史估值与参考区间", SALE, _has_estimate(sale),
+              "成交工具返回历史点估计和区间。", "尚缺完整的点估计与区间。")
+        group = _first_group(sale)
+        if _COMPARABLE_ASK.search(message) or (sale and not group):
+            check("comparables", "可比成交组与最低样本量", SALE, bool(group),
+                  f"首组有 {group['count']} 笔可比成交。" if group else "",
+                  "未取得达到 5 笔门槛的可比组，无法核对分组中位数。")
         if _WHY_ASK.search(message):
-            covered("attribution", "特征贡献与模型解释", bool(names & {SALE, COMPARE}),
-                    "TreeSHAP 贡献已随成交工具返回，可逐项加总核对。" if names & {SALE, COMPARE} else "尚缺归因结果。",
-                    _presence(records, {SALE, COMPARE}))
-        if _COMPARABLE_ASK.search(message):
-            covered("comparables", "可比成交组与最低样本量", SALE in names or COMPARE in names,
-                    "可比组按位置、户型和面积段给出，并显示成交笔数。" if names & {SALE, COMPARE} else "尚缺可比组结果。",
-                    _presence(records, {SALE, COMPARE}))
-        if _SOURCE_ASK.search(message):
-            covered("source", "可回到原文的引用", bool(citations),
-                    f"报告含 {len(citations)} 条可定位引用。" if citations else "尚未取得引用。",
-                    [citation["title"] for citation in citations[:3]])
-    elif turn.intent == "rent":
-        covered("rent", "同期租金参照", RENT in names,
-                "租赁工具按选定月份返回全市挂牌样本口径。" if RENT in names else "尚缺租赁工具结果。",
-                _presence(records, {RENT}))
-        if _RETURN_ASK.search(message) or turn.context.get("asking_price_cny"):
-            covered("yield", "收益率计算与用户假设", RENT in names,
-                    "收益率以用户输入的挂牌价为分母，并列出未扣除项。" if RENT in names else "尚缺收益率计算。",
-                    _presence(records, {RENT}))
-        if _SOURCE_ASK.search(message):
-            covered("source", "租金口径的原文依据", bool(citations),
-                    f"报告含 {len(citations)} 条可定位引用。" if citations else "尚未取得引用。",
-                    [citation["title"] for citation in citations[:3]])
-    elif turn.intent == "compare":
-        covered("compare", "两档面积、差额与参考区间", COMPARE in names,
-                "对照工具保留原房源并返回两档结果。" if COMPARE in names else "尚缺双面积工具结果。",
-                _presence(records, {COMPARE}))
-        covered("shared-sample", "共用成交组只计一次", COMPARE in names,
-                "报告标明两档共用的可比组成交笔数。" if COMPARE in names else "尚缺共用样本核查。",
-                _presence(records, {COMPARE}))
-    elif turn.intent == "knowledge":
-        covered("source", "知识库原文与引用", KNOWLEDGE in names and bool(citations),
-                f"知识工具返回 {len(citations)} 条可定位引用。" if citations else "尚未取得可定位引用。",
-                [citation["title"] for citation in citations[:3]])
-    elif turn.intent == "photo":
-        covered("photo", "照片可见线索与现场问题", PHOTO in names,
-                "照片工具只输出可见线索与现场核验清单，不改估值。" if PHOTO in names else "尚缺照片分析结果。",
-                _presence(records, {PHOTO}))
+            explanation = sale.get("explanation") or {}
+            parts = explanation.get("contributions") or []
+            complete = (_number(explanation.get("base_cny")) and bool(parts)
+                        and all(_number(c.get("amount_cny")) for c in parts))
+            check("attribution", "特征贡献与模型解释", SALE, complete,
+                  "已取得 TreeSHAP 基准和特征贡献，可逐项核对。", "尚缺基准或归因结果。")
+
+    if turn.intent in {"rent", "overview"}:
+        rent = data.get(RENT, {})
+        same_period = rent.get("period") == turn.context.get("month") and bool(rent.get("period"))
+        check("rent", "同期租金参照", RENT, same_period and _number(rent.get("area_scaled_cny_month")),
+              "已取得选定月份全市挂牌样本换算的月租。", "尚缺同月挂牌样本换算结果。")
+        asking = turn.context.get("asking_price_cny")
+        if _RETURN_ASK.search(message) or (turn.intent == "rent" and asking):
+            if not asking:
+                items.append(_item("yield", "毛租金收益率", "needs_input", "请先补充挂牌总价，才能计算毛收益率。"))
+            else:
+                monthly, gross = rent.get("scenario_rent_cny_month"), rent.get("gross_yield_pct")
+                verified = (same_period and _number(monthly) and _number(gross)
+                            and gross == round(monthly * 1200 / asking, 2))
+                check("yield", "收益率计算与用户假设", RENT, verified,
+                      "已按月租和挂牌价核对毛收益率，尚未扣除费用。", "缺少可核对的同月收益率计算。")
+
+    if turn.intent == "compare":
+        pair = data.get(COMPARE, {})
+        first, second = pair.get("first") or {}, pair.get("second") or {}
+        valid = (_has_estimate(first) and _has_estimate(second)
+                 and first.get("input", {}).get("area_sqm") == turn.context["area_sqm"]
+                 and second.get("input", {}).get("area_sqm") == turn.context["other_area_sqm"]
+                 and pair.get("delta_cny") == round(second["estimate"]["value_cny"] - first["estimate"]["value_cny"], 2))
+        check("compare", "两档面积、差额与参考区间", COMPARE, valid,
+              "已核对两档面积、历史估计差额和区间。", "尚缺完整、可互相核对的双面积结果。")
+        a, b = _first_group(first), _first_group(second)
+        detail = (f"两档共用同一组 {a['count']} 笔成交，只计一次。" if a and a == b
+                  else "两档展示的首组不同，不能据此推断样本完全独立。")
+        check("shared-sample", "两档成交样本查重", COMPARE, bool(a and b),
+              detail, "至少一档缺少达到门槛的可比组，无法判断是否共用样本。")
+
+    if turn.intent == "knowledge" or (turn.intent in {"sale", "overview", "rent"} and _SOURCE_ASK.search(message)):
+        sources = [c["title"] for c in citations if c.get("title") and c.get("section") and c.get("index")]
+        if turn.intent == "knowledge" and not data.get(KNOWLEDGE, {}).get("results"):
+            sources = []
+        items.append(_item("source", "可定位引用", "covered" if sources else "missing",
+                           f"报告含 {len(sources)} 条可定位引用。" if sources else "尚未取得可定位引用。",
+                           sources[:3]))
+
+    if turn.intent == "photo" or PHOTO in data:
+        photo = data.get(PHOTO, {})
+        observed = any((photo.get(key) or {}).get("observations") for key in ("semantic", "features"))
+        check("photo", "照片可见线索与现场问题", PHOTO, observed,
+              "照片只提供可见线索和核验清单，不改估值。", "尚缺照片观察结果。")
 
     if not items:
         return None

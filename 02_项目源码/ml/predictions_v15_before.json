@@ -1,0 +1,2495 @@
+{
+  "utc": "2026-12-26T13:14:30+00:00",
+  "questions_sha256": "e20df882c1b7f15e9d7d8bdd7fd52484f3ffc68ee40f7cf82fd126966baf50a0",
+  "engine_sha256": "cc467cd22d41ed2d4d7bedc1f4c86b1b93347a5293a3c3cf86760e3c7c5c7f65",
+  "corpus": "174ece685154f3450a20ee2030c4fcc70b762c44",
+  "retrieval": "chromadb",
+  "top_k": 4,
+  "models": [
+    "deepseek-flash",
+    "deepseek-v4-pro"
+  ],
+  "rounds": 3,
+  "blocked": [
+    "Q033",
+    "Q074"
+  ],
+  "retrieved": {
+    "Q001": [
+      "0306f8af8bc757f1",
+      "11931daeb888ba8b",
+      "26fd601b329f022d",
+      "c9a844111181d082"
+    ],
+    "Q002": [
+      "e3d4c4d99860b745",
+      "11931daeb888ba8b",
+      "321b0f0b8c0f605d",
+      "1fb5b7562bb31bde"
+    ],
+    "Q003": [
+      "11931daeb888ba8b",
+      "0306f8af8bc757f1",
+      "4d21237280e0629a",
+      "f2bbcc0abb9f1d06"
+    ],
+    "Q004": [
+      "bee6bd9df484e5dc",
+      "a25bccbc95d308ce",
+      "78df8e535eb6379f",
+      "86df0e8e03e4a47e"
+    ],
+    "Q005": [
+      "fae8a33a0a186088",
+      "b2dbabb132eea929",
+      "12bcafb95ccd752d",
+      "165be473aeb5ed1e"
+    ],
+    "Q006": [
+      "a25bccbc95d308ce",
+      "fae8a33a0a186088",
+      "26fd601b329f022d",
+      "9bece020f67e6f6a"
+    ],
+    "Q007": [
+      "d4da005487a85e59",
+      "12bcafb95ccd752d",
+      "fae8a33a0a186088",
+      "78df8e535eb6379f"
+    ],
+    "Q008": [
+      "b2dbabb132eea929",
+      "78df8e535eb6379f",
+      "11931daeb888ba8b",
+      "36a7d1bb0d2d0178"
+    ],
+    "Q009": [
+      "b7ab3f48ed4c3976",
+      "c0a4ac1550b700b4",
+      "7bad3f5bfbd6d9d1",
+      "0306f8af8bc757f1"
+    ],
+    "Q010": [
+      "0aab37d870fb56a8",
+      "b7ab3f48ed4c3976",
+      "dd0c0a4fc9ceb97b",
+      "6741e97059c2503a"
+    ],
+    "Q011": [
+      "2b40e68ea3ae4aea",
+      "95741847fbc22dc4",
+      "85b3a62be0233bc2",
+      "a0357f5c711cc837"
+    ],
+    "Q012": [
+      "591ca22d47eec364",
+      "95741847fbc22dc4",
+      "90ab0f26b550d6e5",
+      "5a22fb4580aeb893"
+    ],
+    "Q013": [
+      "321b0f0b8c0f605d",
+      "a25bccbc95d308ce",
+      "603a824b856f28e8",
+      "6d4c0ee1498ff40d"
+    ],
+    "Q014": [
+      "2bb58216a7043cc2",
+      "95741847fbc22dc4",
+      "fae8a33a0a186088",
+      "5a22fb4580aeb893"
+    ],
+    "Q015": [
+      "95741847fbc22dc4",
+      "5a22fb4580aeb893",
+      "36a7d1bb0d2d0178",
+      "591ca22d47eec364"
+    ],
+    "Q016": [
+      "677132bfafdf6c79",
+      "6f616b509708f9aa",
+      "bad95dfe81cdb56d",
+      "591ca22d47eec364"
+    ],
+    "Q017": [
+      "982d40e7ca77b649",
+      "ccf00883e2e6c597",
+      "2bb58216a7043cc2",
+      "c5a5035ea4ba452c"
+    ],
+    "Q018": [
+      "a0357f5c711cc837",
+      "6f616b509708f9aa",
+      "bad95dfe81cdb56d",
+      "c347c343aa767dba"
+    ],
+    "Q019": [
+      "603a824b856f28e8",
+      "11931daeb888ba8b",
+      "0306f8af8bc757f1",
+      "c9a844111181d082"
+    ],
+    "Q020": [
+      "ab0099288f9a16c1",
+      "95741847fbc22dc4",
+      "603a824b856f28e8",
+      "b7ab3f48ed4c3976"
+    ],
+    "Q021": [
+      "165be473aeb5ed1e",
+      "dd0c0a4fc9ceb97b",
+      "ccf00883e2e6c597",
+      "ab0099288f9a16c1"
+    ],
+    "Q022": [
+      "8b465288cec21290",
+      "664b052e51898e40",
+      "e3d4c4d99860b745",
+      "2b40e68ea3ae4aea"
+    ],
+    "Q023": [
+      "9a60039a585ef22c",
+      "26fd601b329f022d",
+      "90ab0f26b550d6e5",
+      "1fb5b7562bb31bde"
+    ],
+    "Q024": [
+      "664b052e51898e40",
+      "90ab0f26b550d6e5",
+      "ccf00883e2e6c597",
+      "bad95dfe81cdb56d"
+    ],
+    "Q025": [
+      "af806f45474a37b5",
+      "cbfee1ea4077f0e7",
+      "e3d4c4d99860b745",
+      "7bad3f5bfbd6d9d1"
+    ],
+    "Q026": [
+      "9bece020f67e6f6a",
+      "d4da005487a85e59",
+      "a25bccbc95d308ce",
+      "e3d4c4d99860b745"
+    ],
+    "Q027": [
+      "cbfee1ea4077f0e7",
+      "a25bccbc95d308ce",
+      "bee6bd9df484e5dc",
+      "4db4ddf52a656fb3"
+    ],
+    "Q028": [
+      "f2bbcc0abb9f1d06",
+      "a25bccbc95d308ce",
+      "cbfee1ea4077f0e7",
+      "12bcafb95ccd752d"
+    ],
+    "Q029": [
+      "671e6ccb38649b39",
+      "d4da005487a85e59",
+      "3266bf70f9724d8b",
+      "dc65aaabec262a12"
+    ],
+    "Q030": [
+      "1a01b9fdb6f5360a",
+      "78df8e535eb6379f",
+      "11931daeb888ba8b",
+      "85b3a62be0233bc2"
+    ],
+    "Q031": [
+      "c9a844111181d082",
+      "e3d4c4d99860b745",
+      "78df8e535eb6379f",
+      "d7b95016a55b5c86"
+    ],
+    "Q032": [
+      "dc65aaabec262a12",
+      "671e6ccb38649b39",
+      "3266bf70f9724d8b",
+      "8b465288cec21290"
+    ],
+    "Q033": [],
+    "Q034": [
+      "c347c343aa767dba",
+      "6f616b509708f9aa",
+      "a0357f5c711cc837",
+      "ab36c36bf4932e34"
+    ],
+    "Q035": [
+      "d7b95016a55b5c86",
+      "e3d4c4d99860b745",
+      "210e6227138684ca",
+      "26fd601b329f022d"
+    ],
+    "Q036": [
+      "c347c343aa767dba",
+      "6f616b509708f9aa",
+      "a0357f5c711cc837",
+      "bad95dfe81cdb56d"
+    ],
+    "Q037": [
+      "bad95dfe81cdb56d",
+      "6f616b509708f9aa",
+      "86df0e8e03e4a47e",
+      "c347c343aa767dba"
+    ],
+    "Q038": [
+      "bee6bd9df484e5dc",
+      "c347c343aa767dba",
+      "6f616b509708f9aa",
+      "bad95dfe81cdb56d"
+    ],
+    "Q039": [
+      "83fff178c5b124e2",
+      "4db4ddf52a656fb3",
+      "671e6ccb38649b39",
+      "591ca22d47eec364"
+    ],
+    "Q040": [
+      "5a22fb4580aeb893",
+      "4d21237280e0629a",
+      "2bb58216a7043cc2",
+      "662e53d4507d7451"
+    ],
+    "Q041": [
+      "4db4ddf52a656fb3",
+      "5a22fb4580aeb893",
+      "2b40e68ea3ae4aea",
+      "7bad3f5bfbd6d9d1"
+    ],
+    "Q042": [
+      "662e53d4507d7451",
+      "b2dbabb132eea929",
+      "4db4ddf52a656fb3",
+      "6d4c0ee1498ff40d"
+    ],
+    "Q043": [
+      "10ae40fb7c0c85f3",
+      "40c572e80e6c592d",
+      "210e6227138684ca",
+      "4db4ddf52a656fb3"
+    ],
+    "Q044": [
+      "728547287a0f6a5a",
+      "40c572e80e6c592d",
+      "210e6227138684ca",
+      "dd0c0a4fc9ceb97b"
+    ],
+    "Q045": [
+      "40c572e80e6c592d",
+      "10ae40fb7c0c85f3",
+      "210e6227138684ca",
+      "0aab37d870fb56a8"
+    ],
+    "Q046": [
+      "90ab0f26b550d6e5",
+      "020135af343e20c8",
+      "603a824b856f28e8",
+      "677132bfafdf6c79"
+    ],
+    "Q047": [
+      "5c04fec20f21517f",
+      "bad95dfe81cdb56d",
+      "ccf00883e2e6c597",
+      "95741847fbc22dc4"
+    ],
+    "Q048": [
+      "bad95dfe81cdb56d",
+      "a0357f5c711cc837",
+      "6f616b509708f9aa",
+      "c347c343aa767dba"
+    ],
+    "Q049": [
+      "c97f20b20e1ced05",
+      "36a7d1bb0d2d0178",
+      "8b0028a777d85536",
+      "753fe142ec779a86"
+    ],
+    "Q050": [
+      "c97f20b20e1ced05",
+      "c0a4ac1550b700b4",
+      "1fb5b7562bb31bde",
+      "62205f2e3d49b97a"
+    ],
+    "Q051": [
+      "c3dd5ae7c87d21cd",
+      "36a7d1bb0d2d0178",
+      "f2bbcc0abb9f1d06",
+      "1fb5b7562bb31bde"
+    ],
+    "Q052": [
+      "fae8a33a0a186088",
+      "2b40e68ea3ae4aea",
+      "12bcafb95ccd752d",
+      "c0a4ac1550b700b4"
+    ],
+    "Q053": [
+      "7bad3f5bfbd6d9d1",
+      "2b40e68ea3ae4aea",
+      "b7ab3f48ed4c3976",
+      "32b8625a1d054ecd"
+    ],
+    "Q054": [
+      "4d21237280e0629a",
+      "9bece020f67e6f6a",
+      "cbfee1ea4077f0e7",
+      "e3d4c4d99860b745"
+    ],
+    "Q055": [
+      "32b8625a1d054ecd",
+      "6b561851bc2023da",
+      "b2dbabb132eea929",
+      "12bcafb95ccd752d"
+    ],
+    "Q056": [
+      "4d21237280e0629a",
+      "9bece020f67e6f6a",
+      "12bcafb95ccd752d",
+      "7bad3f5bfbd6d9d1"
+    ],
+    "Q057": [
+      "32b8625a1d054ecd",
+      "7bad3f5bfbd6d9d1",
+      "6741e97059c2503a",
+      "c0a4ac1550b700b4"
+    ],
+    "Q058": [
+      "6d4c0ee1498ff40d",
+      "11931daeb888ba8b",
+      "26fd601b329f022d",
+      "78df8e535eb6379f"
+    ],
+    "Q059": [
+      "6b561851bc2023da",
+      "26fd601b329f022d",
+      "11931daeb888ba8b",
+      "a25bccbc95d308ce"
+    ],
+    "Q060": [
+      "26fd601b329f022d",
+      "6d4c0ee1498ff40d",
+      "0306f8af8bc757f1",
+      "32b8625a1d054ecd"
+    ],
+    "Q061": [
+      "85b3a62be0233bc2",
+      "a25bccbc95d308ce",
+      "78df8e535eb6379f",
+      "6b561851bc2023da"
+    ],
+    "Q062": [
+      "dd0c0a4fc9ceb97b",
+      "b7ab3f48ed4c3976",
+      "6741e97059c2503a",
+      "0aab37d870fb56a8"
+    ],
+    "Q063": [
+      "f9c956011d96f254",
+      "8b0028a777d85536",
+      "26fd601b329f022d",
+      "c9a844111181d082"
+    ],
+    "Q064": [
+      "6741e97059c2503a",
+      "8b0028a777d85536",
+      "0aab37d870fb56a8",
+      "af806f45474a37b5"
+    ],
+    "Q065": [
+      "8b0028a777d85536",
+      "c97f20b20e1ced05",
+      "c0a4ac1550b700b4",
+      "c3dd5ae7c87d21cd"
+    ],
+    "Q066": [
+      "753fe142ec779a86",
+      "d83490b1a656adbc",
+      "95741847fbc22dc4",
+      "c3dd5ae7c87d21cd"
+    ],
+    "Q067": [
+      "1fb5b7562bb31bde",
+      "62205f2e3d49b97a",
+      "c0a4ac1550b700b4",
+      "c97f20b20e1ced05"
+    ],
+    "Q068": [
+      "d83490b1a656adbc",
+      "d7b95016a55b5c86",
+      "753fe142ec779a86",
+      "2bb58216a7043cc2"
+    ],
+    "Q069": [
+      "62205f2e3d49b97a",
+      "753fe142ec779a86",
+      "c9a844111181d082",
+      "210e6227138684ca"
+    ],
+    "Q070": [
+      "c5a5035ea4ba452c",
+      "321b0f0b8c0f605d",
+      "a25bccbc95d308ce",
+      "fae8a33a0a186088"
+    ],
+    "Q071": [
+      "ccf00883e2e6c597",
+      "982d40e7ca77b649",
+      "591ca22d47eec364",
+      "dd0c0a4fc9ceb97b"
+    ],
+    "Q072": [
+      "210e6227138684ca",
+      "10ae40fb7c0c85f3",
+      "62205f2e3d49b97a",
+      "40c572e80e6c592d"
+    ],
+    "Q073": [
+      "3266bf70f9724d8b",
+      "d7b95016a55b5c86",
+      "b7ab3f48ed4c3976",
+      "664b052e51898e40"
+    ],
+    "Q074": [],
+    "Q075": [
+      "a0357f5c711cc837",
+      "6f616b509708f9aa",
+      "bad95dfe81cdb56d",
+      "c347c343aa767dba"
+    ],
+    "Q076": [
+      "020135af343e20c8",
+      "603a824b856f28e8",
+      "90ab0f26b550d6e5",
+      "2bb58216a7043cc2"
+    ],
+    "Q077": [
+      "4d21237280e0629a",
+      "7bad3f5bfbd6d9d1",
+      "9bece020f67e6f6a",
+      "12bcafb95ccd752d"
+    ],
+    "Q078": [
+      "32b8625a1d054ecd",
+      "7bad3f5bfbd6d9d1",
+      "b7ab3f48ed4c3976",
+      "dd0c0a4fc9ceb97b"
+    ],
+    "Q079": [
+      "4d21237280e0629a",
+      "12bcafb95ccd752d",
+      "78df8e535eb6379f",
+      "1a01b9fdb6f5360a"
+    ],
+    "Q080": [
+      "12bcafb95ccd752d",
+      "fae8a33a0a186088",
+      "2b40e68ea3ae4aea",
+      "c0a4ac1550b700b4"
+    ],
+    "Q081": [
+      "7bad3f5bfbd6d9d1",
+      "32b8625a1d054ecd",
+      "b7ab3f48ed4c3976",
+      "dd0c0a4fc9ceb97b"
+    ],
+    "Q082": [
+      "4d21237280e0629a",
+      "12bcafb95ccd752d",
+      "5a22fb4580aeb893",
+      "f2bbcc0abb9f1d06"
+    ],
+    "Q083": [
+      "12bcafb95ccd752d",
+      "e3d4c4d99860b745",
+      "2b40e68ea3ae4aea",
+      "d4da005487a85e59"
+    ],
+    "Q084": [
+      "7bad3f5bfbd6d9d1",
+      "32b8625a1d054ecd",
+      "2b40e68ea3ae4aea",
+      "b7ab3f48ed4c3976"
+    ],
+    "Q085": [
+      "7bad3f5bfbd6d9d1",
+      "b7ab3f48ed4c3976",
+      "0aab37d870fb56a8",
+      "dd0c0a4fc9ceb97b"
+    ],
+    "Q086": [
+      "4d21237280e0629a",
+      "12bcafb95ccd752d",
+      "2bb58216a7043cc2",
+      "32b8625a1d054ecd"
+    ],
+    "Q087": [
+      "12bcafb95ccd752d",
+      "85b3a62be0233bc2",
+      "fae8a33a0a186088",
+      "2b40e68ea3ae4aea"
+    ],
+    "Q088": [
+      "32b8625a1d054ecd",
+      "7bad3f5bfbd6d9d1",
+      "b7ab3f48ed4c3976",
+      "dd0c0a4fc9ceb97b"
+    ],
+    "Q089": [
+      "4d21237280e0629a",
+      "9bece020f67e6f6a",
+      "af806f45474a37b5",
+      "11931daeb888ba8b"
+    ],
+    "Q090": [
+      "32b8625a1d054ecd",
+      "7bad3f5bfbd6d9d1",
+      "8b0028a777d85536",
+      "dd0c0a4fc9ceb97b"
+    ],
+    "Q091": [
+      "62205f2e3d49b97a",
+      "753fe142ec779a86",
+      "83fff178c5b124e2",
+      "36a7d1bb0d2d0178"
+    ],
+    "Q092": [
+      "4d21237280e0629a",
+      "32b8625a1d054ecd",
+      "c5a5035ea4ba452c",
+      "020135af343e20c8"
+    ],
+    "Q093": [
+      "753fe142ec779a86",
+      "83fff178c5b124e2",
+      "d83490b1a656adbc",
+      "c0a4ac1550b700b4"
+    ],
+    "Q094": [
+      "12bcafb95ccd752d",
+      "ccf00883e2e6c597",
+      "86df0e8e03e4a47e",
+      "90ab0f26b550d6e5"
+    ],
+    "Q095": [
+      "c0a4ac1550b700b4",
+      "32b8625a1d054ecd",
+      "6f616b509708f9aa",
+      "78df8e535eb6379f"
+    ],
+    "Q096": [
+      "4d21237280e0629a",
+      "32b8625a1d054ecd",
+      "020135af343e20c8",
+      "0306f8af8bc757f1"
+    ],
+    "Q097": [],
+    "Q098": [
+      "f9c956011d96f254"
+    ],
+    "Q099": [],
+    "Q100": [],
+    "Q101": [],
+    "Q102": [],
+    "Q103": [],
+    "Q104": [
+      "982d40e7ca77b649"
+    ]
+  },
+  "trials": [
+    {
+      "id": "Q008",
+      "model": "deepseek-flash",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "b2dbabb132eea929",
+          "quote": "房价残差通常不是对称的正态分布：高价房可能向上偏离很远，低价房的误差则受分母影响。若强行用“预测值 ± 固定比例”表示不确定性，会在长尾处过度自信。更稳妥的做法是用袋外残差的经验分位数，分别取 Q10 与 Q90，构造不对称区间。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 912,
+          "output_tokens": 84,
+          "total_tokens": 996,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.001248,
+            0.002496
+          ],
+          "elapsed_ms": 932
+        }
+      ]
+    },
+    {
+      "id": "Q008",
+      "model": "deepseek-v4-pro",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "b2dbabb132eea929",
+          "quote": "房价残差通常不是对称的正态分布：高价房可能向上偏离很远，低价房的误差则受分母影响。若强行用“预测值 ± 固定比例”表示不确定性，会在长尾处过度自信。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 909,
+          "output_tokens": 73,
+          "total_tokens": 982,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.005076,
+            0.010152
+          ],
+          "elapsed_ms": 1592
+        }
+      ]
+    },
+    {
+      "id": "Q015",
+      "model": "deepseek-v4-pro",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "95741847fbc22dc4",
+          "quote": "出售房屋的交易成本通常包括经纪佣金、产权与 escrow 费用、转让税、律师或公证费、必要的维修与腾退成本，以及为促成交易承担的买方 closing cost 补贴。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 641,
+          "output_tokens": 69,
+          "total_tokens": 710,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.003816,
+            0.007632
+          ],
+          "elapsed_ms": 2282
+        }
+      ]
+    },
+    {
+      "id": "Q015",
+      "model": "deepseek-flash",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "95741847fbc22dc4",
+          "quote": "出售房屋的交易成本通常包括经纪佣金、产权与 escrow 费用、转让税、律师或公证费、必要的维修与腾退成本，以及为促成交易承担的买方 closing cost 补贴。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 644,
+          "output_tokens": 55,
+          "total_tokens": 699,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000864,
+            0.001728
+          ],
+          "elapsed_ms": 490
+        }
+      ]
+    },
+    {
+      "id": "Q019",
+      "model": "deepseek-flash",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "603a824b856f28e8",
+          "quote": "房产税通常按评估值与当地税率计算，但评估值不等于成交价，且可能随年度调整。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 675,
+          "output_tokens": 36,
+          "total_tokens": 711,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000819,
+            0.001638
+          ],
+          "elapsed_ms": 412
+        }
+      ]
+    },
+    {
+      "id": "Q019",
+      "model": "deepseek-v4-pro",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "603a824b856f28e8",
+          "quote": "房产税通常按评估值与当地税率计算，但评估值不等于成交价，且可能随年度调整。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 672,
+          "output_tokens": 50,
+          "total_tokens": 722,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.003699,
+            0.007398
+          ],
+          "elapsed_ms": 1746
+        }
+      ]
+    },
+    {
+      "id": "Q053",
+      "model": "deepseek-v4-pro",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "32b8625a1d054ecd",
+          "quote": "项目的 2025 年 7–8 月租金卡使用中指研究院同期发布的全市住宅挂牌样本均值。单位面积挂牌租金乘以建筑面积得到全市口径的月租参考，单套房源的签约租金需核对实际合同。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 642,
+          "output_tokens": 76,
+          "total_tokens": 718,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.003915,
+            0.00783
+          ],
+          "elapsed_ms": 2110
+        }
+      ]
+    },
+    {
+      "id": "Q053",
+      "model": "deepseek-flash",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "32b8625a1d054ecd",
+          "quote": "项目的 2025 年 7–8 月租金卡使用中指研究院同期发布的全市住宅挂牌样本均值。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 645,
+          "output_tokens": 38,
+          "total_tokens": 683,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000797,
+            0.001594
+          ],
+          "elapsed_ms": 528
+        }
+      ]
+    },
+    {
+      "id": "Q064",
+      "model": "deepseek-flash",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "6741e97059c2503a",
+          "quote": "盈亏平衡入住率 =（运营费用 + 债务偿还）÷ 潜在租金总收入。若结果为 95%，意味着只要空置超过 5% 就会亏损。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 634,
+          "output_tokens": 49,
+          "total_tokens": 683,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.00083,
+            0.00166
+          ],
+          "elapsed_ms": 633
+        }
+      ]
+    },
+    {
+      "id": "Q064",
+      "model": "deepseek-v4-pro",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "6741e97059c2503a",
+          "quote": "盈亏平衡入住率 =（运营费用 + 债务偿还）÷ 潜在租金总收入。若结果为 95%，意味着只要空置超过 5% 就会亏损。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 631,
+          "output_tokens": 63,
+          "total_tokens": 694,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.00369,
+            0.00738
+          ],
+          "elapsed_ms": 2599
+        }
+      ]
+    },
+    {
+      "id": "Q077",
+      "model": "deepseek-v4-pro",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "4d21237280e0629a",
+          "quote": "页面将 2025 年 1–6 月的历史成交，按行政区、商圈或小区，再按卧室数与面积段汇总。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 709,
+          "output_tokens": 58,
+          "total_tokens": 767,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.0039735,
+            0.007947
+          ],
+          "elapsed_ms": 2507
+        }
+      ]
+    },
+    {
+      "id": "Q077",
+      "model": "deepseek-flash",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "4d21237280e0629a",
+          "quote": "页面将 2025 年 1–6 月的历史成交，按行政区、商圈或小区，再按卧室数与面积段汇总。至少五笔才显示该组的成交中位数。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 712,
+          "output_tokens": 55,
+          "total_tokens": 767,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000932,
+            0.001864
+          ],
+          "elapsed_ms": 692
+        }
+      ]
+    },
+    {
+      "id": "Q080",
+      "model": "deepseek-flash",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "12bcafb95ccd752d",
+          "quote": "模型显示的价格只适用 2025 年 7–8 月的历史回看，当前实际报价需另查。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 779,
+          "output_tokens": 40,
+          "total_tokens": 819,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000939,
+            0.001878
+          ],
+          "elapsed_ms": 533
+        }
+      ]
+    },
+    {
+      "id": "Q080",
+      "model": "deepseek-v4-pro",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "12bcafb95ccd752d",
+          "quote": "模型显示的价格只适用 2025 年 7–8 月的历史回看，当前实际报价需另查。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 776,
+          "output_tokens": 54,
+          "total_tokens": 830,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.004221,
+            0.008442
+          ],
+          "elapsed_ms": 1967
+        }
+      ]
+    },
+    {
+      "id": "Q085",
+      "model": "deepseek-v4-pro",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "7bad3f5bfbd6d9d1",
+          "quote": "这个比率不扣除空置、物业费、维修、税费、融资成本，也不会判断贷款资格。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 677,
+          "output_tokens": 49,
+          "total_tokens": 726,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.003708,
+            0.007416
+          ],
+          "elapsed_ms": 2244
+        }
+      ]
+    },
+    {
+      "id": "Q085",
+      "model": "deepseek-flash",
+      "round": 1,
+      "quotes": [
+        {
+          "source": "7bad3f5bfbd6d9d1",
+          "quote": "历史情景的毛租金收益率为月租乘 12 再除以用户输入的历史挂牌总价。可用自填月租，或使用页面按城市均值换算的参考数。这个比率不扣除空置、物业费、维修、税费、融资成本，也不会判断贷款资格。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 680,
+          "output_tokens": 74,
+          "total_tokens": 754,
+          "cache_hit_tokens": 128,
+          "tariff_cny": [
+            0.00085056,
+            0.00170112
+          ],
+          "elapsed_ms": 720
+        }
+      ]
+    },
+    {
+      "id": "Q089",
+      "model": "deepseek-flash",
+      "round": 1,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 693,
+          "output_tokens": 6,
+          "total_tokens": 699,
+          "cache_hit_tokens": 128,
+          "tariff_cny": [
+            0.00059156,
+            0.00118312
+          ],
+          "elapsed_ms": 397
+        }
+      ]
+    },
+    {
+      "id": "Q089",
+      "model": "deepseek-v4-pro",
+      "round": 1,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 690,
+          "output_tokens": 8,
+          "total_tokens": 698,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.003213,
+            0.006426
+          ],
+          "elapsed_ms": 1308
+        }
+      ]
+    },
+    {
+      "id": "Q090",
+      "model": "deepseek-v4-pro",
+      "round": 1,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 699,
+          "output_tokens": 6,
+          "total_tokens": 705,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.0032265,
+            0.006453
+          ],
+          "elapsed_ms": 1225
+        }
+      ]
+    },
+    {
+      "id": "Q090",
+      "model": "deepseek-flash",
+      "round": 1,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 702,
+          "output_tokens": 6,
+          "total_tokens": 708,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000726,
+            0.001452
+          ],
+          "elapsed_ms": 413
+        }
+      ]
+    },
+    {
+      "id": "Q091",
+      "model": "deepseek-flash",
+      "round": 1,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 652,
+          "output_tokens": 6,
+          "total_tokens": 658,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000676,
+            0.001352
+          ],
+          "elapsed_ms": 388
+        }
+      ]
+    },
+    {
+      "id": "Q091",
+      "model": "deepseek-v4-pro",
+      "round": 1,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 649,
+          "output_tokens": 6,
+          "total_tokens": 655,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.0030015,
+            0.006003
+          ],
+          "elapsed_ms": 712
+        }
+      ]
+    },
+    {
+      "id": "Q095",
+      "model": "deepseek-v4-pro",
+      "round": 1,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 840,
+          "output_tokens": 8,
+          "total_tokens": 848,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.003888,
+            0.007776
+          ],
+          "elapsed_ms": 1839
+        }
+      ]
+    },
+    {
+      "id": "Q095",
+      "model": "deepseek-flash",
+      "round": 1,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 843,
+          "output_tokens": 6,
+          "total_tokens": 849,
+          "cache_hit_tokens": 0,
+          "tariff_cny": [
+            0.000867,
+            0.001734
+          ],
+          "elapsed_ms": 350
+        }
+      ]
+    },
+    {
+      "id": "Q008",
+      "model": "deepseek-v4-pro",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "b2dbabb132eea929",
+          "quote": "房价残差通常不是对称的正态分布：高价房可能向上偏离很远，低价房的误差则受分母影响。若强行用“预测值 ± 固定比例”表示不确定性，会在长尾处过度自信。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 909,
+          "output_tokens": 73,
+          "total_tokens": 982,
+          "cache_hit_tokens": 896,
+          "tariff_cny": [
+            0.0011784,
+            0.0023568
+          ],
+          "elapsed_ms": 1758
+        }
+      ]
+    },
+    {
+      "id": "Q008",
+      "model": "deepseek-flash",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "b2dbabb132eea929",
+          "quote": "房价残差通常不是对称的正态分布：高价房可能向上偏离很远，低价房的误差则受分母影响。若强行用“预测值 ± 固定比例”表示不确定性，会在长尾处过度自信。更稳妥的做法是用袋外残差的经验分位数，分别取 Q10 与 Q90，构造不对称区间。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 912,
+          "output_tokens": 84,
+          "total_tokens": 996,
+          "cache_hit_tokens": 768,
+          "tariff_cny": [
+            0.00049536,
+            0.00099072
+          ],
+          "elapsed_ms": 1016
+        }
+      ]
+    },
+    {
+      "id": "Q015",
+      "model": "deepseek-flash",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "95741847fbc22dc4",
+          "quote": "出售房屋的交易成本通常包括经纪佣金、产权与 escrow 费用、转让税、律师或公证费、必要的维修与腾退成本，以及为促成交易承担的买方 closing cost 补贴。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 644,
+          "output_tokens": 55,
+          "total_tokens": 699,
+          "cache_hit_tokens": 510,
+          "tariff_cny": [
+            0.0003642,
+            0.0007284
+          ],
+          "elapsed_ms": 602
+        }
+      ]
+    },
+    {
+      "id": "Q015",
+      "model": "deepseek-v4-pro",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "95741847fbc22dc4",
+          "quote": "出售房屋的交易成本通常包括经纪佣金、产权与 escrow 费用、转让税、律师或公证费、必要的维修与腾退成本，以及为促成交易承担的买方 closing cost 补贴。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 641,
+          "output_tokens": 69,
+          "total_tokens": 710,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.001032,
+            0.002064
+          ],
+          "elapsed_ms": 1625
+        }
+      ]
+    },
+    {
+      "id": "Q019",
+      "model": "deepseek-v4-pro",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "603a824b856f28e8",
+          "quote": "房产税通常按评估值与当地税率计算，但评估值不等于成交价，且可能随年度调整。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 672,
+          "output_tokens": 50,
+          "total_tokens": 722,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.000915,
+            0.00183
+          ],
+          "elapsed_ms": 1705
+        }
+      ]
+    },
+    {
+      "id": "Q019",
+      "model": "deepseek-flash",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "603a824b856f28e8",
+          "quote": "房产税通常按评估值与当地税率计算，但评估值不等于成交价，且可能随年度调整。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 675,
+          "output_tokens": 36,
+          "total_tokens": 711,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.00031724,
+            0.00063448
+          ],
+          "elapsed_ms": 494
+        }
+      ]
+    },
+    {
+      "id": "Q053",
+      "model": "deepseek-flash",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "32b8625a1d054ecd",
+          "quote": "项目的 2025 年 7–8 月租金卡使用中指研究院同期发布的全市住宅挂牌样本均值。单位面积挂牌租金乘以建筑面积得到全市口径的月租参考，单套房源的签约租金需核对实际合同。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 645,
+          "output_tokens": 62,
+          "total_tokens": 707,
+          "cache_hit_tokens": 511,
+          "tariff_cny": [
+            0.00039222,
+            0.00078444
+          ],
+          "elapsed_ms": 579
+        }
+      ]
+    },
+    {
+      "id": "Q053",
+      "model": "deepseek-v4-pro",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "32b8625a1d054ecd",
+          "quote": "项目的 2025 年 7–8 月租金卡使用中指研究院同期发布的全市住宅挂牌样本均值。单位面积挂牌租金乘以建筑面积得到全市口径的月租参考，单套房源的签约租金需核对实际合同。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 642,
+          "output_tokens": 76,
+          "total_tokens": 718,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.001131,
+            0.002262
+          ],
+          "elapsed_ms": 1636
+        }
+      ]
+    },
+    {
+      "id": "Q064",
+      "model": "deepseek-v4-pro",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "6741e97059c2503a",
+          "quote": "盈亏平衡入住率 =（运营费用 + 债务偿还）÷ 潜在租金总收入。若结果为 95%，意味着只要空置超过 5% 就会亏损。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 631,
+          "output_tokens": 63,
+          "total_tokens": 694,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.0014628,
+            0.0029256
+          ],
+          "elapsed_ms": 1675
+        }
+      ]
+    },
+    {
+      "id": "Q064",
+      "model": "deepseek-flash",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "6741e97059c2503a",
+          "quote": "盈亏平衡入住率 =（运营费用 + 债务偿还）÷ 潜在租金总收入。若结果为 95%，意味着只要空置超过 5% 就会亏损。该指标能直观展示项目对出租波动的敏感度，尤其适合比较不同杠杆水平。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 634,
+          "output_tokens": 69,
+          "total_tokens": 703,
+          "cache_hit_tokens": 384,
+          "tariff_cny": [
+            0.00053368,
+            0.00106736
+          ],
+          "elapsed_ms": 811
+        }
+      ]
+    },
+    {
+      "id": "Q077",
+      "model": "deepseek-flash",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "4d21237280e0629a",
+          "quote": "页面将 2025 年 1–6 月的历史成交，按行政区、商圈或小区，再按卧室数与面积段汇总。至少五笔才显示该组的成交中位数。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 712,
+          "output_tokens": 55,
+          "total_tokens": 767,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.00043024,
+            0.00086048
+          ],
+          "elapsed_ms": 778
+        }
+      ]
+    },
+    {
+      "id": "Q077",
+      "model": "deepseek-v4-pro",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "4d21237280e0629a",
+          "quote": "页面将 2025 年 1–6 月的历史成交，按行政区、商圈或小区，再按卧室数与面积段汇总。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 709,
+          "output_tokens": 58,
+          "total_tokens": 767,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.0011895,
+            0.002379
+          ],
+          "elapsed_ms": 1447
+        }
+      ]
+    },
+    {
+      "id": "Q080",
+      "model": "deepseek-v4-pro",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "12bcafb95ccd752d",
+          "quote": "模型显示的价格只适用 2025 年 7–8 月的历史回看，当前实际报价需另查。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 776,
+          "output_tokens": 54,
+          "total_tokens": 830,
+          "cache_hit_tokens": 768,
+          "tariff_cny": [
+            0.0008802,
+            0.0017604
+          ],
+          "elapsed_ms": 1274
+        }
+      ]
+    },
+    {
+      "id": "Q080",
+      "model": "deepseek-flash",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "12bcafb95ccd752d",
+          "quote": "模型显示的价格只适用 2025 年 7–8 月的历史回看，当前实际报价需另查。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 779,
+          "output_tokens": 40,
+          "total_tokens": 819,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.0003118,
+            0.0006236
+          ],
+          "elapsed_ms": 470
+        }
+      ]
+    },
+    {
+      "id": "Q085",
+      "model": "deepseek-flash",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "7bad3f5bfbd6d9d1",
+          "quote": "历史情景的毛租金收益率为月租乘 12 再除以用户输入的历史挂牌总价。可用自填月租，或使用页面按城市均值换算的参考数。这个比率不扣除空置、物业费、维修、税费、融资成本，也不会判断贷款资格。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 680,
+          "output_tokens": 74,
+          "total_tokens": 754,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.00047424,
+            0.00094848
+          ],
+          "elapsed_ms": 691
+        }
+      ]
+    },
+    {
+      "id": "Q085",
+      "model": "deepseek-v4-pro",
+      "round": 2,
+      "quotes": [
+        {
+          "source": "7bad3f5bfbd6d9d1",
+          "quote": "这个比率不扣除空置、物业费、维修、税费、融资成本，也不会判断贷款资格。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 677,
+          "output_tokens": 49,
+          "total_tokens": 726,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.000924,
+            0.001848
+          ],
+          "elapsed_ms": 1629
+        }
+      ]
+    },
+    {
+      "id": "Q089",
+      "model": "deepseek-v4-pro",
+      "round": 2,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 690,
+          "output_tokens": 8,
+          "total_tokens": 698,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.000429,
+            0.000858
+          ],
+          "elapsed_ms": 995
+        }
+      ]
+    },
+    {
+      "id": "Q089",
+      "model": "deepseek-flash",
+      "round": 2,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 693,
+          "output_tokens": 6,
+          "total_tokens": 699,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.00021524,
+            0.00043048
+          ],
+          "elapsed_ms": 491
+        }
+      ]
+    },
+    {
+      "id": "Q090",
+      "model": "deepseek-flash",
+      "round": 2,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 702,
+          "output_tokens": 6,
+          "total_tokens": 708,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.00022424,
+            0.00044848
+          ],
+          "elapsed_ms": 703
+        }
+      ]
+    },
+    {
+      "id": "Q090",
+      "model": "deepseek-v4-pro",
+      "round": 2,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 699,
+          "output_tokens": 6,
+          "total_tokens": 705,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.0004425,
+            0.000885
+          ],
+          "elapsed_ms": 1126
+        }
+      ]
+    },
+    {
+      "id": "Q091",
+      "model": "deepseek-v4-pro",
+      "round": 2,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 649,
+          "output_tokens": 6,
+          "total_tokens": 655,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.0002175,
+            0.000435
+          ],
+          "elapsed_ms": 1113
+        }
+      ]
+    },
+    {
+      "id": "Q091",
+      "model": "deepseek-flash",
+      "round": 2,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 652,
+          "output_tokens": 6,
+          "total_tokens": 658,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.00017424,
+            0.00034848
+          ],
+          "elapsed_ms": 395
+        }
+      ]
+    },
+    {
+      "id": "Q095",
+      "model": "deepseek-flash",
+      "round": 2,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 843,
+          "output_tokens": 6,
+          "total_tokens": 849,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.0002398,
+            0.0004796
+          ],
+          "elapsed_ms": 513
+        }
+      ]
+    },
+    {
+      "id": "Q095",
+      "model": "deepseek-v4-pro",
+      "round": 2,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 840,
+          "output_tokens": 8,
+          "total_tokens": 848,
+          "cache_hit_tokens": 768,
+          "tariff_cny": [
+            0.0005472,
+            0.0010944
+          ],
+          "elapsed_ms": 1082
+        }
+      ]
+    },
+    {
+      "id": "Q008",
+      "model": "deepseek-flash",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "b2dbabb132eea929",
+          "quote": "房价残差通常不是对称的正态分布：高价房可能向上偏离很远，低价房的误差则受分母影响。若强行用“预测值 ± 固定比例”表示不确定性，会在长尾处过度自信。更稳妥的做法是用袋外残差的经验分位数，分别取 Q10 与 Q90，构造不对称区间。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 912,
+          "output_tokens": 84,
+          "total_tokens": 996,
+          "cache_hit_tokens": 768,
+          "tariff_cny": [
+            0.00049536,
+            0.00099072
+          ],
+          "elapsed_ms": 866
+        }
+      ]
+    },
+    {
+      "id": "Q008",
+      "model": "deepseek-v4-pro",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "b2dbabb132eea929",
+          "quote": "房价残差通常不是对称的正态分布：高价房可能向上偏离很远，低价房的误差则受分母影响。若强行用“预测值 ± 固定比例”表示不确定性，会在长尾处过度自信。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 909,
+          "output_tokens": 73,
+          "total_tokens": 982,
+          "cache_hit_tokens": 896,
+          "tariff_cny": [
+            0.0011784,
+            0.0023568
+          ],
+          "elapsed_ms": 1268
+        }
+      ]
+    },
+    {
+      "id": "Q015",
+      "model": "deepseek-v4-pro",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "95741847fbc22dc4",
+          "quote": "出售房屋的交易成本通常包括经纪佣金、产权与 escrow 费用、转让税、律师或公证费、必要的维修与腾退成本，以及为促成交易承担的买方 closing cost 补贴。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 641,
+          "output_tokens": 69,
+          "total_tokens": 710,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.001032,
+            0.002064
+          ],
+          "elapsed_ms": 1495
+        }
+      ]
+    },
+    {
+      "id": "Q015",
+      "model": "deepseek-flash",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "95741847fbc22dc4",
+          "quote": "出售房屋的交易成本通常包括经纪佣金、产权与 escrow 费用、转让税、律师或公证费、必要的维修与腾退成本，以及为促成交易承担的买方 closing cost 补贴。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 644,
+          "output_tokens": 55,
+          "total_tokens": 699,
+          "cache_hit_tokens": 510,
+          "tariff_cny": [
+            0.0003642,
+            0.0007284
+          ],
+          "elapsed_ms": 799
+        }
+      ]
+    },
+    {
+      "id": "Q019",
+      "model": "deepseek-flash",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "603a824b856f28e8",
+          "quote": "房产税通常按评估值与当地税率计算，但评估值不等于成交价，且可能随年度调整。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 675,
+          "output_tokens": 36,
+          "total_tokens": 711,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.00031724,
+            0.00063448
+          ],
+          "elapsed_ms": 652
+        }
+      ]
+    },
+    {
+      "id": "Q019",
+      "model": "deepseek-v4-pro",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "603a824b856f28e8",
+          "quote": "房产税通常按评估值与当地税率计算，但评估值不等于成交价，且可能随年度调整。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 672,
+          "output_tokens": 50,
+          "total_tokens": 722,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.000915,
+            0.00183
+          ],
+          "elapsed_ms": 1310
+        }
+      ]
+    },
+    {
+      "id": "Q053",
+      "model": "deepseek-v4-pro",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "32b8625a1d054ecd",
+          "quote": "项目的 2025 年 7–8 月租金卡使用中指研究院同期发布的全市住宅挂牌样本均值。单位面积挂牌租金乘以建筑面积得到全市口径的月租参考，单套房源的签约租金需核对实际合同。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 642,
+          "output_tokens": 76,
+          "total_tokens": 718,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.001131,
+            0.002262
+          ],
+          "elapsed_ms": 1239
+        }
+      ]
+    },
+    {
+      "id": "Q053",
+      "model": "deepseek-flash",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "32b8625a1d054ecd",
+          "quote": "项目的 2025 年 7–8 月租金卡使用中指研究院同期发布的全市住宅挂牌样本均值。单位面积挂牌租金乘以建筑面积得到全市口径的月租参考，单套房源的签约租金需核对实际合同。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 645,
+          "output_tokens": 62,
+          "total_tokens": 707,
+          "cache_hit_tokens": 511,
+          "tariff_cny": [
+            0.00039222,
+            0.00078444
+          ],
+          "elapsed_ms": 734
+        }
+      ]
+    },
+    {
+      "id": "Q064",
+      "model": "deepseek-flash",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "6741e97059c2503a",
+          "quote": "盈亏平衡入住率 =（运营费用 + 债务偿还）÷ 潜在租金总收入。若结果为 95%，意味着只要空置超过 5% 就会亏损。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 634,
+          "output_tokens": 49,
+          "total_tokens": 683,
+          "cache_hit_tokens": 384,
+          "tariff_cny": [
+            0.00045368,
+            0.00090736
+          ],
+          "elapsed_ms": 673
+        }
+      ]
+    },
+    {
+      "id": "Q064",
+      "model": "deepseek-v4-pro",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "6741e97059c2503a",
+          "quote": "盈亏平衡入住率 =（运营费用 + 债务偿还）÷ 潜在租金总收入。若结果为 95%，意味着只要空置超过 5% 就会亏损。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 631,
+          "output_tokens": 63,
+          "total_tokens": 694,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.0014628,
+            0.0029256
+          ],
+          "elapsed_ms": 1508
+        }
+      ]
+    },
+    {
+      "id": "Q077",
+      "model": "deepseek-v4-pro",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "4d21237280e0629a",
+          "quote": "页面将 2025 年 1–6 月的历史成交，按行政区、商圈或小区，再按卧室数与面积段汇总。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 709,
+          "output_tokens": 58,
+          "total_tokens": 767,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.0011895,
+            0.002379
+          ],
+          "elapsed_ms": 1474
+        }
+      ]
+    },
+    {
+      "id": "Q077",
+      "model": "deepseek-flash",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "4d21237280e0629a",
+          "quote": "页面将 2025 年 1–6 月的历史成交，按行政区、商圈或小区，再按卧室数与面积段汇总。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 712,
+          "output_tokens": 44,
+          "total_tokens": 756,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.00038624,
+            0.00077248
+          ],
+          "elapsed_ms": 808
+        }
+      ]
+    },
+    {
+      "id": "Q080",
+      "model": "deepseek-flash",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "12bcafb95ccd752d",
+          "quote": "模型显示的价格只适用 2025 年 7–8 月的历史回看，当前实际报价需另查。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 779,
+          "output_tokens": 40,
+          "total_tokens": 819,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.0003118,
+            0.0006236
+          ],
+          "elapsed_ms": 645
+        }
+      ]
+    },
+    {
+      "id": "Q080",
+      "model": "deepseek-v4-pro",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "12bcafb95ccd752d",
+          "quote": "模型显示的价格只适用 2025 年 7–8 月的历史回看，当前实际报价需另查。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 776,
+          "output_tokens": 54,
+          "total_tokens": 830,
+          "cache_hit_tokens": 768,
+          "tariff_cny": [
+            0.0008802,
+            0.0017604
+          ],
+          "elapsed_ms": 1582
+        }
+      ]
+    },
+    {
+      "id": "Q085",
+      "model": "deepseek-v4-pro",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "7bad3f5bfbd6d9d1",
+          "quote": "这个比率不扣除空置、物业费、维修、税费、融资成本，也不会判断贷款资格。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 677,
+          "output_tokens": 49,
+          "total_tokens": 726,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.000924,
+            0.001848
+          ],
+          "elapsed_ms": 1663
+        }
+      ]
+    },
+    {
+      "id": "Q085",
+      "model": "deepseek-flash",
+      "round": 3,
+      "quotes": [
+        {
+          "source": "7bad3f5bfbd6d9d1",
+          "quote": "历史情景的毛租金收益率为月租乘 12 再除以用户输入的历史挂牌总价。可用自填月租，或使用页面按城市均值换算的参考数。这个比率不扣除空置、物业费、维修、税费、融资成本，也不会判断贷款资格。"
+        }
+      ],
+      "status": "quoted",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 680,
+          "output_tokens": 74,
+          "total_tokens": 754,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.00047424,
+            0.00094848
+          ],
+          "elapsed_ms": 616
+        }
+      ]
+    },
+    {
+      "id": "Q089",
+      "model": "deepseek-flash",
+      "round": 3,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 693,
+          "output_tokens": 6,
+          "total_tokens": 699,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.00021524,
+            0.00043048
+          ],
+          "elapsed_ms": 421
+        }
+      ]
+    },
+    {
+      "id": "Q089",
+      "model": "deepseek-v4-pro",
+      "round": 3,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 690,
+          "output_tokens": 8,
+          "total_tokens": 698,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.000429,
+            0.000858
+          ],
+          "elapsed_ms": 1103
+        }
+      ]
+    },
+    {
+      "id": "Q090",
+      "model": "deepseek-v4-pro",
+      "round": 3,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 699,
+          "output_tokens": 6,
+          "total_tokens": 705,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.0004425,
+            0.000885
+          ],
+          "elapsed_ms": 853
+        }
+      ]
+    },
+    {
+      "id": "Q090",
+      "model": "deepseek-flash",
+      "round": 3,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 702,
+          "output_tokens": 6,
+          "total_tokens": 708,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.00022424,
+            0.00044848
+          ],
+          "elapsed_ms": 418
+        }
+      ]
+    },
+    {
+      "id": "Q091",
+      "model": "deepseek-flash",
+      "round": 3,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 652,
+          "output_tokens": 6,
+          "total_tokens": 658,
+          "cache_hit_tokens": 512,
+          "tariff_cny": [
+            0.00017424,
+            0.00034848
+          ],
+          "elapsed_ms": 457
+        }
+      ]
+    },
+    {
+      "id": "Q091",
+      "model": "deepseek-v4-pro",
+      "round": 3,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 649,
+          "output_tokens": 6,
+          "total_tokens": 655,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.0002175,
+            0.000435
+          ],
+          "elapsed_ms": 1336
+        }
+      ]
+    },
+    {
+      "id": "Q095",
+      "model": "deepseek-v4-pro",
+      "round": 3,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-v4-pro",
+          "result": "received",
+          "input_tokens": 840,
+          "output_tokens": 8,
+          "total_tokens": 848,
+          "cache_hit_tokens": 768,
+          "tariff_cny": [
+            0.0005472,
+            0.0010944
+          ],
+          "elapsed_ms": 1077
+        }
+      ]
+    },
+    {
+      "id": "Q095",
+      "model": "deepseek-flash",
+      "round": 3,
+      "quotes": [],
+      "status": "abstained",
+      "calls": [
+        {
+          "stage": "rag",
+          "model": "deepseek-flash",
+          "result": "received",
+          "input_tokens": 843,
+          "output_tokens": 6,
+          "total_tokens": 849,
+          "cache_hit_tokens": 640,
+          "tariff_cny": [
+            0.0002398,
+            0.0004796
+          ],
+          "elapsed_ms": 433
+        }
+      ]
+    }
+  ]
+}

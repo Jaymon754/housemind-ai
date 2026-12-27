@@ -64,7 +64,7 @@ function isComposition(data: unknown): data is Composition {
 
 function isProviderCall(item: unknown): item is ProviderCall {
   if (!isRecord(item) || typeof item.model !== 'string' || typeof item.result !== 'string'
-    || typeof item.stage !== 'string' || !['planning', 'review', 'composition', 'vision', 'rag'].includes(item.stage)
+    || typeof item.stage !== 'string' || !['planning', 'review', 'audit', 'composition', 'vision', 'rag'].includes(item.stage)
     || !nonNegative(item.elapsed_ms)) return false
   const price = item.tariff_cny
   if (price != null && !(Array.isArray(price) && price.length === 2 && price.every(nonNegative) && price[1] >= price[0])) return false

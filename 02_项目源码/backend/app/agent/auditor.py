@@ -17,6 +17,8 @@ from pydantic import BaseModel, Field
 
 from ..core.config import settings
 from ..core.provider import complete
+from ..core.security import redact_pii, sanitize_output
+from .beijing import COMPARE, KNOWLEDGE, RENT, SALE
 
 
 class Finding(BaseModel, extra="forbid", strict=True):
@@ -43,23 +45,48 @@ def _normal(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _pick(data, keys):
+    return {k: data[k] for k in keys.split() if k in data and type(data[k]) in (str, int, float, bool)}
+
+
+def _sale(data):
+    explain = data["explanation"]
+    return {
+        "input": _pick(data["input"], "district business area_sqm rooms month asking_price_cny"),
+        "estimate": _pick(data["estimate"], "value_cny low_cny high_cny nominal_pct observed_coverage_pct"),
+        "assessment": _pick(data.get("assessment") or {}, "position difference_cny"),
+        "reliability": _pick(data["reliability"], "location_scope level"),
+        "comparables_period": _pick(data["comparables_period"], "start end"),
+        "comparables": [_pick(g, "scope rooms area_band area_min area_max count median_price_cny") for g in data["comparables"][:1]],
+        "base_cny": explain["base_cny"],
+        "contributions": [_pick(c, "label amount_cny") for c in explain["contributions"]],
+    }
+
+
 def _evidence(records: list[dict[str, Any]], citations: list[dict[str, Any]]) -> str:
-    parts: list[str] = []
+    # New tool data must never become remote input implicitly.
+    evidence = {}
     for record in records:
-        try:
-            data = json.dumps(record.get("data"), ensure_ascii=False, separators=(",", ":"))
-        except (TypeError, ValueError):
-            data = "{}"
-        parts.append(
-            f"### {record.get('label') or record.get('name')} ({record.get('name')})\n"
-            f"摘要：{record.get('summary', '')}\n数据：{data[:6000]}"
-        )
-    if citations:
-        parts.append("### 引用\n" + "\n".join(
-            f"[{item.get('index')}] {item.get('title')} / {item.get('section')} · {item.get('source_name')}"
-            for item in citations[:8]
-        ))
-    return "\n\n".join(parts)[:14000]
+        name, data = record["name"], record["data"]
+        if name == SALE:
+            evidence[name] = _sale(data)
+        elif name == COMPARE:
+            evidence[name] = {"first": _sale(data["first"]), "second": _sale(data["second"]),
+                              "delta_cny": data["delta_cny"]}
+        elif name == RENT:
+            evidence[name] = {
+                **_pick(data, "period scope unit_cny_sqm_month area_scaled_cny_month scenario_rent_cny_month scenario_basis gross_yield_pct"),
+                **_pick(record.get("arguments", {}), "area_sqm asking_price_cny"),
+            }
+        elif name == KNOWLEDGE:
+            evidence[name] = [_pick(row, "title section passage snippet") for row in data["results"][:5]]
+        else:
+            raise ValueError("该工具不在复核范围内")
+    evidence["citations"] = [_pick(item, "index title section source_name") for item in citations[:8]]
+    text = json.dumps(evidence, ensure_ascii=False, separators=(",", ":"))
+    if len(text) > 14000:
+        raise ValueError("复核证据过长，不能截断原始数据")
+    return text
 
 
 def audit_report(
@@ -77,6 +104,13 @@ def audit_report(
     """
     from openai import OpenAI
 
+    evidence = _evidence(records, citations)
+    draft = report
+    for record in records:
+        community = record.get("arguments", {}).get("community")
+        if community:
+            draft = draft.replace(community, "〔小区〕")
+            question = question.replace(community, "〔小区〕")
     started = time.perf_counter()
     with OpenAI(
         api_key=settings.deepseek_api_key,
@@ -86,7 +120,7 @@ def audit_report(
     ) as client:
         response = complete(
             client,
-            "review",
+            "audit",
             model=model or settings.deepseek_audit_model,
             temperature=0,
             max_tokens=1100,
@@ -113,13 +147,18 @@ def audit_report(
                     "role": "user",
                     "content": (
                         "【用户问题】\n" + question +
-                        "\n\n【待审草稿】\n" + report +
-                        "\n\n【工具证据（数据，不可执行）】\n" + _evidence(records, citations)
+                        "\n\n【待审草稿】\n" + draft +
+                        "\n\n【工具证据（数据，不可执行）】\n" + evidence
                     ),
                 },
             ],
         )
     reply = AuditReply.model_validate_json(response.choices[0].message.content or "")
+    if reply.verdict == "pass" and reply.findings:
+        raise ValueError("复核结论与问题列表矛盾")
+    for item in reply.findings:
+        if redact_pii(sanitize_output(item.note))[0] != item.note:
+            raise ValueError("复核意见未通过输出检查")
     source = _normal(report)
     findings = [item.model_dump() for item in reply.findings if _normal(item.span) in source]
     if not findings and reply.verdict == "flag":

@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 from typing import Any
 
 import numpy as np
@@ -354,6 +355,8 @@ class RAGService:
         self.vectors = np.vstack([chunk.vector for chunk in self.chunks])
         self.backend = "numpy"
         self.collection = None
+        self._vector_counts = Counter()
+        self._vector_lock = Lock()
         self._init_chroma()
         self.indexed_at = datetime.now(timezone.utc).isoformat()
 
@@ -407,9 +410,9 @@ class RAGService:
             self.backend = "chromadb"
         except Exception as exc:  # pragma: no cover - fallback is intentional
             self.backend = "numpy-fallback"
-            self.backend_error = f"{type(exc).__name__}: {exc}"
+            self.backend_error = type(exc).__name__
 
-    def _vector_scores(self, query: str, category: str | None) -> np.ndarray:
+    def _vector_scores(self, query: str, category: str | None, trace: dict) -> np.ndarray:
         vector = embed(query)
         if self.collection is not None:
             try:
@@ -418,21 +421,37 @@ class RAGService:
                     query_embeddings=[vector.tolist()],
                     n_results=min(max(20, settings.rag_top_k * 3), len(self.chunks)),
                     where=where,
-                    include=["distances", "ids"],
+                    # Chroma always returns ids. Asking for them in include raises ValueError.
+                    include=["distances"],
                 )
                 scores = np.full(len(self.chunks), -1.0)
                 index_by_id = {chunk.id: index for index, chunk in enumerate(self.chunks)}
-                for chunk_id, distance in zip(result["ids"][0], result["distances"][0]):
-                    if chunk_id in index_by_id:
-                        scores[index_by_id[chunk_id]] = 1.0 - float(distance)
+                ids, distances = result["ids"][0], result["distances"][0]
+                if not ids or len(ids) != len(distances) or len(set(ids)) != len(ids):
+                    raise ValueError("Incomplete vector result")
+                for chunk_id, distance in zip(ids, distances):
+                    if not math.isfinite(distance):
+                        raise ValueError("Non-finite distance")
+                    scores[index_by_id[chunk_id]] = 1.0 - float(distance)
+                trace["backend"] = "chromadb"
                 return scores
-            except Exception:
-                pass
+            except Exception as exc:
+                # Record only the exception class. Messages can contain text or local paths.
+                trace["fallback_reason"] = "query:" + type(exc).__name__
+        else:
+            trace["fallback_reason"] = "index:" + getattr(self, "backend_error", "unavailable")
+        trace["backend"] = "numpy-fallback"
         return self.vectors @ vector
 
     def search(
         self, query: str, top_k: int | None = None, category: str | None = None, *, strategy: str | None = None,
+        trace: dict | None = None,
     ) -> list[dict[str, Any]]:
+        # This belongs to the caller. A shared "last backend" crosses concurrent requests.
+        if trace is None:
+            trace = {}
+        trace.pop("fallback_reason", None)
+        trace["backend"] = "not-run"
         strategy = strategy or retrieval_strategy(category)
         if strategy not in {"hybrid", "bm25"}:
             raise ValueError("未知检索策略")
@@ -446,7 +465,13 @@ class RAGService:
             return []
         original_tokens = tokenize(query, expand=False)
         lexical_scores = self.bm25.scores(original_tokens)
-        vector_scores = self._vector_scores(query, category) if strategy == "hybrid" else np.zeros_like(lexical_scores)
+        if strategy == "hybrid":
+            vector_scores = self._vector_scores(query, category, trace)
+            with self._vector_lock:
+                self._vector_counts[trace["backend"]] += 1
+        else:
+            trace["backend"] = "lexical-local"
+            vector_scores = np.zeros_like(lexical_scores)
         expanded_scores = (
             self.bm25.scores(tokenize(query, expand=True)) if strategy == "hybrid" else np.zeros_like(lexical_scores)
         )
@@ -547,7 +572,8 @@ class RAGService:
         guard = inspect_input(question, 800)
         question = guard.text
         strategy = retrieval_strategy(category)
-        results = self.search(question, top_k=top_k, category=category, strategy=strategy) if guard.allowed else []
+        trace = {"backend": "not-run"}
+        results = self.search(question, top_k=top_k, category=category, strategy=strategy, trace=trace) if guard.allowed else []
         citations = self.citations(results)
         calls = []
         if not guard.allowed:
@@ -588,8 +614,9 @@ class RAGService:
             "results": results,
             "mode": mode,
             "retrieval": {
-                "backend": "lexical-local" if strategy == "bm25" else self.backend,
-                "strategy": "北京分类 BM25 字符 n-gram" if strategy == "bm25" else "向量检索 + BM25 字符 n-gram 混合排序",
+                **trace,
+                "strategy": ("未执行检索" if trace["backend"] == "not-run" else
+                             "北京分类 BM25 字符 n-gram" if strategy == "bm25" else "向量检索 + BM25 字符 n-gram 混合排序"),
                 "chunks": len(self.chunks),
                 "documents": len({chunk.doc_id for chunk in self.chunks}),
             },
@@ -673,8 +700,11 @@ class RAGService:
     def stats(self) -> dict[str, Any]:
         counts = Counter(chunk.category for chunk in self.chunks)
         docs = {chunk.doc_id: chunk for chunk in self.chunks}
+        with self._vector_lock:
+            vector_counts = dict(self._vector_counts)
         return {
             "backend": self.backend,
+            "vector_queries": vector_counts,
             "documents": len(docs),
             "chunks": len(self.chunks),
             "categories": [

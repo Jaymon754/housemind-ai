@@ -14,6 +14,7 @@ from ml.beijing import RENT_REFERENCES
 from ..core.provider import complete
 from ..core.config import settings
 from ..schemas.requests import BeijingValuationRequest
+from ..services.beijing_service import BeijingModelUnavailable, get_beijing_service
 
 DISTRICT_NAMES = ("东城", "西城", "朝阳", "海淀", "丰台", "石景山", "通州", "昌平", "大兴",
                   "顺义", "房山", "门头沟", "平谷", "密云", "怀柔", "延庆")
@@ -58,6 +59,7 @@ _ACTIVE_TERMS = re.compile(r"帮我算|帮我查|测算|核对(?:这套|房源|�
 _SOURCE_TERMS = re.compile(r"来源|证据|出处|口径|引用|依据")
 _CASE_TERMS = re.compile(r"这套|这间|这户|这处|该房|我的房|这栋|这个案例|该案例|刚才的房|本房源")
 _EDIT_TERMS = re.compile(r"改为|改成|改到|换成|换到|设为|调整[到为]|变成|变为|调到|改一下")
+_BUSINESS_EDIT = re.compile(r"商圈\s*(?:" + _EDIT_TERMS.pattern + r"|:)")
 _PRESENT_TERMS = re.compile(r"现在|当前|目前|今日|今天|如今|实时|最新|当下|本月|今年|现行|近期|现价|此刻|today|current|live|latest", re.I)
 _AMOUNT = r"\s*(?:调整[到为]|改成|改为|改到|换成|设为|按|算作|为|是|:)?\s*(?!20\d{2}\s*[-年/])([+-]?\d+(?:\.\d+)?)\s*(万)?\s*元?"
 _RENT_AMOUNT = re.compile(r"(?:月租金?|每月租金|租金)" + _AMOUNT)
@@ -155,6 +157,31 @@ def resolve_turn(
     if not conceptual and ((_CURRENT_PRICE.search(text) and (not months or current))
                            or (current and (_SALE_TERMS.search(text) or _RENT_TERMS.search(text)))):
         return Turn({}, remembered, "blocked", CURRENT)
+
+    # Bind an explicit reply to the verified district before looking for district
+    # names in the text. A business name can itself contain a district name.
+    edit = _BUSINESS_EDIT.search(text)
+    if edit:
+        case = supplied.model_dump() if supplied is not None else dict(remembered)
+        if not case:
+            return Turn({}, remembered, "clarify", NEED_PROPERTY, kb_allowed=False)
+        prefix = text[:edit.start()].strip()
+        name = text[edit.end():].strip().rstrip("。.!").strip()
+        if prefix not in {"", "把", "将", "请把", "请将", "帮我把"} or not name:
+            return Turn({}, remembered, "clarify", "请单独发送“商圈改为”加商圈名称，换区请另发一条消息。", kb_allowed=False)
+        try:
+            allowed = get_beijing_service().businesses.get(case["district"], [])
+        except BeijingModelUnavailable:
+            return Turn({}, remembered, "clarify", "商圈名单暂不可用，已保留原房源。请稍后重试。", kb_allowed=False)
+        if name not in allowed:
+            return Turn({}, remembered, "clarify", f"请从{case['district']}区的样本商圈中选择一项，"
+                        "单独发送“商圈改为”加商圈名称。换区请先修改行政区。", kb_allowed=False)
+        notice = f"本轮核对{case['district']}区的{name}商圈。"
+        if case.get("business") != name:
+            if case.get("community"):
+                notice += "已清除原小区。"
+            case.update(business=name, community=None)
+        return Turn(case, case, "sale", notice)
 
     # Expand a shared area unit, e.g. "比较 90 和 100 平", before binding either value.
     if _COMPARE_TERMS.search(text):
